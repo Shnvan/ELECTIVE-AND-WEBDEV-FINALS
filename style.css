@@ -128,10 +128,10 @@ body {
   mask-image: radial-gradient(ellipse at 58% 50%, black 22%, transparent 70%);
   opacity: .8;
 }
-.art[data-key="reviewer"] img[data-side="right"] {
+.art[data-key="reviewer"] img[data-side="left"] {
   transform: translateY(-50%) scaleX(-1);
-  --inward: to right;
-  clip-path: inset(0 2% 0 0);
+  --inward: to left;
+  clip-path: inset(0 0 0 2%);
 }
 .art[data-key="reviewer"] img[data-side] {
   mask-image: linear-gradient(var(--inward), black 52%, transparent 98%),
