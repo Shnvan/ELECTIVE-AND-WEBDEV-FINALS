@@ -50,39 +50,56 @@ body {
 }
 [data-screen="home"] {
   --image: url("./artwork/home.jpg");
-  --size: 46vw auto;
-  --placement: right 48%;
-  --fade: linear-gradient(90deg, transparent 55%, #000 72%);
 }
 [data-screen="web"] {
   --image: url("./artwork/web.jpg");
-  --size: 44vw auto;
-  --placement: right top -3vw;
-  --fade: linear-gradient(90deg, transparent 56%, #000 73%);
 }
 [data-screen="elective"] {
   --image: url("./artwork/elective.jpg");
-  --size: 44vw auto;
-  --placement: left top -1vw;
-  --fade: linear-gradient(90deg, #000 23%, transparent 44%);
+  --native-width: 720px;
+  --ratio: calc(720 / 1258);
+}
+/* Fit each portrait inside its own column, including on short laptop screens. */
+:is([data-screen="home"], [data-screen="web"], [data-screen="elective"]) .art {
+  --size: contain;
+  --placement: center;
+  --art-height: min(88svh, 100svh - clamp(54px, 11svh, 120px) - 3svh);
+  --art-width: 38vw;
+  --aspect: var(--ratio, calc(9 / 16));
+  inset: clamp(54px, 11svh, 120px) auto 3svh 22vw;
+  margin-block: auto;
+  transform: translateX(-50%);
+  width: min(var(--art-width), var(--native-width, 675px), var(--art-height) * var(--aspect));
+  aspect-ratio: var(--aspect);
+  mask-image:
+    linear-gradient(transparent, black 7%, black 88%, transparent),
+    linear-gradient(90deg, transparent, black 15% 85%, transparent);
+  mask-composite: intersect;
+}
+[data-screen="web"] .art {
+  left: 78vw;
+}
+[data-screen="home"] .art {
+  --art-width: 32vw;
+  left: 81vw;
 }
 [data-screen="quiz"] {
   --image: url("./artwork/quiz.jpg");
-  --placement: right -4vw top 50%;
-  --size: min(37vw, 55svh) auto;
+  --placement: right center;
+  --size: min(32vw, 45svh, 736px) auto;
   --fade: linear-gradient(to left, #000, transparent max(7vw, 50vw - 380px));
 }
 [data-screen="reviewer"],
 [data-screen="review"] {
   --image: url("./artwork/review.jpg");
   --placement: left center;
-  --size: min(32vw, 60svh) auto;
+  --size: min(32vw, 50svh, 736px) auto;
   --fade: linear-gradient(to right, #000, transparent max(7vw, 50vw - 380px));
 }
 [data-screen="results"] {
   --image: url("./artwork/results.jpg");
-  --placement: center top -12svh;
-  --size: min(120vw, 67svh) auto;
+  --placement: center top;
+  --size: min(96vw, 45svh, 735px) auto;
   --fade: linear-gradient(black 4svh, transparent 36svh);
 }
 [data-screen="results"] .art {
@@ -90,7 +107,7 @@ body {
     var(--fade), linear-gradient(90deg, transparent, black 25% 75%, transparent);
   mask-size:
     100% 100%,
-    min(120vw, 67svh) 100%;
+    var(--size);
   mask-position: center;
   mask-repeat: no-repeat;
   mask-composite: intersect;
@@ -421,6 +438,14 @@ h2 {
   color: var(--result);
   font-weight: bold;
 }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .feedback:not(:empty) {
   border-left: 2px solid var(--result);
   padding-left: 14px;
@@ -575,29 +600,9 @@ article p {
   }
 }
 @media (max-aspect-ratio: 1/1), (max-width: 700px) {
-  body:is([data-screen="home"], [data-screen="elective"], [data-screen="web"]) {
-    --fade: linear-gradient(#000 22%, transparent 56%);
-  }
-  [data-screen="home"] {
-    --size: min(87vw, 65svh) auto;
-    --placement: right 35%;
-  }
-  [data-screen="web"] {
-    --size: min(104vw, 85svh) auto;
-    --placement: center 5%;
-  }
-  [data-screen="elective"] {
-    --size: min(85vw, 66svh) auto;
-    --placement: left 0;
-  }
   [data-screen="results"] .results {
     margin-block: auto;
     padding-top: 15svh;
-  }
-  [data-screen="home"] .art,
-  [data-screen="elective"] .art,
-  [data-screen="web"] .art {
-    height: 100svh;
   }
   [data-screen="home"] .brand {
     background: var(--paper);
@@ -663,6 +668,23 @@ article p {
   table {
     font-size: 13px;
   }
+}
+@media (orientation: portrait) {
+  :is([data-screen="home"], [data-screen="web"], [data-screen="elective"]) .art {
+    position: absolute;
+    --art-width: 94vw;
+    --art-height: min(45svh, 89svh - 216px - 24vw);
+    inset: max(72px, 12svh) auto auto 50%;
+  }
+}
+@media (orientation: landscape) and (max-width: 700px) {
+  .menu, [data-screen="elective"] .menu {
+    justify-content: center;
+    padding-block: 0;
+  }
+  .title, .modes .title, .modes .option:first-child .title { font-size: 6vw; }
+  .option:first-child .title { font-size: 10vw; }
+  header, footer { height: 54px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   section,

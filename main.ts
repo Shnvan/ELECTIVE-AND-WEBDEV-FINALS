@@ -156,7 +156,7 @@ function showFeedback(a: Attempt, reveal = false) {
   const value = a.answers[q.id];
   if (!value?.trim()) return;
   const right = correct(q, value);
-  const feedback = root.querySelector<HTMLElement>(".feedback")!;
+  const feedback = root.querySelector<HTMLElement>('[role="status"]')!;
   feedback.classList.add(right ? "right" : "wrong");
   feedback.innerHTML = `<strong>${right ? "Correct" : "Incorrect"}</strong>
     <span>${right ? "" : "Correct answer · "}${displayAnswer(q, a, q.answer)}</span>`;
@@ -172,6 +172,10 @@ function showFeedback(a: Attempt, reveal = false) {
     root.querySelector("#check")?.remove();
   }
   if (reveal) {
+    if (q.choices.length) {
+      root.querySelector(".choice.right")?.scrollIntoView({ block: "nearest" });
+      return;
+    }
     feedback.focus({ preventScroll: true });
     feedback.scrollIntoView({ block: "nearest" });
   }
@@ -194,7 +198,7 @@ function quiz(a: Attempt) {
       <span>Question ${pos + 1} of ${total}</span></div>
     ${showMap ? '<div class="map">' + map + "</div>" : ""}
     <section>${prompt(q)}<div class="choices" role="group" aria-labelledby="prompt">${choices(q, a)}</div>
-      <div class="feedback" role="status" tabindex="-1"></div></section>
+      <div class="${q.choices.length ? "sr-only" : "feedback"}" role="status" tabindex="-1"></div></section>
     <div class="actions"><button id="prev" ${pos === 0 ? "disabled" : ""}>Previous</button>
     <button id="submit" class="${pos === total - 1 ? "primary" : ""}">Finish quiz</button>
     ${pos < total - 1 ? '<button class="primary" id="next">Next ' + arrow + "</button>" : ""}</div>
