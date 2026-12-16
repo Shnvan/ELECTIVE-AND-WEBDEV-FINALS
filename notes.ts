@@ -1,0 +1,44 @@
+import { questions } from "./quiz";
+import type { Question, Subject } from "./quiz";
+
+// Original compilation group IDs and the ten-item sections of each additional PDF.
+const topics: Record<Subject, Record<string, string>> = {
+  elective: {
+    "2": "Natural language processing and translation",
+    "4": "Voice user interfaces",
+    "7": "AI and machine learning",
+    "6": "Human movement and gestures",
+    "8": "Reinforcement learning",
+  },
+  web: {
+    "5": "PHP fundamentals",
+    "1": "Relational databases and SQL",
+    QUERYING: "Relational databases and SQL",
+    "3": "Laravel setup and request lifecycle",
+    "4": "MVC, routes and controllers",
+    "7": "CRUD and forms",
+    "8": "Blade and frontend integration",
+    "9": "CSS and responsive design",
+    "10": "Authentication and authorization",
+    "11": "Migrations and Eloquent",
+  },
+};
+const sections = {
+  elective: ["4", "2", "7", "6", "8"],
+  web: ["5", "3", "4", "8", "11", "7"],
+};
+
+export function studyGroups(subject: Subject) {
+  const groups = new Map<string, Question[]>();
+  for (const q of questions[subject]) {
+    const [group, number] = q.id.split("-");
+    const key = group === "quiz"
+      ? sections[subject][Math.floor((Number(number) - 1) / 10)]
+      : group;
+    const title = topics[subject][key] ?? "Other topics";
+    if (!groups.has(title)) groups.set(title, []);
+    groups.get(title)!.push(q);
+  }
+  return groups;
+}
+

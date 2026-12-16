@@ -1,0 +1,398 @@
+import { openReviewer } from "./reviewer";
+import { choiceKeys, correct, letters, questionById, questions, restore, start } from "./quiz";
+import type { Attempt, Progress, Question, Subject } from "./quiz";
+
+const root = document.querySelector<HTMLElement>("#app")!;
+const dialog = document.querySelector("dialog")!;
+const subjects = { elective: "Elective", web: "WebDevelopment" };
+let storageWarning = false;
+function load(subject: Subject): Progress {
+  try {
+    return restore(subject);
+  } catch {
+    storageWarning = true;
+    return { scores: [] };
+  }
+}
+const progress = { elective: load("elective"), web: load("web") };
+let subject: Subject = "elective";
+let showMap = false;
+let light = false;
+try {
+  light = localStorage.getItem("finals-theme") === "light";
+} catch {
+  storageWarning = true;
+}
+
+function save() {
+  try {
+    localStorage.setItem(
+      "finals-v1-" + subject,
+      JSON.stringify(progress[subject]),
+    );
+  } catch {
+    storageWarning = true;
+    warn();
+  }
+}
+
+function warn() {
+  if (storageWarning && !root.querySelector(".warning")) {
+    root.insertAdjacentHTML(
+      "beforeend",
+      '<p role="alert" class="warning">Browser storage unavailable. Progress may be lost.</p>',
+    );
+  }
+}
+
+function confirmAction(message: string, label: string, action: () => void) {
+  dialog.querySelector("h2")!.textContent = message;
+  dialog.querySelector(".primary")!.textContent = label;
+  dialog.returnValue = "";
+  dialog.onclose = () => {
+    if (dialog.returnValue === "confirm") action();
+  };
+  dialog.showModal();
+}
+
+const escapeText = (s: string) =>
+  s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const star = '<span class="star" aria-hidden="true"></span>';
+const arrow = '<span class="arrow" aria-hidden="true"></span>';
+const label = (text: string) => '<span class="caption">' + text + "</span>";
+
+function header(back: string | null, reading = false) {
+  const brand =
+    back === null
+      ? '<span class="brand">' + star + "BSIT 3–4 <i></i> Finals</span>"
+      : `<a class="back" href="#${back}">${arrow} Back</a>`;
+  return `<header>${brand}
+    ${reading ? "" : `<a class="reviewer-link" href="#reviewer/${location.hash.slice(1).replace(/[^a-z/]/g, "")}">Reviewer</a>`}
+    <button id="theme" aria-label="Switch to ${light ? "dark" : "light"} mode">
+      <span class="orb"></span>${light ? "Light" : "Dark"}
+    </button></header>`;
+}
+
+function menu(home: boolean) {
+  const count = (key: Subject) =>
+    `<span><b class="count">${questions[key].length}</b> questions</span>`;
+  const state = progress[subject];
+  const active = state.active;
+  const status = active
+    ? "Resume · " + answered(active) + " / " + active.order.length
+    : state.last
+      ? "Results · " + score(state.last) + " / " + state.last.order.length
+      : count(subject);
+  function option(name: string, note: string, href?: string) {
+    const content = `<span class="title">${name}</span><span class="detail">${note} ${href ? arrow : ""}</span>`;
+    return href
+      ? `<a class="option" href="${href}">${content}</a>`
+      : `<button class="option" disabled>${content}</button>`;
+  }
+  return `<main class="menu ${home ? "" : "modes"}">
+    ${option(
+      home ? "Elective" : "Quiz Compilation",
+      home ? "" : status,
+      home
+        ? "#elective"
+        : "#" + subject + (active || !state.last ? "/quiz" : "/results"),
+    )}
+    ${
+      home
+        ? option("WebDevelopment", "", "#web")
+        : option("Full Exam Mock", "Coming soon")
+    }
+    </main>
+    <footer>${home ? "Select a subject" : subjects[subject]}</footer>`;
+}
+
+const students = `<div class="table"><table><caption>Table Name: students</caption>
+  <thead><tr><th>student_id</th><th>first_name</th><th>last_name</th><th>age</th><th>email</th></tr></thead>
+  <tbody><tr><td>1</td><td>Nyra</td><td>Santos</td><td>21</td><td>nyra@example.com</td></tr>
+  <tr><td>2</td><td>Akira</td><td>Reyes</td><td>20</td><td>akira@example.com</td></tr>
+  <tr><td>3</td><td>Lily</td><td>Cruz</td><td>21</td><td>lily@example.com</td></tr></tbody>
+  </table></div>`;
+
+function prompt(q: Question) {
+  return (
+    (q.context ? "<pre>" + escapeText(q.context) + "</pre>" : "") +
+    (q.id.startsWith("QUERYING") ? students : "") +
+    '<h2 id="prompt">' +
+    escapeText(q.prompt) +
+    "</h2>" +
+    (q.code ? "<pre>" + escapeText(q.code) + "</pre>" : "")
+  );
+}
+
+function choices(q: Question, attempt: Attempt) {
+  const value = attempt.answers[q.id] ?? attempt.drafts?.[q.id] ?? "";
+  if (!q.choices.length) {
+    return `<textarea aria-labelledby="prompt" spellcheck="false" placeholder="Your answer" rows="2">${escapeText(value)}</textarea>
+      <button id="check" class="primary" ${value.trim() ? "" : "disabled"}>Check answer</button>`;
+  }
+  return [...choiceKeys(q, attempt)]
+    .map((key, i) => {
+      const text = q.choices[letters.indexOf(key)];
+      return `
+    <label class="choice"><input type="radio" name="answer" value="${key}" ${value === key ? "checked" : ""}>
+      <span>${letters[i]}</span><span class="${text.includes("\n") ? "code" : ""}">${escapeText(text)}</span>
+    </label>`;
+    })
+    .join("");
+}
+
+function answered(a: Attempt) {
+  return a.order.filter((id) => a.answers[id]?.trim()).length;
+}
+
+function displayAnswer(q: Question, a: Attempt, value: string) {
+  if (!q.choices.length) return escapeText(value);
+  const position = choiceKeys(q, a).indexOf(value);
+  return escapeText(letters[position] + ". " + q.choices[letters.indexOf(value)]);
+}
+
+function showFeedback(a: Attempt, reveal = false) {
+  const q = questionById(subject, a.order[a.position]);
+  const value = a.answers[q.id];
+  if (!value?.trim()) return;
+  const right = correct(q, value);
+  const feedback = root.querySelector<HTMLElement>(".feedback")!;
+  feedback.classList.add(right ? "right" : "wrong");
+  feedback.innerHTML = `<strong>${right ? "Correct" : "Incorrect"}</strong>
+    <span>${right ? "" : "Correct answer · "}${displayAnswer(q, a, q.answer)}</span>`;
+  root.querySelectorAll<HTMLInputElement>(".choice input").forEach(input => {
+    input.disabled = true;
+    const row = input.closest("label")!;
+    if (input.value === q.answer) row.classList.add("right");
+    else if (input.checked) row.classList.add("wrong");
+  });
+  const field = root.querySelector("textarea");
+  if (field) {
+    field.readOnly = true;
+    root.querySelector("#check")?.remove();
+  }
+  if (reveal) {
+    feedback.focus({ preventScroll: true });
+    feedback.scrollIntoView({ block: "nearest" });
+  }
+}
+
+function quiz(a: Attempt) {
+  const pos = a.position;
+  const total = a.order.length;
+  const q = questionById(subject, a.order[pos]);
+  const map = a.order
+    .map(
+      (id, i) =>
+        `<button data-jump="${i}" aria-label="Question ${i + 1}${a.answers[id]?.trim() ? ", answered" : ""}" class="${a.answers[id]?.trim() ? "filled" : ""}" aria-current="${pos === i}">${i + 1}</button>`,
+    )
+    .join("");
+  return `<main class="sheet">
+    <div class="bar">${label(subjects[subject])}<button id="reset">Reset</button></div>
+    <progress value="${answered(a)}" max="${total}" aria-label="Answered"></progress>
+    <div class="bar"><button id="map" aria-expanded="${showMap}">Questions ${showMap ? "−" : "+"}</button>
+      <span>Question ${pos + 1} of ${total}</span></div>
+    ${showMap ? '<div class="map">' + map + "</div>" : ""}
+    <section>${prompt(q)}<div class="choices" role="group" aria-labelledby="prompt">${choices(q, a)}</div>
+      <div class="feedback" role="status" tabindex="-1"></div></section>
+    <div class="actions"><button id="prev" ${pos === 0 ? "disabled" : ""}>Previous</button>
+    <button id="submit" class="${pos === total - 1 ? "primary" : ""}">Finish quiz</button>
+    ${pos < total - 1 ? '<button class="primary" id="next">Next ' + arrow + "</button>" : ""}</div>
+  </main>`;
+}
+
+function score(a: Attempt) {
+  return a.order.filter((id) => correct(questionById(subject, id), a.answers[id])).length;
+}
+
+function results(a: Attempt) {
+  const total = a.order.length;
+  const points = score(a);
+  const best = progress[subject].scores.reduce(
+    (high, entry) => entry.total === total ? Math.max(high, entry.points) : high,
+    points,
+  );
+  return `<main class="sheet results">${label(subjects[subject])}
+    <h1>${points} / ${total}</h1>
+    <p>${Math.round((points / total) * 100)}% &nbsp; · &nbsp; Best ${best} / ${total}</p>
+    <div class="stats"><span>${points} correct</span><span>${answered(a) - points} incorrect</span><span>${total - answered(a)} unanswered</span></div>
+    <div class="actions"><a href="#">Home</a><a href="#${subject}/review">Review answers</a>
+    <button class="primary" id="retry">Try again ${arrow}</button></div></main>`;
+}
+
+function review(a: Attempt) {
+  return `<main class="sheet">${label(subjects[subject] + " / Review")}${a.order
+    .map((id, i) => {
+      const q = questionById(subject, id);
+      const value = a.answers[id] ?? "";
+      const right = correct(q, value);
+      return `<article>${label(i + 1 + " · " + (right ? "Correct" : value.trim() ? "Incorrect" : "Unanswered"))}
+      ${prompt(q).replace(' id="prompt"', "")}
+      ${right || !value.trim() ? "" : "<p>Your answer<br>" + displayAnswer(q, a, value) + "</p>"}
+      <p>Correct answer<br><b>${displayAnswer(q, a, q.answer)}</b></p></article>`;
+    })
+    .join("")}<a href="#${subject}/results">Back to results</a></main>`;
+}
+
+function render() {
+  const [key, page, source] = location.hash.slice(1).split("/");
+  document.documentElement.classList.toggle("light", light);
+  if (key === "reviewer") {
+    const origin = page === "elective" || page === "web" ? page : "";
+    const back = origin && ["quiz", "results", "review"].includes(source)
+      ? origin + "/" + source : origin;
+    document.body.dataset.screen = "reviewer";
+    root.innerHTML = header(back, true) + '<main class="reader"></main>';
+    openReviewer(root.querySelector(".reader")!, origin || "elective");
+  } else if (key !== "elective" && key !== "web") {
+    document.body.dataset.screen = "home";
+    root.innerHTML = header(null) + menu(true);
+  } else {
+    subject = key;
+    const state = progress[subject];
+    if (page === "quiz") {
+      if (!state.active && state.last) {
+        location.replace("#" + subject + "/results");
+        return;
+      }
+      if (!state.active) {
+        state.active = start(subject);
+        save();
+      }
+      document.body.dataset.screen = "quiz";
+      root.innerHTML = header(subject) + quiz(state.active);
+      showFeedback(state.active);
+    } else if (state.last && page === "review") {
+      document.body.dataset.screen = "review";
+      root.innerHTML = header(subject + "/results") + review(state.last);
+    } else if (state.last && page === "results") {
+      document.body.dataset.screen = "results";
+      root.innerHTML = header(subject) + results(state.last);
+    } else {
+      document.body.dataset.screen = subject;
+      root.innerHTML = header("") + menu(false);
+    }
+  }
+  warn();
+  window.scrollTo(0, 0);
+}
+
+function fresh() {
+  const state = progress[subject];
+  state.active = start(subject, state.active ?? state.last);
+  save();
+  showMap = false;
+  if (location.hash.endsWith("/quiz")) render();
+  else location.hash = subject + "/quiz";
+}
+
+function submit(a: Attempt) {
+  const state = progress[subject];
+  state.last = a;
+  state.scores.push({ points: score(a), total: a.order.length });
+  delete state.active;
+  save();
+  location.replace("#" + subject + "/results");
+}
+
+root.addEventListener("input", (e) => {
+  if (document.body.dataset.screen !== "quiz") return;
+  const target = e.target;
+  const a = progress[subject].active;
+  if (
+    !a ||
+    !(
+      target instanceof HTMLInputElement ||
+      target instanceof HTMLTextAreaElement
+    )
+  )
+    return;
+  if (target instanceof HTMLTextAreaElement) {
+    (a.drafts ??= {})[a.order[a.position]] = target.value;
+    root.querySelector<HTMLButtonElement>("#check")!.disabled = !target.value.trim();
+    save();
+    return;
+  }
+  recordAnswer(a, target.value);
+});
+
+function recordAnswer(a: Attempt, value: string) {
+  const id = a.order[a.position];
+  if (!value.trim() || a.answers[id]?.trim()) return;
+  a.answers[id] = value;
+  if (a.drafts) delete a.drafts[id];
+  save();
+  root.querySelector("progress")!.value = answered(a);
+  const jump = root.querySelector<HTMLButtonElement>('[aria-current="true"]');
+  if (jump) {
+    jump.classList.add("filled");
+    jump.ariaLabel = "Question " + (a.position + 1) + ", answered";
+  }
+  showFeedback(a, true);
+}
+
+root.addEventListener("click", (event) => {
+  const button = (event.target as Element).closest("button");
+  if (!button || button.closest(".reader")) return;
+  if (button.id === "theme") {
+    light = !light;
+    document.documentElement.classList.toggle("light", light);
+    button.innerHTML = '<span class="orb"></span>' + (light ? "Light" : "Dark");
+    button.ariaLabel = "Switch to " + (light ? "dark" : "light") + " mode";
+    try {
+      localStorage.setItem("finals-theme", light ? "light" : "dark");
+    } catch {
+      storageWarning = true;
+      warn();
+    }
+    return;
+  }
+  const a = progress[subject].active;
+  if (button.id === "retry") {
+    if (a)
+      confirmAction("Replace your unfinished attempt?", "Try again", fresh);
+    else fresh();
+    return;
+  }
+  if (!a) return;
+  const draft = a.drafts?.[a.order[a.position]];
+  if (draft?.trim() && ["check", "next", "submit"].includes(button.id)) {
+    recordAnswer(a, draft);
+    return;
+  }
+  if (button.id === "reset") {
+    confirmAction("Reset this attempt?", "Reset", fresh);
+    return;
+  }
+  if (button.id === "submit") {
+    const skipped = a.order.length - answered(a);
+    if (skipped)
+      confirmAction(skipped + " unanswered. Finish anyway?", "Finish quiz", () =>
+        submit(a),
+      );
+    else submit(a);
+    return;
+  }
+  if (button.id === "map") {
+    showMap = !showMap;
+  } else {
+    showMap = false;
+    if (button.dataset.jump) a.position = Number(button.dataset.jump);
+    if (button.id === "prev") a.position--;
+    if (button.id === "next") a.position++;
+    save();
+  }
+  render();
+  root
+    .querySelector<HTMLElement>(
+      showMap
+        ? "[aria-current=true]"
+        : ".choices input:checked, textarea, .choices input",
+    )
+    ?.focus({ preventScroll: true });
+});
+window.addEventListener("hashchange", () => {
+  showMap = false;
+  render();
+});
+render();

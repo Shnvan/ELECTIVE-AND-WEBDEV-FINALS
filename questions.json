@@ -1,0 +1,2676 @@
+{
+  "elective": [
+    {
+      "id": "2-1",
+      "prompt": "What is a key difference between natural language and machine language?",
+      "choices": [
+        "Natural language is exact and predefined.",
+        "Machine language is flexible and context-based.",
+        "Natural language can be ambiguous, while machine language is exact and uses binary code.",
+        "Machine language is used by humans to communicate."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "2-2",
+      "prompt": "Why is natural language considered \"ambiguous?",
+      "choices": [
+        "It only uses 0s and 1s.",
+        "One word or sentence can have more than one meaning (e.g., the word \"bow\")",
+        "It never changes over time.",
+        "Computers process it instantly without additional systems."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "2-3",
+      "prompt": "Which of the following is an example of \"Sentiment Analysis\" in machine learning?",
+      "choices": [
+        "Translating text from English to Filipino.",
+        "Identifying whether an email is spam or not.",
+        "Determining whether a review is positive, negative, or neutral.",
+        "Shortening a long document while keeping the main ideas."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "2-4",
+      "prompt": "Which component of a voice application is responsible for converting the system's text response back into spoken audio?",
+      "choices": [
+        "Speech-to-Text (ASR/STT)",
+        "Dialogue manager",
+        "Text-to-Speech (TTS)",
+        "Voice channel"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "2-5",
+      "prompt": "What is the main function of Automatic Speech Recognition (ASR)?",
+      "choices": [
+        "Generating human language in the form of written text.",
+        "Listening to human speech and turning it into accurate, machine-readable text.",
+        "Translating text from one language to another.",
+        "Altering the volume, pitch, and speed of an AI voice."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "2-6",
+      "prompt": "What is the primary purpose of Natural Language Understanding (NLU)?",
+      "choices": [
+        "To produce sentences in natural language.",
+        "To convert written text into spoken words.",
+        "To help computers understand the meaning, intention, and context of human language.",
+        "To convert spoken words into written text."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "2-7",
+      "prompt": "In the context of audiovisual translation, what is Respeaking?",
+      "choices": [
+        "Building a direct speech-to-speech translation model.",
+        "Combining interpreting with live subtitling through the power of ASR technology.",
+        "Translators reading their drafts aloud to check for errors.",
+        "Generating automated customer service messages."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "2-8",
+      "prompt": "Which AI architecture has become the dominant mode of NLP for processing huge volumes of text and capturing complex syntactic relationships?",
+      "choices": [
+        "Deep Learning & Transformers (like BERT and GPT)",
+        "IVR phone systems",
+        "Vocoder networks",
+        "Unsupervised learning algorithms exclusively"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "2-9",
+      "prompt": "A customer interacts with a hotel booking voice assistant. The user initially says, \"I'd like to book a room,\" which the system registers as the primary action to perform. The system then asks, \"Which city?\" and the user replies, \"New York City.\" In the context of Natural Language Understanding (NLU) components, what does the specific input \"New York City\" represent?",
+      "choices": [
+        "An Intent, because it performs the final action in response to natural language user input.",
+        "An Utterance, because it is the mechanism that generates the final reservation.",
+        "A Slot, because it is the specific input data required by the system to fulfill the user's intent.",
+        "Fulfillment, because it completes the conversational dialogue turn."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "2-10",
+      "prompt": "A hospital's new Automatic Speech Recognition (ASR) system is successfully filtering out background noise and mapping basic acoustic patterns to phonemes perfectly. However, the system is outputting grammatically nonsensical sentences because it cannot figure out which words make sense together in a medical context (e.g., mistaking \"recognize speech\" for \"wreck a nice beach\"). Based on the ASR pipeline, which specific stage needs to be improved?",
+      "choices": [
+        "Audio capture & preprocessing, because the background noise is still causing interference.",
+        "Feature extraction, because the audio waveforms are not being converted into spectrograms properly.",
+        "Acoustic modeling, because the neural network is failing to map acoustic patterns to phonemes.",
+        "Language modeling & decoding, because the system is failing to use context and probability to pick the likeliest word sequence."
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "4-1",
+      "prompt": "Allows users to interact with devices or applications through voice commands instead of screens or physical controls.",
+      "choices": [
+        "DUI",
+        "CNN",
+        "ABS-CBN",
+        "VUI"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "4-2",
+      "prompt": "The following are examples of a Voice-User Interface except:",
+      "choices": [
+        "Siri",
+        "Alexa",
+        "Agnes",
+        "Google Voice"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "4-3",
+      "prompt": "Andrea asks Siri, \"What is the weather today?\" Her iPhone responds with the current weather information. Which concept best explains this interaction?",
+      "choices": [
+        "Speech recognition",
+        "Voice-based interaction",
+        "Natural language processing",
+        "Text-to-speech"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "4-4",
+      "prompt": "The process of creating software applications or systems.",
+      "choices": [
+        "Application logic",
+        "API",
+        "Application development",
+        "Text-to-speech"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "4-5",
+      "prompt": "This component produces a spoken response.",
+      "choices": [
+        "Text-to-speech",
+        "Command Processing",
+        "Speech Recognition",
+        "Voice Command"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "4-6",
+      "prompt": "What is speech input?",
+      "choices": [
+        "It allows users to communicate with a computer through spoken words instead of typing.",
+        "It allows computers to generate sounds without user interaction.",
+        "It converts written text into images for the user.",
+        "It allows users to control a computer only through physical buttons."
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "4-7",
+      "prompt": "Two users say the same command, but the system recognizes only one correctly because they have different accents and speaking speeds. What does this situation demonstrate?",
+      "choices": [
+        "Speech recognition works only for one specific command.",
+        "Microphones cannot capture different voices.",
+        "Speech input does not require audio processing.",
+        "Speech recognition accuracy can be affected by accent, dialect, and speaking speed."
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "4-8",
+      "prompt": "It's a spoken instruction that a device interprets and executes, allowing users to control functions without physical input.",
+      "choices": [
+        "Voice Command",
+        "Speech Recognition",
+        "Command Processing",
+        "Application Logic"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "4-9",
+      "prompt": "What is the primary purpose of a wake word on a voice command device?",
+      "choices": [
+        "To encrypt voice data before sending it to the cloud",
+        "To activate the device so it begins listening for a command",
+        "To improve the microphone’s audio quality",
+        "To connect the device to a Wi-Fi network"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "7-1",
+      "prompt": "What is the main purpose of retrieval-augmented generation (RAG)?",
+      "choices": [
+        "To train a new model from scratch for every question",
+        "To provide relevant retrieved information as context for an answer",
+        "To automatically tune database queries for faster execution",
+        "To assign user roles and permissions within an application"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "7-2",
+      "prompt": "Which activity represents “With Me Work” in the Prosci AI Integration Framework?",
+      "choices": [
+        "A student independently decides what to submit.",
+        "AI formats an approved reference list for later checking.",
+        "A student and AI brainstorm and improve an explanation together.",
+        "A student writes an entire report without using AI."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "7-3",
+      "prompt": "Which branch of AI focuses on understanding and generating human language?",
+      "choices": [
+        "Natural Language Processing",
+        "Computer Vision",
+        "Deep Learning",
+        "Reinforcement Learning"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "7-4",
+      "prompt": "Which description matches the theoretical concept of Artificial General Intelligence (AGI)?",
+      "choices": [
+        "AI designed to perform a specific, narrow task",
+        "AI that surpasses human intelligence across all fields",
+        "AI restricted to following fixed, manually written rules",
+        "AI with human-level ability to learn and apply knowledge across intellectual tasks"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "7-5",
+      "prompt": "A model is trained on emails, each labeled “spam” or “not spam.” Which learning approach is being used?",
+      "choices": [
+        "Unsupervised learning",
+        "Reinforcement learning",
+        "Supervised learning",
+        "Semi-supervised learning"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "7-6",
+      "prompt": "A game-playing agent learns by taking actions and receiving rewards or penalties. Which learning approach does this describe?",
+      "choices": [
+        "Unsupervised learning",
+        "Reinforcement learning",
+        "Supervised learning",
+        "Semi-supervised learning"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "7-7",
+      "prompt": "Which dataset partition is used to compare candidate models and choose hyperparameter settings?",
+      "choices": [
+        "Training set",
+        "Test set",
+        "Entire unsplit dataset",
+        "Validation set"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "7-8",
+      "prompt": "A model correctly identifies 12 out of 20 students who actually fail. What is its recall for the “fail” class?",
+      "choices": [
+        "60%",
+        "75%",
+        "80%",
+        "88%"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "7-9",
+      "prompt": "A machine learning model is trained to flag struggling students for early intervention. Out of 100 students, the model flags 16 students as failing. Upon checking actual final grades, 12 of those 16 actually failed, while 4 actually passed. What is the Precision of the model for the \"fail\" class?",
+      "choices": [
+        "60%",
+        "67%",
+        "75%",
+        "80%"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "7-10",
+      "prompt": "In a test set of 100 total students, 12 failing students were correctly flagged (TP), 76 passing students were correctly identified (TN), 4 passing students were falsely flagged (FP), and 8 failing students were missed (FN). What is the Overall Accuracy of the model?",
+      "choices": [
+        "66.7%",
+        "75%",
+        "80%",
+        "88%"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "6-1",
+      "prompt": "What is the main purpose of human pose estimation?",
+      "choices": [
+        "To identify body-part positions",
+        "To recognize spoken commands",
+        "To measure internet speed",
+        "To store camera recordings"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "6-2",
+      "prompt": "What does a confidence score tell us about a detected body keypoint?",
+      "choices": [
+        "The person's movement speed",
+        "How strongly the model supports the estimate",
+        "How many gestures are available",
+        "How long the gesture was held"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "6-3",
+      "prompt": "What does PoseNet mainly detect in an image?",
+      "choices": [
+        "The person's exact thoughts",
+        "The person's voice",
+        "Body keypoints such as wrists and shoulders",
+        "Commands for an application"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "6-4",
+      "prompt": "What is the purpose of a heatmap in PoseNet?",
+      "choices": [
+        "To measure the camera's temperature",
+        "To save recognized gestures",
+        "To choose application colors",
+        "To show likely locations of a body keypoint"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "6-5",
+      "prompt": "Which example best represents a static gesture?",
+      "choices": [
+        "Holding one hand above the shoulder",
+        "Waving a hand from left to right",
+        "Walking across the room",
+        "Moving an arm up and down"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "6-6",
+      "prompt": "What makes a dynamic gesture different from a static gesture?",
+      "choices": [
+        "It always requires two people",
+        "It depends on movement over time",
+        "It cannot be recognized by a computer",
+        "It requires a 3D camera"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "6-7",
+      "prompt": "What is a gesture vocabulary in an application?",
+      "choices": [
+        "The words displayed on the screen",
+        "The number of detected people",
+        "The set of gestures the application is designed to recognize",
+        "The list of camera settings"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "6-8",
+      "prompt": "Why is feature extraction important in gesture recognition?",
+      "choices": [
+        "It changes the appearance of the camera",
+        "It automatically advances every card",
+        "It removes all tracking errors",
+        "It converts body keypoints into useful measurements"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "6-9",
+      "prompt": "Why does the presentation application require a 1-second hand-raise hold?",
+      "choices": [
+        "To help avoid accidental command activation",
+        "To add more keypoints to PoseNet",
+        "To change a 2D pose into 3D",
+        "To train the model again"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "6-10",
+      "prompt": "What should the application do when it cannot reliably detect the required body keypoints?",
+      "choices": [
+        "Assume the hand is lowered",
+        "Show that tracking is uncertain",
+        "Keep advancing presentation cards",
+        "Treat the gesture as successfully completed"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "8-1",
+      "prompt": "What is the core definition of Reinforcement Learning (RL)?",
+      "choices": [
+        "Learning by memorizing instructions and rules",
+        "Learning by doing, through trial and feedback rather than an instruction manual",
+        "Learning by observing other agents only",
+        "Learning through repeated reading and studying"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "8-2",
+      "prompt": "What is the primary role of the \"agent\" in reinforcement learning?",
+      "choices": [
+        "To create the environment",
+        "To provide rewards to other agents",
+        "To act as the learner and decision-maker",
+        "To set the rules of the system"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "8-3",
+      "prompt": "Which of the following best describes the \"environment\"?",
+      "choices": [
+        "The brain of the agent",
+        "The reward collected by the agent",
+        "The available actions of the agent",
+        "Everything outside the agent, including its rules, obstacles, and possibilities"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "8-4",
+      "prompt": "In reinforcement learning, what is a \"state\"?",
+      "choices": [
+        "A snapshot of the current situation provided by the environment",
+        "The total reward collected by the agent",
+        "A list of all possible actions",
+        "The final goal of the agent"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "8-5",
+      "prompt": "What term is used to describe the full set of possible moves or choices available to an agent at any moment?",
+      "choices": [
+        "Reward Function",
+        "State Space",
+        "Action Space",
+        "Environment"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "8-6",
+      "prompt": "What are the two main kinds of action spaces mentioned in the presentation?",
+      "choices": [
+        "Positive and Negative",
+        "Discrete and Continuous",
+        "Static and Dynamic",
+        "Simple and Complex"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "8-7",
+      "prompt": "Which of the following is an example of a discrete action space?",
+      "choices": [
+        "Choosing a speed between 0 and 100 km/h",
+        "Adjusting a steering angle within a range",
+        "Selecting a temperature between 20°C and 30°C",
+        "Moving up, down, left, or right"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "8-8",
+      "prompt": "Which of the following is an example of a continuous action space?",
+      "choices": [
+        "Choosing a steering angle or speed within a range",
+        "Moving left or right",
+        "Selecting between jumping or running",
+        "Choosing between four available directions"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "8-9",
+      "prompt": "What is the purpose of a \"reward\" in reinforcement learning?",
+      "choices": [
+        "To determine the agent's identity",
+        "To control the environment's rules",
+        "To serve as a feedback signal telling the agent how good or bad its last action was",
+        "To limit the number of actions available"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "8-10",
+      "prompt": "What is the ultimate goal of the agent regarding rewards?",
+      "choices": [
+        "To finish the task as quickly as possible",
+        "To collect as much total reward as possible over time (long-term score)",
+        "To avoid taking any actions",
+        "To receive the same reward after every action"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-1",
+      "prompt": "It allows users to interact and communicate with technology using spoken language instead of traditional inputs like keyboards or touchscreens.",
+      "choices": [
+        "VBI",
+        "BMI",
+        "VVM",
+        "SARA"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-2",
+      "prompt": "In what year did Bell Labs create Audrey, one of the first voice systems?",
+      "choices": [
+        "1952",
+        "2012",
+        "1982",
+        "658 B.C.E."
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-3",
+      "prompt": "What is the first step in developing a Voice User Interface (VUI)?",
+      "choices": [
+        "Do establish persona",
+        "Do monitor and iterate",
+        "Do research",
+        "Do bidubidapdap"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-4",
+      "prompt": "It is the creation of artificial speech derived from written text, where an AI-generated voice is used by a computer to simulate spoken language (e.g., Alexa and Siri's voices).",
+      "choices": [
+        "Speech Synthesis",
+        "Research Synthesis",
+        "Audio Capture",
+        "Aaron Bayanban"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-5",
+      "prompt": "Why is VUI important?",
+      "choices": [
+        "It makes technology accessible without buttons, especially for people with disabilities.",
+        "It improves battery life, especially for people who use smartphones daily.",
+        "It makes devices run faster, especially for people with older phones.",
+        "It makes devices cheaper to produce, especially for large technology companies."
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-6",
+      "prompt": "Capturing spoken human voice via a microphone and converting physical sound waves into digital signals that a computer can process and understand is called:",
+      "choices": [
+        "Speech Output",
+        "Speach Input",
+        "Speach Output",
+        "Speech Input"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-7",
+      "prompt": "In which step of developing a Voice User Interface (VUI) do we use sample dialogues with different accents, dialects, speech patterns, and vocabulary?",
+      "choices": [
+        "Prototype and iterate",
+        "Prototype and test",
+        "Theater script",
+        "Movie script"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-8",
+      "prompt": "It is a system that allows users to communicate through speech or spoken commands to a device.",
+      "choices": [
+        "VUI",
+        "VIU",
+        "MISSU",
+        "IV of Spades"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-9",
+      "prompt": "If a system remembers a previous part of the conversation, which core development design of Voice-Based Interaction (VBI) does it demonstrate?",
+      "choices": [
+        "Content Management",
+        "Context Management",
+        "Content Creator",
+        "Context Creator"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-10",
+      "prompt": "What could Shoebox, introduced in 1962, understand?",
+      "choices": [
+        "16 English Words",
+        "10 Chinese Words",
+        "Alphabet",
+        "Numbers"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-11",
+      "prompt": "A virtual assistant receives the command, “Set an alarm for 6 AM.” Which language- processing stage identifies what the user wants to do?",
+      "choices": [
+        "Tokenization",
+        "Intent Recognition",
+        "Response Generation",
+        "Semantic Analysis"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-12",
+      "prompt": "Which language-processing stage identifies the meaning of words and sentences?",
+      "choices": [
+        "Tokenization",
+        "Parsing",
+        "Semantic Analysis",
+        "Response Generation"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-13",
+      "prompt": "A translation system learns from previously translated documents and uses patterns in those texts to predict translations. Which approach best describes it?",
+      "choices": [
+        "Rule-Based Translation",
+        "Text-to-Speech",
+        "Statistical Translation",
+        "LLM-Based Translation"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-14",
+      "prompt": "What is Neural Machine Translation (NMT)?",
+      "choices": [
+        "A translation method that uses neural networks to produce fluent and natural translations.",
+        "A software application that translates text, speech, or images from one language to another.",
+        "A field of AI that enables computers to understand and communicate using human language.",
+        "A method that relies exclusively on predefined dictionaries and grammar rules."
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-15",
+      "prompt": "Which technology converts written text into spoken words using a computer-generated voice?",
+      "choices": [
+        "Speech Recognition",
+        "Semantic Analysis",
+        "Text-to-Speech (TTS)",
+        "Statistical Translation"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-16",
+      "prompt": "Which of the following lists the four types of machine translation?",
+      "choices": [
+        "Text-Based, Voice-Based, Image-Based, and Video-Based Translation",
+        "Rule-Based, Neural Machine, Statistical, and LLM-Based Translation",
+        "Rule-Based, Neural Machine, Statistical, and Visual Translation",
+        "Rule-Based, Neural Machine, Statistical, and Intent Translation"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-17",
+      "prompt": "What is a Natural Language Application?",
+      "choices": [
+        "A program used only to store and organize computer files.",
+        "Software that uses AI to read, understand, interpret, or generate human language in text or spoken form.",
+        "A system that translates languages using only dictionaries and grammar rules.",
+        "An application that converts spoken words into written text only."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-18",
+      "prompt": "After processing a user's question, a chatbot creates and displays an appropriate answer. Which language-processing stage is responsible for this?",
+      "choices": [
+        "Parsing",
+        "Intent Recognition",
+        "Tokenization",
+        "Response Generation"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-19",
+      "prompt": "What is Natural Language Processing (NLP)?",
+      "choices": [
+        "A subfield of computer science and artificial intelligence that enables computers to understand and communicate using human language.",
+        "A translation method that uses neural networks to produce fluent and natural translations.",
+        "A technology that converts written text into spoken audio.",
+        "A software application that translates text, speech, or images from one language to another."
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-20",
+      "prompt": "A translation system relies on dictionaries, grammar rules, and predefined language patterns. Which type of machine translation does it use?",
+      "choices": [
+        "Statistical Translation",
+        "LLM-Based Translation",
+        "Neural Machine Translation",
+        "Rule-Based Translation"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-21",
+      "prompt": "What is the main purpose of modeling in Machine Learning?",
+      "choices": [
+        "To manually organize information",
+        "To learn patterns from data and make predictions",
+        "To create computer hardware",
+        "To store large amounts of data"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-22",
+      "prompt": "What happens when a machine learning model experiences overfitting?",
+      "choices": [
+        "It cannot process any training data",
+        "It performs poorly on both training and new data",
+        "It memorizes training data but performs poorly on new data",
+        "It automatically improves its accuracy"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-23",
+      "prompt": "Which type of dataset is organized into rows and columns, such as spreadsheets and student records?",
+      "choices": [
+        "Unstructured Data",
+        "Labeled Data",
+        "Structured Data",
+        "Unlabeled Data"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-24",
+      "prompt": "A school develops a machine learning model to predict student performance. However, most of its training data comes from students with high attendance and good grades, making the dataset less representative of the entire student population. What dataset quality issue does this illustrate?",
+      "choices": [
+        "Data Leakage",
+        "Class Imbalance",
+        "Dataset Bias",
+        "Missing Data"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-25",
+      "prompt": "What is the iterative optimization process in which algorithms process preprocessed data and update internal weights?",
+      "choices": [
+        "Algorithms",
+        "Training Models",
+        "Predictions",
+        "All Model"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-26",
+      "prompt": "The model trains on labeled data where every input is paired with its correct answer key. What type of learning is this?",
+      "choices": [
+        "Supervised Learning",
+        "Unsupervised Learning",
+        "Reinforcement Learning",
+        "Learns"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-27",
+      "prompt": "Which performance metric measures the proportion of total correct predictions, both positive and negative, out of all predictions made by a model?",
+      "choices": [
+        "Precision",
+        "Recall",
+        "Accuracy",
+        "F1-Score"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-28",
+      "prompt": "Which performance metric calculates the ratio of true positive predictions to all actual positive instances in the dataset?",
+      "choices": [
+        "Accuracy",
+        "Recall",
+        "Precision",
+        "Specificity"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-29",
+      "prompt": "In the applied machine learning workflow, which stage involves identifying business objectives and setting success metrics or KPIs?",
+      "choices": [
+        "Problem Definition",
+        "Model Deployment",
+        "Feature Engineering",
+        "Data Preprocessing"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-30",
+      "prompt": "In which stage of the machine learning workflow do we perform Exploratory Data Analysis (EDA) and Feature Engineering?",
+      "choices": [
+        "Stage 5",
+        "Stage 1",
+        "Stage 3",
+        "Stage 6"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-31",
+      "prompt": "What primary model configuration does PoseNet utilize to identify key human anatomical features?",
+      "choices": [
+        "Mapping 32 muscular junction locations onto 3D kinetic mesh surfaces.",
+        "Detecting 17 distinct keypoints across single or multiple human figures.",
+        "Tracking 21 joint landmark coordinates limited to single-person inputs.",
+        "Extracting 12 skeletal segment vectors from depth-aware camera signals."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-32",
+      "prompt": "Holding a fixed “thumbs-up” or “stop” hand position for a specific duration is classified as which type of gesture?",
+      "choices": [
+        "Dynamic Gestures",
+        "Static Gestures (Postures)",
+        "Fine-Grained Movements",
+        "Whole-Body Movements"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-33",
+      "prompt": "If a moving human is being filmed, what computer-vision element should be used?",
+      "choices": [
+        "Pose Estimation",
+        "Motion Tracking",
+        "Both",
+        "X-Ray Vision"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-34",
+      "prompt": "Which tool is used to identify keypoints in a human pose or figure?",
+      "choices": [
+        "PostMan",
+        "PoseUp",
+        "PoseNet",
+        "PisoNet"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-35",
+      "prompt": "What is the primary difference between Application Integration and Data Integration?",
+      "choices": [
+        "Application Integration focuses on building unified customer tables, while Data Integration focuses on raw API calls.",
+        "Application Integration focuses on actions and automated workflows triggered by events, while Data Integration focuses on maintaining consistent records and analytics views.",
+        "Application Integration strictly uses point-to-point connections, while Data Integration relies exclusively on event-driven architecture.",
+        "There is no difference; both strictly refer to copying database records between systems."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-36",
+      "prompt": "Which integration pattern is simple to implement at first but becomes a complex, tangled “spaghetti” architecture as the number of connected applications grows?",
+      "choices": [
+        "Event-driven architecture",
+        "Hub-and-spoke / ESB style",
+        "Point-to-point",
+        "API-led / platform style"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-37",
+      "prompt": "Which type of Human Movement and Gesture Recognition (HMGR) relies on wearable devices or embedded hardware like Inertial Measurement Units (IMUs) and surface Electromyography (SEMG) sensors?",
+      "choices": [
+        "Vision-Based Recognition",
+        "Sensor-Based Recognition",
+        "Device-Free/Ambient Sensing",
+        "Dance Movements"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-38",
+      "prompt": "Which type of movement describes precise micro-gestures involving specific finger placements, wrist rotations, or subtle facial and lip movements?",
+      "choices": [
+        "Whole-Body Movements",
+        "Fine-Grained Movements",
+        "Dynamic Gestures",
+        "Static Gestures"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-39",
+      "prompt": "In a gesture-controlled presentation system, what should happen after the system recognizes a predefined gesture?",
+      "choices": [
+        "The system should automatically delete the video frames.",
+        "The system should convert the gesture into an appropriate command through application integration.",
+        "The system should stop detecting body keypoints permanently.",
+        "The system should store the gesture only as an image, without triggering an action."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-40",
+      "prompt": "A fitness application records a person's body movements across multiple video frames to analyze how their exercise form changes over time. Which technology is most directly responsible for tracking these changes?",
+      "choices": [
+        "Computer Vision",
+        "Application Integration",
+        "Motion Tracking",
+        "API Gateway"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-41",
+      "prompt": "What is the difference between reinforcement learning and an intelligent agent?",
+      "choices": [
+        "Reinforcement learning learns through trial and error, while an intelligent agent observes its surroundings, makes decisions, and takes actions.",
+        "Reinforcement learning calls for help, while an intelligent agent asks ChatGPT.",
+        "Reinforcement learning observes its surroundings, while an intelligent agent learns through trials.",
+        "Reinforcement learning makes sure it's strong enough to eat bullets, while an intelligent agent makes sure it doesn't encounter gunfire."
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-42",
+      "prompt": "Which of these is NOT a characteristic of a reinforcement learning environment?",
+      "choices": [
+        "Dynamite Intersection",
+        "State and rewards",
+        "Versatility",
+        "Scalability"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-43",
+      "prompt": "What is an agent?",
+      "choices": [
+        "He's a semi-aquatic egg-laying mammal of action.",
+        "Learner or decision-maker",
+        "Double 0 Seven",
+        "The choice it can make"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-44",
+      "prompt": "What is a reward?",
+      "choices": [
+        "Libreng pagkain galing sa kaibigan",
+        "Sya",
+        "The choices it can make",
+        "Feedback after an action"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-45",
+      "prompt": "What type of reinforcement learning allows the agent to construct its own internal representation of how the environment functions?",
+      "choices": [
+        "Model-Free",
+        "Model-Runway",
+        "Model-Based",
+        "Model-Person"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-46",
+      "prompt": "Which is NOT a reinforcement learning technique?",
+      "choices": [
+        "QL",
+        "Sahara",
+        "DQN",
+        "PG"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-47",
+      "prompt": "Which of these is a challenge in reinforcement learning?",
+      "choices": [
+        "Solve complex problems",
+        "Can be data-intensive",
+        "Adaptability",
+        "Finds optimal solutions"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-48",
+      "prompt": "Which type of reinforcement learning skips building an explicit model of the environment?",
+      "choices": [
+        "Model-Free",
+        "Motel-Rent",
+        "Model-Based",
+        "Model-Runway"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-49",
+      "prompt": "Where in the reinforcement learning cycle does the environment change and give a reward?",
+      "choices": [
+        "Observe",
+        "Act",
+        "Receive Feedback",
+        "Learn"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-50",
+      "prompt": "What is the world or system where an AI agent interacts, makes decisions, and learns?",
+      "choices": [
+        "School",
+        "Data center",
+        "Environment",
+        ".ENV file"
+      ],
+      "answer": "C"
+    }
+  ],
+  "web": [
+    {
+      "id": "5-1",
+      "prompt": "Which symbol must be placed at the beginning of every variable name in PHP?",
+      "choices": [
+        "@",
+        "#",
+        "$",
+        "&"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "5-2",
+      "prompt": "Which PHP variable is used to retrieve data sent using the GET method?",
+      "choices": [
+        "$_FORM",
+        "$_SESSION",
+        "$_GET",
+        "$_POST"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "5-3",
+      "prompt": "A form uses method=\"GET\" and has an input with name=\"search\". If the user enters laptop, which URL most likely represents the submitted data?",
+      "choices": [
+        "website.com/search.php#search=laptop",
+        "website.com/search.php/laptop?method=GET",
+        "website.com/search.php/laptop",
+        "website.com/search.php?search=laptop"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "5-4",
+      "prompt": "It is an unexpected problem that occurs while a PHP script is running.",
+      "choices": [
+        "Exception",
+        "Input handling",
+        "Classes",
+        "Syntax Error"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "5-5",
+      "prompt": "It is used to access data submitted through a form.",
+      "choices": [
+        "$_GET",
+        "$_POST",
+        "$_SESSION",
+        "$_FORM"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "5-6",
+      "prompt": "This is a blueprint of code designed to define properties and methods.",
+      "choices": [
+        "PHP Class",
+        "PHP Room",
+        "PHP Objects",
+        "PHP Functions"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "5-7",
+      "prompt": "This help make code structured, organized, and easier to autoload.",
+      "choices": [
+        "Namespaces",
+        "Library",
+        "Connection",
+        "Storage"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "5-8",
+      "prompt": "Determine the output.",
+      "choices": [],
+      "answer": "Very Good",
+      "code": "<?php\n$grade = 85;\n\nif ($grade >= 90) {\n    echo \"Excellent\";\n} elseif ($grade >= 80) {\n    echo \"Very Good\";\n} else {\n    echo \"Needs Improvement\";\n}"
+    },
+    {
+      "id": "5-9",
+      "prompt": "Output ulit",
+      "choices": [],
+      "answer": "16",
+      "code": "<?php\n\nfunction calculate($a, $b) {\n    return ($a + $b) * 2;\n}\n\n$result = calculate(5, 3);\necho $result;\n\n?>"
+    },
+    {
+      "id": "5-10",
+      "prompt": "Last na output",
+      "choices": [],
+      "answer": "88",
+      "code": "<?php\n\n$student = [\n    \"name\" => \"Joben\",\n    \"grades\" => [85, 90, 88]\n];\n\necho $student[\"grades\"][2];\n\n?>"
+    },
+    {
+      "id": "1-1",
+      "prompt": "Which key uniquely identifies each record in a table?",
+      "choices": [
+        "Primary Key",
+        "Foreign Key",
+        "Composite Table",
+        "Relationship"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "1-2",
+      "prompt": "Which relationship means one record can be related to many records?",
+      "choices": [
+        "One-to-Many (1:M)",
+        "One-to-One (1:1)",
+        "Many-to-Many (M:N)",
+        "One-v-One (1v1)"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "1-3",
+      "prompt": "Which normal form removes partial dependencies from a composite key?",
+      "choices": [
+        "2NF",
+        "1NF",
+        "3NF",
+        "Denormalization"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "1-4",
+      "prompt": "What is one advantage of a soft delete over a hard delete?",
+      "choices": [
+        "The deleted data can be restored",
+        "The row is permanently removed",
+        "It automatically creates a new table",
+        "It removes all foreign keys"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "1-5",
+      "prompt": "In ACID properties, which property means that committed changes are permanently saved?",
+      "choices": [
+        "Durability",
+        "Consistency",
+        "Isolation",
+        "Atomicity"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "1-6",
+      "prompt": "Which SQL command permanently saves changes made during a transaction?",
+      "choices": [
+        "COMMIT",
+        "ROLLBACK",
+        "UPDATE",
+        "SELECT"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "1-7",
+      "prompt": "The process of organizing data into smaller, related tables to reduce redundancy and prevent inconsistencies.",
+      "choices": [],
+      "answer": "NORMALIZATION"
+    },
+    {
+      "id": "1-8",
+      "prompt": "A database operation that cancels changes made during the current transaction.",
+      "choices": [],
+      "answer": "ROLLBACK"
+    },
+    {
+      "id": "QUERYING-1",
+      "prompt": "Delete the student whose student_id is 3.",
+      "choices": [],
+      "answer": "DELETE FROM students WHERE student_id = 3;"
+    },
+    {
+      "id": "QUERYING-2",
+      "prompt": "Write a query to display all records from students.",
+      "choices": [],
+      "answer": "SELECT * FROM students;"
+    },
+    {
+      "id": "QUERYING-3",
+      "prompt": "Change the email of student ID 1 to nyra26@example.com.",
+      "choices": [],
+      "answer": "UPDATE students SET email = 'nyra26@example.com' WHERE student_id = 1;"
+    },
+    {
+      "id": "3-1",
+      "prompt": "What is the main purpose of Composer in Laravel?",
+      "choices": [
+        "To design the website interface",
+        "To manage PHP dependencies and packages",
+        "To create database tables only",
+        "To run the web browser"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "3-2",
+      "prompt": "What is the purpose of the composer.lock file?",
+      "choices": [
+        "To store user passwords",
+        "To create Laravel routes",
+        "To record exact dependency versions",
+        "To store website images"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "3-3",
+      "prompt": "Which Composer command installs packages based on composer.lock?",
+      "choices": [
+        "composer install",
+        "composer update",
+        "composer start",
+        "composer create"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "3-4",
+      "prompt": "Which Laravel folder contains Controllers and Models?",
+      "choices": [
+        "public/",
+        "storage/",
+        "vendor/",
+        "app/"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "3-5",
+      "prompt": "What is the main purpose of the .env file?",
+      "choices": [
+        "To store website designs only",
+        "To configure environment settings such as database credentials",
+        "To create controllers automatically",
+        "To list all Laravel routes"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "3-6",
+      "prompt": "Which variable specifies the database name in a Laravel .env file?",
+      "choices": [
+        "DB_HOST",
+        "DB_USERNAME",
+        "DB_DATABASE",
+        "APP_ENV"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "3-7",
+      "prompt": "What is Laravel Artisan?",
+      "choices": [
+        "A command-line tool for Laravel tasks",
+        "A database server",
+        "A PHP web browser",
+        "A CSS framework"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "3-8",
+      "prompt": "Which command starts Laravel's local development server?",
+      "choices": [
+        "php artisan migrate",
+        "php artisan test",
+        "php artisan serve",
+        "composer update"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "3-9",
+      "prompt": "Which Laravel file defines routes for the web interface?",
+      "choices": [
+        "composer.json",
+        "routes/web.php",
+        "app/Models/",
+        "database/seeders/"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "3-10",
+      "prompt": "What generally happens first when a request enters a Laravel application?",
+      "choices": [
+        "The database is always deleted",
+        "The controller is always run first",
+        "The response is sent immediately",
+        "The request enters through public/index.php"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "4-1",
+      "prompt": "A software design pattern that divides an application into three primary components, each assigned its own specific responsibility.",
+      "choices": [
+        "Model-View-Controller (MVC)",
+        "PHP",
+        "Singleton pattern",
+        "Routes"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "4-2",
+      "prompt": "It can incorporate parameters and route parameters to capture dynamic values from the URL and is defined to handle a variety of HTTP methods.",
+      "choices": [
+        "Controllers",
+        "Route",
+        "Sessions",
+        "Objects"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "4-3",
+      "prompt": "This component receives requests, determines what processing is needed, obtains data through the Model when necessary, and returns an appropriate response.",
+      "choices": [
+        "Database",
+        "Controller",
+        "View",
+        "Parameters"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "4-4",
+      "prompt": "What is a correct way to return a response for strings? (according to the ppt)",
+      "choices": [
+        "Route::get('/', function () {\n    return 'Hello World';\n});",
+        "Route::get('/', function () {\n    return [1, 2, 3];\n});",
+        "Route::get('/home', function () {\n    return response('Hello World', 200)\n        ->header('Content-Type', 'text/plain');\n});",
+        "public function index()\n{\n    // Show all users\n}"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "4-5",
+      "prompt": "What is the purpose of \"$request->only(['name', 'email'])\" ?",
+      "choices": [
+        "Gets one value",
+        "Gets a value of true or false",
+        "Gets only the fields you choose",
+        "Gets everything except the fields you choose"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "4-6",
+      "prompt": "What is true about a named route?",
+      "choices": [
+        "Used for CRUD Operationns",
+        "can be defined using Route::resource()",
+        "You explicitly give a route a name.",
+        "None of the above"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "4-7",
+      "prompt": "What does \"$request->method()\" return?",
+      "choices": [
+        "The HTTP Method",
+        "The IP Address of the client",
+        "The path",
+        "The URL with the query string"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "4-8",
+      "prompt": "A mandatory placeholder defined inside a route's URI segment that must be passed in the URL for the route to match and execute successfully.",
+      "choices": [
+        "Optional Parameters",
+        "Environment Variable",
+        "Required Parameters",
+        "Request"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "4-9",
+      "prompt": "If the user visits /students, which controller method will Laravel use?",
+      "choices": [
+        "show()",
+        "edit()",
+        "index()",
+        "destroy()"
+      ],
+      "answer": "C",
+      "context": "You have this Laravel resource route:\nRoute::resource('students', StudentController::class);\nYour student data is:\n1 → Agnes\n2 → Caelus\n3 → Stelle"
+    },
+    {
+      "id": "4-10",
+      "prompt": "Who will it display?",
+      "choices": [
+        "Agnes",
+        "Caelus",
+        "No one",
+        "Agnes, Caelus, and Stelle"
+      ],
+      "answer": "D",
+      "context": "You have this Laravel resource route:\nRoute::resource('students', StudentController::class);\nYour student data is:\n1 → Agnes\n2 → Caelus\n3 → Stelle"
+    },
+    {
+      "id": "7-1",
+      "prompt": "What does CRUD stand for in web application development?",
+      "choices": [
+        "Create, Retrieve, Upload, Display",
+        "Create, Read, Update, Delete",
+        "Copy, Read, Update, Deploy",
+        "Create, Replace, Upload, Delete",
+        "Can't, Replace, U, Darling"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "7-2",
+      "prompt": "What is the main purpose of Laravel's Route::resource('students', StudentController::class)?",
+      "choices": [
+        "It automatically creates the students database table.",
+        "It generates seven RESTful routes connected to the controller.",
+        "It creates a complete student registration form.",
+        "It automatically inserts student records into the database.",
+        "To make sure students can always come back, even after you've moved on."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "7-3",
+      "prompt": "A student wants to register a new account. Which controller method handles the submitted form data and saves the new student?",
+      "choices": [
+        "index()",
+        "show()",
+        "create()",
+        "store()",
+        "destroy()"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "7-4",
+      "prompt": "Which Laravel feature automatically retrieves a student record based on its ID and returns a 404 error if the record does not exist?",
+      "choices": [
+        "Form Validation",
+        "Route Model Binding",
+        "Flash Messages",
+        "Pagination"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "7-5",
+      "prompt": "When updating a student's information, why is @method('PUT') used inside a Blade form?",
+      "choices": [
+        "To encrypt the student's information.",
+        "To automatically validate the submitted fields.",
+        "To tell Laravel that the form should send a PUT request.",
+        "To create a new student record.",
+        "A. To tell Laravel that you're ready to put your feelings aside."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "7-6",
+      "prompt": "What is the purpose of Laravel's SoftDeletes feature?",
+      "choices": [
+        "It permanently removes a record from the database.",
+        "It hides the entire student table.",
+        "It prevents users from updating student records.",
+        "It marks a record as deleted using a deleted_at timestamp instead of permanently removing it.",
+        "To permanently delete someone from your life but still keep their memories."
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "7-7",
+      "prompt": "Why should developers use Form Request classes, such as StoreStudentRequest, in Laravel?",
+      "choices": [
+        "To manage website colors and layouts.",
+        "To separate validation and authorization logic from the controller.",
+        "To automatically generate database relationships.",
+        "To replace all resource routes."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "7-8",
+      "prompt": "After successfully adding a student, the application displays a message saying \"Student created successfully!\" What Laravel feature is commonly used for this?",
+      "choices": [
+        "Route Model Binding",
+        "SoftDeletes",
+        "Flash Messages",
+        "Pagination"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "7-9",
+      "prompt": "In Laravel, what is the purpose of using when() in a search or filter query?",
+      "choices": [
+        "To delete records that do not match the search.",
+        "To execute a query only when a given condition is met.",
+        "To automatically create a new database table.",
+        "To prevent users from submitting forms.",
+        "To check if someone is finally ready to commit."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "7-10",
+      "prompt": "A student management system displays 10 student records per page. However, when the user moves to page 2, their search and filter settings disappear. Which method should be added to the pagination query to preserve them?",
+      "choices": [
+        "withQueryString()",
+        "withSoftDeletes()",
+        "old()",
+        "@csrf"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "8-1",
+      "prompt": "What is Blade in Laravel?",
+      "choices": [
+        "A database engine for storing records",
+        "A templating engine for creating views",
+        "A package manager for PHP libraries",
+        "An asset bundler for CSS and JavaScript"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "8-2",
+      "prompt": "Which file extension is used for Blade templates?",
+      "choices": [
+        ".blade.html",
+        ".blade.js",
+        ".blade.php",
+        ".blade.css"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "8-3",
+      "prompt": "Which Blade syntax displays a user's name with HTML escaping?",
+      "choices": [
+        "{{ $name }}",
+        "{!! $name !!}",
+        "{{-- $name --}}",
+        "@{{ name }}"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "8-4",
+      "prompt": "Which Blade loop provides a built-in empty case through @empty?",
+      "choices": [
+        "@foreach",
+        "@while",
+        "@for",
+        "@forelse"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "8-5",
+      "prompt": "In template inheritance, which directive defines the child page's content for @yield('content')?",
+      "choices": [
+        "@include('content')",
+        "@push('content')",
+        "@section('content')",
+        "@stack('content')"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "8-6",
+      "prompt": "Which variable contains the content placed between a Blade component's opening and closing tags?",
+      "choices": [
+        "$loop",
+        "$slot",
+        "$attributes",
+        "$message"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "8-7",
+      "prompt": "What does the @csrf directive add to a form?",
+      "choices": [
+        "A hidden field containing the CSRF token",
+        "A hidden field specifying the PUT method",
+        "A message explaining a validation error",
+        "A value restoring the user's previous input"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "8-8",
+      "prompt": "Why is @method('DELETE') used inside a POST form?",
+      "choices": [
+        "To load the Blade view for deleting records",
+        "To display validation errors before deletion",
+        "To convert the form's input into JSON",
+        "To let Laravel treat the request as DELETE"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "8-9",
+      "prompt": "Which directive loads CSS and JavaScript entry points through Laravel's Vite integration?",
+      "choices": [
+        "@include",
+        "@vite",
+        "@yield",
+        "@stack"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "8-10",
+      "prompt": "Which command bundles frontend assets for production deployment?",
+      "choices": [
+        "php artisan serve",
+        "npm run dev",
+        "npm run build",
+        "php artisan view"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "9-1",
+      "prompt": "In CSS specificity, which order correctly ranks from HIGHEST to LOWEST priority?",
+      "choices": [
+        "Inline style > ID selector > Class selector > Element selector",
+        "Element selector > Class selector > ID selector > Inline style",
+        "ID selector > Inline style > Element selector > Class selector",
+        "Class selector > ID selector > Inline style > Element selector"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "9-2",
+      "prompt": "Given: p{color:blue;} .highlight{color:green;} #note{color:orange;} and <p id=\"note\" class=\"highlight\">Hello!</p> — what color does the text show?",
+      "choices": [
+        "Blue, because it's the element selector",
+        "Green, because .highlight is more specific than p",
+        "Orange, because an ID selector is more specific than a class or element selector",
+        "It alternates between all three colors"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "9-3",
+      "prompt": "What is the correct order of layers in the CSS Box Model, from innermost to outermost?",
+      "choices": [
+        "Margin → Border → Padding → Content",
+        "Content → Padding → Border → Margin",
+        "Padding → Content → Margin → Border",
+        "Border → Content → Padding → Margin"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "9-4",
+      "prompt": "Why do most developers set box-sizing: border-box globally?",
+      "choices": [
+        "It removes the need for margins entirely",
+        "It makes padding and border count inside the declared width, keeping layouts predictable",
+        "It automatically makes a layout responsive",
+        "It disables the cascade for that element"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "9-5",
+      "prompt": "Flexbox is best described as:",
+      "choices": [
+        "A two-dimensional layout system for rows and columns together",
+        "A one-dimensional layout system for a single row or column",
+        "A CSS framework like Bootstrap",
+        "A way to write media queries"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "9-6",
+      "prompt": "Which flex-direction value stacks flex items vertically?",
+      "choices": [
+        "row",
+        "column",
+        "wrap",
+        "stretch",
+        "space-between"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "9-7",
+      "prompt": "Compared to Flexbox, CSS Grid is best suited for:",
+      "choices": [
+        "Centering a single button",
+        "Whole page layouts and two-dimensional designs like photo galleries or dashboards",
+        "Writing media queries",
+        "Setting box-sizing rules"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "9-8",
+      "prompt": "What does \"mobile-first\" design mean in the context of media queries?",
+      "choices": [
+        "Writing styles for desktop first, then overriding them for smaller screens",
+        "Writing base styles for small screens first, then adding rules for bigger screens using min-width",
+        "Only designing for phones and ignoring tablets/desktops",
+        "Using max-width queries exclusively"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "9-9",
+      "prompt": "How does Tailwind CSS differ from Bootstrap 5 according to the comparison slide?",
+      "choices": [
+        "Tailwind provides ready-made components like navbars and modals, while Bootstrap uses utility classes",
+        "Tailwind is utility-first (classes like flex, p-4, bg-blue-500) you combine yourself, while Bootstrap gives ready-made components",
+        "They are functionally identical frameworks",
+        "Bootstrap is only for React/Vue/Laravel projects",
+        "Tailwind requires no CSS classes at all"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "9-10",
+      "prompt": "According to the slides, can Flexbox and CSS Grid be used together?",
+      "choices": [
+        "No, a page must use only one or the other",
+        "Yes — use Grid for the overall page layout, and Flexbox inside individual grid cells",
+        "Yes, but only inside media queries",
+        "No, Flexbox is deprecated in favor of Grid"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "10-1",
+      "prompt": "What is the fundamental difference between Authentication and Authorization?",
+      "choices": [
+        "Authentication verifies user input; Authorization formats database queries.",
+        "Authentication checks who a user is; Authorization checks what actions they are permitted to perform.",
+        "Authentication encrypts session cookies; Authorization hashes passwords.",
+        "Authentication runs on the client side; Authorization runs on the server side."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "10-2",
+      "prompt": "Why should web applications regenerate session IDs immediately after a user successfully logs in?",
+      "choices": [
+        "To clear temporary browser cache files.",
+        "To prevent Session Fixation attacks where an attacker pre-sets a known session ID.",
+        "To force the user to re-enter their password every 5 minutes.",
+        "To convert stateful HTTP sessions into stateless JWT tokens."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "10-3",
+      "prompt": "Which cryptographic hashing algorithm is recommended for modern PHP/Laravel applications due to its memory-hard design against GPU cracking?",
+      "choices": [
+        "MD5",
+        "SHA-256",
+        "Argon2id",
+        "AES-256"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "10-4",
+      "prompt": "What native PHP function safely verifies whether a user's plain text input matches a stored hashed password without exposing the application to timing attacks?",
+      "choices": [
+        "md5_verify()",
+        "password_verify()",
+        "Hash::compare()",
+        "password_check()"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "10-5",
+      "prompt": "In HTTP Middleware architecture, what distinguishes a \"Before\" middleware from an \"After\" middleware?",
+      "choices": [
+        "\"Before\" middleware runs before database migrations; \"After\" middleware runs after deployment.",
+        "\"Before\" middleware inspects the request prior to reaching the controller; \"After\" middleware modifies the HTTP response generated by the controller.",
+        "\"Before\" middleware is written in PHP; \"After\" middleware is written in JavaScript.",
+        "\"Before\" middleware only applies to Blade views; \"After\" middleware applies to REST APIs."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "10-6",
+      "prompt": "In Laravel 11, where are custom HTTP middleware aliases registered?",
+      "choices": [
+        "app/Http/Kernel.php",
+        "routes/web.php",
+        "bootstrap/app.php using $middleware->alias()",
+        "config/auth.php"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "10-7",
+      "prompt": "What lightweight closure-based feature in Laravel is best suited for simple, action-level checks like determining if a user is an Admin?",
+      "choices": [
+        "Eloquent Policies",
+        "Gates",
+        "Service Providers",
+        "Database Migrations"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "10-8",
+      "prompt": "Which method in a Gate setup allows a Super Admin to bypass all authorization checks across the entire application?",
+      "choices": [
+        "Gate::bypass()",
+        "Gate::before()",
+        "Gate::super()",
+        "Gate::alwaysAllow()"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "10-9",
+      "prompt": "What command is used to generate an object-oriented Policy class dedicated to authorizing actions on an Eloquent model?",
+      "choices": [
+        "php artisan make:gate PostGate",
+        "php artisan make:policy PostPolicy",
+        "php artisan make:auth PostAuth",
+        "php artisan create:policy Post"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "10-10",
+      "prompt": "In a relational database schema for Role-Based Access Control (RBAC), what type of table joins the users table and roles table?",
+      "choices": [
+        "Primary Key",
+        "Foreign Column",
+        "Pivot Table (Many-to-Many junction table)",
+        "Foreign Key Index"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "11-1",
+      "prompt": "In a Laravel One-to-One relationship migration, where should the foreign key (user_id) be placed?",
+      "choices": [
+        "Inside the users table",
+        "Inside the profiles table",
+        "Inside a separate user_profile pivot table",
+        "Inside both the users and profiles tables"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "11-2",
+      "prompt": "Why is a unique() constraint omitted when setting up a One-to-Many relationship migration (e.g., department_id in the students table)?",
+      "choices": [
+        "Because Laravel automatically adds a unique constraint to all foreign keys",
+        "Because each student can belong to multiple departments at once",
+        "Because multiple students can share the same department",
+        "Because constrained() cannot be used together with unique()"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "11-3",
+      "prompt": "Which Eloquent method is defined inside the Department (parent) model to retrieve all students under that department?",
+      "choices": [
+        "belongsTo(Student::class)",
+        "hasOne(Student::class)",
+        "belongsToMany(Student::class)",
+        "hasMany(Student::class)"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "11-4",
+      "prompt": "In a Many-to-Many relationship, what is the primary purpose of a junction (or pivot) table?",
+      "choices": [
+        "To replace both primary tables with a single combined table",
+        "To bridge two tables and store individual records for each unique combination",
+        "To prevent parent records from being deleted when child records exist",
+        "To enforce a strict One-to-One link between two primary keys"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "11-5",
+      "prompt": "What does the following Eloquent code accomplish?",
+      "choices": [
+        "Enrolls the student in Course 101",
+        "Keeps only Course 101 and removes all other courses",
+        "Removes the student's enrollment in Course 101",
+        "Deletes Course 101 permanently from the courses table"
+      ],
+      "answer": "C",
+      "code": "$student->courses()->detach(101);"
+    },
+    {
+      "id": "11-6",
+      "prompt": "How do you access an extra pivot column named enrolled_at while iterating through $student->courses in a view or controller?",
+      "choices": [
+        "$course->enrolled_at",
+        "$student->enrolled_at",
+        "$course->pivot->enrolled_at",
+        "$course->withPivot('enrolled_at')"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "11-7",
+      "prompt": "How many total database queries are executed when using Eager Loading (Student::with('department')->get()) to display 100 students and their departments?",
+      "choices": [
+        "1 query",
+        "2 queries",
+        "100 queries",
+        "101 queries"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "11-8",
+      "prompt": "Which Eloquent approach is used to load related records in a single query after the main parent collection has already been retrieved?",
+      "choices": [
+        "Nested eager loading (Student::with('department.college')->get())",
+        "Lazy loading (Student::all())",
+        "Lazy eager loading ($students->load('department'))",
+        "Pivot loading (->withPivot('department'))"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "11-9",
+      "prompt": "What is an \"orphan record\" in relational databases?",
+      "choices": [
+        "A parent record that has no child records linked to it",
+        "A child record whose foreign key points to a parent ID that no longer exists",
+        "A pivot table row that contains null values in extra columns",
+        "A table created without a primary key"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "11-10",
+      "prompt": "Which Laravel migration method sets a child record's foreign key column to NULL when its parent record is deleted?",
+      "choices": [
+        "->cascadeOnDelete()",
+        "->restrictOnDelete()",
+        "->nullOnDelete()",
+        "->detachOnDelete()"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-1",
+      "prompt": "What is the main use of PHP?",
+      "choices": [
+        "To develop more codes",
+        "To build a computer system",
+        "To be used for web development",
+        "To night will be the night that I will fall for you over again. Don't make me change my mind."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-2",
+      "prompt": "It is a container or template of properties and methods that define how the future objects created using this class behave.",
+      "choices": [
+        "Class",
+        "Method",
+        "Object",
+        "Tupperware"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-3",
+      "prompt": "Which situation best demonstrates using a function instead of not using one?",
+      "choices": [
+        "When the same task is needed in several parts of the program, possibly with different input each time",
+        "When the program needs to store many related values together",
+        "When the program needs to make decisions based on conditions, such as using if-else statements",
+        "When you try your best but you don't succeed…"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-4",
+      "prompt": "Which statement about arrays in PHP is correct?",
+      "choices": [
+        "Each value needs its own separate variable",
+        "Values can be accessed by a numeric indent or a named podlock, and can be added, updated, or removed",
+        "Values can be accessed by a numeric index or a named key, and can be added, updated, or removed",
+        "Values can only be accessed by a numeric index"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-5",
+      "prompt": "PHP scripts start and end with these, also called \"Canonical PHP tags\" or \"Delimiters.\"",
+      "choices": [
+        "<#php... #>",
+        "<%php... %>",
+        "<\\php... \\>",
+        "<?php... ?>"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-6",
+      "prompt": "What does a session do on a website?",
+      "choices": [
+        "A mechanism that assigns a unique ID to a user so their data can be accessed across multiple pages until the session ends",
+        "A mechanic that assigns a unique ID to a user so their data can be accessed across multiple pages until the session ends",
+        "A permanent record of the user that stays even after the browser is closed",
+        "A request method that shows data in the URL and can be bookmarked"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-7",
+      "prompt": "It refers to capturing, sanitizing, and validating data sent by users through HTTP requests.",
+      "choices": [
+        "Exception Handling",
+        "Input Handling",
+        "Output Handling",
+        "Exempted Handling"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-8",
+      "prompt": "PHP keywords (e.g., if, else, echo), classes, functions, and user-defined functions are CASE-SENSITIVE.",
+      "choices": [
+        "True Positive",
+        "False",
+        "True",
+        "False Negative"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-9",
+      "prompt": "PHP stands for Hypertext Preprocessor, originally abbreviated as _____.",
+      "choices": [
+        "Personal Home Page",
+        "Person House Page",
+        "Personal House Page",
+        "Personal His/Her/They/Them Page"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-10",
+      "prompt": "Scenario: A login form sends a username and password to the server. Which request method should be used, and why?",
+      "choices": [
+        "POST, because it hides the password from the URL",
+        "GET, because it can only be used for requesting",
+        "POST, because it can be bookmarked",
+        "GET GET AW"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-11",
+      "prompt": "How many ways can you create an app in Laravel?",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "69"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-12",
+      "prompt": "Which of these .env file security practices is FALSE?",
+      "choices": [
+        "Never share your real .env file publicly.",
+        "Keep .env listed in .gitignore.",
+        "Use .env.example to share a template without exposing real credentials.",
+        "Set APP_DEBUG=true in production."
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-13",
+      "prompt": "What simplifies repetitive tasks, automates workflows, and helps developers build applications faster?",
+      "choices": [
+        "Composer",
+        "Artisan",
+        "Macros",
+        "Macaroni"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-14",
+      "prompt": "What Composer command updates packages to the newest versions allowed by composer.json and rewrites composer.lock?",
+      "choices": [
+        "composer update",
+        "composer install",
+        "composer init",
+        "composer show"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-15",
+      "prompt": "Which of these is a folder that comes with creating a new Laravel project?",
+      "choices": [
+        "dealer",
+        "seller",
+        "trader",
+        "vendor"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-16",
+      "prompt": "What is NOT part of the Laravel request lifecycle?",
+      "choices": [
+        "Receive",
+        "Process",
+        "Send",
+        "Install"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-17",
+      "prompt": "What does php artisan serve do?",
+      "choices": [
+        "Starts a local development server.",
+        "Caches routes, configuration, and views for better performance.",
+        "Puts the app in maintenance mode and brings it back online.",
+        "Populates the database with test data."
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-18",
+      "prompt": "What is PHP's command-line dependency manager that manages Laravel and third-party packages?",
+      "choices": [
+        "Composer",
+        "Artisan",
+        "Laravel",
+        "Jason"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-19",
+      "prompt": "At what stage of the Laravel request-response cycle does Laravel produce a response?",
+      "choices": [
+        "Process",
+        "Creates",
+        "Send",
+        "Receives"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-20",
+      "prompt": "In a Laravel project, what does the Providers folder inside the app folder do?",
+      "choices": [
+        "Handles incoming requests",
+        "Contains one class per database table",
+        "Bootstraps the app's services",
+        "Gives food to children"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-21",
+      "prompt": "Which file path is standard for defining web routes in Laravel?",
+      "choices": [
+        "routes/web.php",
+        "config/routing.php",
+        "resources/views/routes.php",
+        "app/Http/routes.php"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-22",
+      "prompt": "Which Request method checks whether an input exists and is not empty?",
+      "choices": [
+        "has()",
+        "query()",
+        "filled()",
+        "input()"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-23",
+      "prompt": "In Laravel's MVC flow, what usually happens at the end after a request has been processed?",
+      "choices": [
+        "Send Routing",
+        "Send Request",
+        "Send Query",
+        "Send Response"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-24",
+      "prompt": "When Laravel returns a response using a Blade view, such as return view('Blade.index');, what type of response is used?",
+      "choices": [
+        "String Response",
+        "JSON Response",
+        "Blade Response",
+        "View Response"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-25",
+      "prompt": "What does MVC stand for in Laravel?",
+      "choices": [
+        "Model - View - Controller",
+        "May - Vago - Canah",
+        "Model - Variable - Controller",
+        "Module - View - Component"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-26",
+      "prompt": "What templating engine does Laravel use?",
+      "choices": [
+        "Jinja",
+        "Blade",
+        "Zare",
+        "Handlebars"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-27",
+      "prompt": "What is the primary advantage of using named routes, such as ->name('students.index')?",
+      "choices": [
+        "They automatically delete outdated database records when a URL changes.",
+        "They allow the URI path to change without updating links or redirects throughout the application.",
+        "They automatically make all required parameters optional.",
+        "They remove the need for controllers."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-28",
+      "prompt": "A controller redirects a user to the registration page with a success message after processing a registration request. What is this an example of?",
+      "choices": [
+        "A route parameter",
+        "A Model",
+        "An HTTP response",
+        "A resource name"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-29",
+      "prompt": "Which controller method usually displays a student registration form at / students/create?",
+      "choices": [
+        "store()",
+        "show()",
+        "create()",
+        "update()"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-30",
+      "prompt": "Which statement best describes the difference between MVC and Laravel's request-response flow?",
+      "choices": [
+        "Both refer only to database operations.",
+        "MVC is used only for routing, while request-response is used only for styling.",
+        "MVC organizes application components, while request-response describes how a user action is processed.",
+        "MVC and request-response mean exactly the same thing."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-31",
+      "prompt": "What is Laravel Blade?",
+      "choices": [
+        "A web hosting service",
+        "Laravel's templating engine",
+        "A programming language",
+        "A database management system"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-32",
+      "prompt": "Which Blade syntax displays escaped output?",
+      "choices": [
+        "@foreach($name)",
+        "{!! $name !!}",
+        "@if($name)",
+        "{{ $name }}"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-33",
+      "prompt": "The @forelse directive can display an alternative message when a collection is empty.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-34",
+      "prompt": "What is the main purpose of a Blade layout?",
+      "choices": [
+        "To compile JavaScript files",
+        "To store database records",
+        "To validate submitted forms",
+        "To provide shared page structure"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-35",
+      "prompt": "Which Blade directive allows a child view to use a parent layout?",
+      "choices": [
+        "@include",
+        "@section",
+        "@yield",
+        "@extends"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-36",
+      "prompt": "In a Blade component, what does the special $slot variable receive?",
+      "choices": [
+        "The database connection",
+        "The current URL",
+        "The validation rules",
+        "The content placed inside the component tags"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-37",
+      "prompt": "Which Blade directive allows an HTML form to send a PUT request through method spoofing?",
+      "choices": [
+        "@error('PUT')",
+        "@csrf",
+        "@extends('PUT')",
+        "@method('PUT')"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-38",
+      "prompt": "HTML forms natively support PUT, PATCH, and DELETE methods without Laravel method spoofing.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-39",
+      "prompt": "Which Laravel method checks submitted form data against validation rules?",
+      "choices": [
+        "$request->delete()",
+        "$request->render()",
+        "$request->compile()",
+        "$request->validate()"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "quiz-40",
+      "prompt": "Which statement about Laravel frontend assets is incorrect?",
+      "choices": [
+        "The resources folder commonly contains source files processed by Vite.",
+        "The @vite directive replaces Laravel's validation system.",
+        "The asset() helper generates a URL to a public file.",
+        "The public folder contains directly served static files."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-41",
+      "prompt": "What is the primary purpose of database migrations in Laravel?",
+      "choices": [
+        "To generate fake data",
+        "To define and manage database structure",
+        "To display records on a webpage",
+        "To create user authentication"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-42",
+      "prompt": "Which Artisan command creates a new migration file?",
+      "choices": [
+        "php artisan migrate",
+        "php artisan make:seeder",
+        "php artisan make:migration",
+        "php artisan db:seed"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-43",
+      "prompt": "Which method applies changes to the database when running a migration?",
+      "choices": [
+        "down()",
+        "up()",
+        "create()",
+        "rollback()"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-44",
+      "prompt": "What is an Eloquent Model in Laravel?",
+      "choices": [
+        "A PHP class that represents a database table",
+        "A command used to delete database records",
+        "A file used to store website designs",
+        "A tool for generating fake data"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-45",
+      "prompt": "What is the purpose of the $fillable property in an Eloquent Model?",
+      "choices": [
+        "To define database relationships",
+        "To specify which attributes can be mass assigned",
+        "To generate fake records",
+        "To automatically delete records"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-46",
+      "prompt": "What is the main difference between Query Builder and Eloquent ORM?",
+      "choices": [
+        "Query Builder is used only for migrations.",
+        "Eloquent cannot retrieve database records.",
+        "Query Builder returns standard objects, while Eloquent returns model instances.",
+        "Both work only with fake data."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-47",
+      "prompt": "What does the N+1 query problem refer to?",
+      "choices": [
+        "Creating too many database tables",
+        "Running one query for the main records and additional queries for each related record",
+        "Deleting multiple database records",
+        "Generating duplicate migration files"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "quiz-48",
+      "prompt": "What is the main purpose of Model Factories in Laravel?",
+      "choices": [
+        "To generate fake data for database records",
+        "To manage database structure",
+        "To create database relationships",
+        "To display records in Blade templates"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "quiz-49",
+      "prompt": "Which Artisan command executes database seeders?",
+      "choices": [
+        "php artisan migrate",
+        "php artisan make:model",
+        "php artisan db:seed",
+        "php artisan migrate:rollback"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-50",
+      "prompt": "Which pagination method uses a cursor or pointer instead of traditional offset-based pagination?",
+      "choices": [
+        "paginate()",
+        "simplePaginate()",
+        "cursorPaginate()",
+        "getPaginate()"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "quiz-51",
+      "prompt": "Which HTTP verb and URI path map to the controller action that displays a form pre-filled with an existing record's data?",
+      "choices": [],
+      "answer": "GET /items/{item}/edit"
+    },
+    {
+      "id": "quiz-52",
+      "prompt": "Why should a delete action never be triggered using a plain HTML link with a GET request?",
+      "choices": [],
+      "answer": "It can trigger accidental or cross-site deletions."
+    },
+    {
+      "id": "quiz-53",
+      "prompt": "What happens when a resource route defines {student} and a controller method type-hints Student $student?",
+      "choices": [],
+      "answer": "Laravel fetches the matching row or returns a 404 error."
+    },
+    {
+      "id": "quiz-54",
+      "prompt": "In a thin-controller design, what is the primary responsibility of a controller method?",
+      "choices": [],
+      "answer": "To coordinate requests, persistence, and responses."
+    },
+    {
+      "id": "quiz-55",
+      "prompt": "What happens automatically when validation fails in a dedicated FormRequest class?",
+      "choices": [],
+      "answer": "Laravel redirects back with errors and old input."
+    },
+    {
+      "id": "quiz-56",
+      "prompt": "In StoreStudentRequest, what is the purpose of Rule::unique('students')->ignore($id)?",
+      "choices": [],
+      "answer": "To avoid false duplicate errors for the current record during an update."
+    },
+    {
+      "id": "quiz-57",
+      "prompt": "Why should you pass $request->validated() instead of all request input when creating or updating a model?",
+      "choices": [],
+      "answer": "Only validated fields are passed for persistence."
+    },
+    {
+      "id": "quiz-58",
+      "prompt": "Why does Laravel redirect after a POST store request instead of rendering a view directly from the POST response?",
+      "choices": [],
+      "answer": "To prevent duplicate records if the user refreshes the page."
+    },
+    {
+      "id": "quiz-59",
+      "prompt": "How does a flash message behave after being displayed on the redirected page?",
+      "choices": [],
+      "answer": "It is kept for one request and then cleared."
+    },
+    {
+      "id": "quiz-60",
+      "prompt": "Which combination splits a large dataset into pages and renders navigation links in Blade?",
+      "choices": [],
+      "answer": "Student::paginate(10) and {{ $students->links() }}"
+    }
+  ]
+}
