@@ -1,3 +1,4 @@
+import reviewers from "./professor-reviewers.json";
 import type { Question } from "./quiz";
 
 // Reword questions whose original answers relied on seeing the choices.
@@ -7,7 +8,7 @@ const edits: Record<string, [prompt: string, answer: string, ...aliases: string[
   "final-5": ["Which PHP comparison operator requires both the value and type to match?", "===", "strict equality", "identity operator"],
   "final-6": ["What is it called when a switch case continues into the next case because break was omitted?", "Fall-through", "fall through", "switch fall-through", "switch fall through"],
   "final-10": ["Which PHP function encodes special HTML characters for display?", "htmlspecialchars()", "htmlspecialchars"],
-  "final-11": ["What type of software lets users define, query and manage a database?", "Database Management System (DBMS)"],
+  "final-11": ["Database Management System.", "DBMS", "Database Management System", "Database Management System (DBMS)"],
   "final-13": ["What is the process of organizing tables to reduce redundancy and improve data integrity?", "Normalization", "database normalization"],
   "final-15": ["Which SQL join returns only rows that match the join condition in both tables?", "INNER JOIN"],
   "final-17": ["Which vulnerability occurs when malicious input changes the structure of an SQL query?", "Structured Query Language injection", "SQL injection"],
@@ -76,9 +77,75 @@ const abbreviations: Record<string, string> = {
   "ml-33": "RL",
 };
 
-export function asIdentification(q: Question): Question {
-  const [prompt, keyedAnswer, ...aliases] = edits[q.id] ??
+// Look up the original wording by page as well as title. "Feature extraction"
+// and "Pagination" each occur in different sections with different definitions.
+type FinalsItem = Question & { term: string; pages: number[] };
+
+function definition(q: FinalsItem) {
+  const pages = q.id.startsWith("ml-") ? reviewers.elective : reviewers.web;
+  const page = q.id === "final-42" ? 5 : q.pages[0];
+  const text = pages[page - 1].find(([kind, title]) => kind === "term" && title === q.term)?.[2];
+  if (typeof text !== "string") throw new Error("Missing reviewer definition for " + q.id);
+  return text;
+}
+
+// Keep the applied question when it asks for a calculation, output, command,
+// or a different concept from the entry heading.
+const appliedElective = new Set([11, 12, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 60, 68]);
+const appliedWeb = new Set([
+  3, 6, 7, 8, 14, 20, 23, 24, 27, 32, 38, 41, 43, 44,
+  52, 57, 63, 67, 68, 84, 86, 89, 90, 91, 92,
+]);
+
+// Where a definition names the requested value, omit only that value.
+const blanks: Record<number, string> = {
+  1: "print", 9: "global $x;", 12: "primary key", 25: ".env", 26: "public/index.php",
+  29: "route parameter", 31: "Illuminate\\Http\\Request", 34: "database table",
+  37: "php artisan db:seed", 39: "uniqueness constraint", 42: "cursorPaginate()",
+  49: "404", 50: "deleted_at", 54: "when()", 55: ".blade.php", 58: "@yield", 60: "$slot",
+  64: "_token", 66: "cascade", 70: "column", 71: "Grid", 72: "Mobile-first",
+  77: "session fixation", 80: "after middleware", 81: "bootstrap/app.php",
+  85: "pivot table", 87: "hasMany(Student::class)", 88: "Pivot table", 94: "NULL",
+};
+
+// Show scenarios separately so the main prompt stays verbatim.
+const electiveScenarios = new Set([4, 6, 10, 13, 15, 16, 21, 29, 31, 55, 56, 59, 61, 62, 64, 66, 67]);
+const webHints: Record<number, string> = {
+  4: "PHP · $x", 5: "== versus _____", 19: "PDO", 26: "Public entry point", 31: "Laravel · Fully qualified class",
+  39: "unique()", 40: "Eloquent · Book", 45: "_____ / show", 46: "create / _____", 47: "edit / _____", 48: "Resource controller",
+  49: "Route model binding", 50: "SoftDeletes", 56: "Blade · $name",
+  59: "_____ / @empty", 69: "box-sizing", 81: "Laravel 11 middleware aliases", 83: "Gate method", 94: "nullOnDelete()",
+};
+
+function identificationClue(q: FinalsItem, original: string) {
+  const n = Number(q.id.split("-")[1]);
+  const elective = q.id.startsWith("ml-");
+  if ((elective ? appliedElective : appliedWeb).has(n)) return { prompt: original };
+
+  const text = definition(q);
+  if (elective) return { prompt: text, context: electiveScenarios.has(n) ? original : q.context };
+  const hidden = blanks[n];
+  if (hidden && !text.includes(hidden)) throw new Error("Missing identification blank for " + q.id);
+  return { prompt: hidden ? text.replace(hidden, "_____") : text, context: webHints[n] ?? q.context };
+}
+
+const reviewerAliases: Record<string, string[]> = {
+  "ml-5": ["STT", "ASR / STT", "Automatic Speech Recognition (ASR / STT)", "Speech-to-Text", "Speech to Text"],
+  "ml-26": ["NLU and response generation", "Natural Language Understanding and response generation"],
+  "ml-29": ["With Me Work (Prosci framework)"],
+  "final-19": ["PDO::query()", "PDO::query"],
+  "final-30": ["Named routes"],
+  "final-31": ["Request"],
+  "final-59": ["@forelse / @empty"],
+  "final-53": ["Flash messages"],
+  "final-66": ["cascade"],
+};
+
+export function asIdentification(q: FinalsItem): Question {
+  const [original, keyedAnswer, ...aliases] = edits[q.id] ??
     [q.prompt, q.choices["ABCDE".indexOf(q.answer)]];
+  const clue = identificationClue(q, original);
+  aliases.push(...(reviewerAliases[q.id] ?? []));
   const expanded = keyedAnswer.match(/^(.+) \(([A-Z]{2,})\)$/);
   const answer = expanded?.[1] ?? keyedAnswer;
   const abbreviation = expanded?.[2] ?? abbreviations[q.id];
@@ -88,5 +155,5 @@ export function asIdentification(q: Question): Question {
   if (answer.includes("-") && /^[a-z -]+$/i.test(answer)) {
     aliases.push(answer.replaceAll("-", " "));
   }
-  return { ...q, prompt, answer, aliases, choices: [] };
+  return { ...q, ...clue, answer, aliases, choices: [] };
 }
