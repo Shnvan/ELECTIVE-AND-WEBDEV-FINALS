@@ -1,10 +1,8 @@
-import { studyGroups } from "./notes";
-import descriptions from "./descriptions.json";
+import { studyGroups, studyNote } from "./notes";
 import { questions } from "./quiz";
 import type { Subject } from "./quiz";
 
 function topicList(subject: Subject) {
-  const summaries: Record<string, { term: string; description: string; example?: string }> = descriptions[subject];
   const list = document.createDocumentFragment();
   let number = 0;
   for (const [topic, entries] of studyGroups(subject)) {
@@ -20,11 +18,11 @@ function topicList(subject: Subject) {
       index.textContent = String(++number);
       const name = document.createElement("strong");
       const body = document.createElement("p");
-      const note = summaries[q.id];
+      const note = studyNote(subject, q);
       name.textContent = note.term;
       body.textContent = note.description;
       entry.append(index, name, body);
-      const example = note.example ?? q.context ?? q.code;
+      const example = note.example;
       if (example) {
         const code = document.createElement("pre");
         code.textContent = example;
@@ -66,6 +64,22 @@ export function openReviewer(reader: HTMLElement, subject: Subject) {
     <input type="search" placeholder="Search terms or descriptions" aria-label="Search reviewer">
     <div class="reading" tabindex="0" role="region" aria-label="Study notes"></div>`;
   const search = reader.querySelector("input")!;
+  const download = document.querySelector<HTMLButtonElement>("#export-pdf")!;
+  download.onclick = async () => {
+    const selected = subject;
+    download.disabled = true;
+    download.textContent = "Preparing…";
+    try {
+      const { exportReviewer } = await import("./exportReviewer");
+      exportReviewer(selected);
+    } catch (error) {
+      console.error(error);
+      alert("Could not create the PDF. Please try again.");
+    } finally {
+      download.disabled = false;
+      download.textContent = "Export PDF";
+    }
+  };
   const pane = reader.querySelector<HTMLElement>(".reading")!;
   const buttons = Array.from(reader.querySelectorAll("button"));
   const empty = document.createElement("p");
@@ -84,6 +98,7 @@ export function openReviewer(reader: HTMLElement, subject: Subject) {
 
   function show(next: Subject) {
     subject = next;
+    download.title = "Export full " + (subject === "web" ? "WebDevelopment" : "Elective") + " reviewer";
     search.value = "";
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.subject === subject)));
     empty.textContent = "";

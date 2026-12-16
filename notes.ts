@@ -1,4 +1,5 @@
 import { questions } from "./quiz";
+import descriptions from "./descriptions.json";
 import type { Question, Subject } from "./quiz";
 
 // Original compilation group IDs and the ten-item sections of each additional PDF.
@@ -27,6 +28,12 @@ const sections = {
   elective: ["4", "2", "7", "6", "8"],
   web: ["5", "3", "4", "8", "11", "7"],
 };
+
+export function studyNote(subject: Subject, q: Question) {
+  const notes: Record<string, { term: string; description: string; example?: string }> = descriptions[subject];
+  const note = notes[q.id];
+  return { ...note, example: note.example ?? q.context ?? q.code };
+}
 
 export function studyGroups(subject: Subject) {
   const groups = new Map<string, Question[]>();

@@ -88,7 +88,7 @@ function header(back: string | null, reading = false) {
       ? '<span class="brand">' + star + "BSIT 3–4 <i></i> Finals</span>"
       : `<a class="back" href="#${back}">${arrow} Back</a>`;
   return `<header>${brand}
-    ${reading ? "" : `<a class="reviewer-link" href="#reviewer/${location.hash.slice(1).replace(/[^a-z/]/g, "")}">Reviewer</a>`}
+    ${reading ? '<button class="reviewer-link" id="export-pdf">Export PDF</button>' : `<a class="reviewer-link" href="#reviewer/${location.hash.slice(1).replace(/[^a-z/]/g, "")}">Reviewer</a>`}
     <button id="theme" aria-label="Switch to ${light ? "dark" : "light"} mode">
       <span class="orb"></span>${light ? "Light" : "Dark"}
     </button></header>`;
@@ -359,7 +359,7 @@ function recordAnswer(a: Attempt, value: string) {
 
 root.addEventListener("click", (event) => {
   const button = (event.target as Element).closest("button");
-  if (!button || button.closest(".reader")) return;
+  if (!button || button.closest(".reader") || button.id === "export-pdf") return;
   if (button.id === "theme") {
     light = !light;
     document.documentElement.classList.toggle("light", light);
