@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Private reviewer</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#0c0c0d;--ink:#f2f0eb;--rule:#414141;--red:#ff5261;--green:#55dc99}
+.light{color-scheme:light;--paper:#f5f4ef;--ink:#151514;--rule:#c8c6c0;--red:#b1071b;--green:#007446}
+body{background:var(--paper);color:var(--ink);margin:auto;width:min(88%,720px);font:16px Arial,sans-serif}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0}header,section,button{font: bold 12px monospace;text-transform:uppercase;letter-spacing:.07em}
+b{color:var(--red);font-size:32px}main{padding:clamp(24px,14svh,160px) 0 40px}
+form{margin:auto}#login{max-width:420px}
+h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.035em;line-height:1.2;margin:32px 0}
+button,input{background:none;color:inherit;border:1px solid var(--rule);padding:14px}
+button{cursor:pointer;min-height:46px}button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--ink);color:var(--paper);border:none;border-radius:28px;padding-inline:22px}
+input{font:16px monospace;width:100%;padding:19px 15px}
+progress{width:100%;height:5px;accent-color:var(--ink);margin-top:14px}
+p{min-height:26px;line-height:1.45;overflow-wrap:anywhere}#error,.wrong{color:var(--red)}.right{color:var(--green)}
+nav{margin-top:24px;flex-wrap:wrap}ol{line-height:1.6;padding-left:20px}li{margin-bottom:16px}
+[hidden]{display:none}
+</style>
+<header><section><b>✴</b> BSIT / Finals</section><section><button id="lock" hidden>Lock</button><button id="theme">Light</button></section></header>
+<main>
+<form id="login">
+<h1>Private reviewer</h1>
+<input type="password" id="password" autocomplete="current-password" aria-label="Password" placeholder="Password" required>
+<p role="alert" id="error"></p>
+<button class="primary">Unlock →</button>
+</form>
+<form id="quiz" hidden>
+<section><span id="count"></span><button type="button" id="reset">Reset</button></section>
+<progress max="17" value="0"></progress>
+<h1 id="prompt"></h1>
+<input id="answer" aria-label="Your answer" placeholder="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false">
+<p role="status" id="feedback"></p>
+<nav><button type="button" id="prev">Previous</button><button class="primary" id="next">Check answer</button></nav>
+<ol id="review"></ol>
+</form>
+</main>
+<script type="module">
+const el=id=>document.getElementById(id)
+const login=el('login'),quiz=el('quiz'),answer=el('answer'),feedback=el('feedback')
+const storage='private-review-v1'
+let bank,state,key
+function theme(light){
+  document.documentElement.classList.toggle('light',light)
+  el('theme').textContent=light?'Dark':'Light'
+}
+theme(localStorage.getItem('finals-theme')==='light')
+el('theme').onclick=()=>{theme(!document.documentElement.classList.contains('light'));localStorage.setItem('finals-theme',document.documentElement.className||'dark')}
+el('lock').onclick=()=>location.reload()
+window.addEventListener('pagehide',()=>{quiz.hidden=true})
+window.addEventListener('pageshow',event=>{if(event.persisted) location.reload()})
+const bytes=new TextEncoder()
+async function save(){
+  const iv=crypto.getRandomValues(new Uint8Array(12))
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes.encode(JSON.stringify(state)))
+  localStorage.setItem(storage,JSON.stringify([...iv,...new Uint8Array(data)]))
+}
+async function restore(){
+  const data=new Uint8Array(JSON.parse(localStorage.getItem(storage)))
+  if(!data.length)return null
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
+  return JSON.parse(new TextDecoder().decode(plain))
+}
+function fresh(){
+  const order=bank.map((_,i)=>i)
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1))
+    ;[order[i],order[j]]=[order[j],order[i]]
+  }
+  state={order,index:0,answers:[]}
+  render()
+}
+login.onsubmit=async event=>{
+  event.preventDefault()
+  const password=el('password').value
+  login.querySelector('button').disabled=true
+  el('error').textContent=''
+  try{
+    const response=await fetch('/api/reviewer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password}),cache:'no-store'})
+    if(response.status===401){el('error').textContent='Incorrect password.';el('password').select();return}
+    if(!response.ok)throw Error()
+    bank=await response.json()
+    key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',bytes.encode('progress:'+password)),'AES-GCM',false,['encrypt','decrypt'])
+    state=await restore().catch(()=>null)
+    el('password').value=''
+    login.hidden=true
+    quiz.hidden=el('lock').hidden=false
+    if(state)render();else fresh()
+  }catch{el('error').textContent='Unable to open the reviewer. Please retry.'}
+  finally{login.querySelector('button').disabled=false}
+}
+function correct(i){
+  const q=bank[state.order[i]]
+  const normalize=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/\(\)$/,'').replace(/[.;]$/,'')
+  return [q.answer,...q.aliases].some(a=>normalize(a)===normalize(state.answers[i]||''))
+}
+function render(){
+  const i=state.index,n=bank.length,done=i===n,checked=!!state.answers[i]
+  el('review').replaceChildren()
+  el('count').textContent='WebDev / '+(done?'Results':(i+1)+' of '+n)
+  document.querySelector('progress').value=state.answers.length
+  answer.hidden=feedback.hidden=el('prev').hidden=el('reset').hidden=done
+  el('prev').disabled=!i
+  if(done){
+    el('prompt').textContent=state.order.filter((_,j)=>correct(j)).length+' / '+n+' correct'
+    el('next').textContent='Try again'
+    state.order.forEach((id,j)=>{
+      if(correct(j))return
+      const li=document.createElement('li')
+      li.textContent=bank[id].prompt+' — '+bank[id].answer
+      el('review').append(li)
+    })
+  }else{
+    el('prompt').textContent=bank[state.order[i]].prompt
+    answer.value=state.answers[i]||''
+    answer.readOnly=checked
+    feedback.className=correct(i)?'right':'wrong'
+    feedback.textContent=checked?(correct(i)?'Correct · ':'Incorrect · ')+bank[state.order[i]].answer:''
+    el('next').textContent=checked?(i===n-1?'Finish':'Next →'):'Check answer'
+  }
+  if(checked||done)el('next').focus()
+  save().catch(()=>{feedback.textContent+=' Progress could not be saved.'})
+}
+quiz.onsubmit=event=>{
+  event.preventDefault()
+  if(state.index===bank.length)return fresh()
+  if(state.answers[state.index])state.index++
+  else if(answer.value.trim())state.answers[state.index]=answer.value.trim()
+  else return answer.focus()
+  render()
+}
+el('prev').onclick=()=>{state.index--;render()}
+el('reset').onclick=()=>{if(confirm('Reset this attempt?'))fresh()}
+</script>
+</html>
