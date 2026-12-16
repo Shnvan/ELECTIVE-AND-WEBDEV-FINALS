@@ -1,0 +1,1029 @@
+{
+  "elective": [
+    [
+      [
+        "title",
+        "Machine Learning Final Examination Reviewer"
+      ],
+      [
+        "p",
+        "IT ELECTIVE 1  |  First Semester • AY 2026–2027"
+      ],
+      [
+        "heading",
+        "Study coverage"
+      ],
+      [
+        "term",
+        "01  Natural Language Processing",
+        "Language ambiguity, sentiment, ASR, NLU, TTS and Transformers."
+      ],
+      [
+        "term",
+        "02  Voice User Interface",
+        "Speech input, wake words, command processing and application logic."
+      ],
+      [
+        "term",
+        "03  System Integration & Applied Workflows",
+        "RAG, AI collaboration, learning approaches and dataset partitions."
+      ],
+      [
+        "term",
+        "04  Model evaluation",
+        "Confusion matrix, precision, recall and accuracy."
+      ],
+      [
+        "term",
+        "05  Human Pose Estimation & Gesture Recognition",
+        "PoseNet, keypoints, heatmaps, confidence and temporal gestures."
+      ],
+      [
+        "term",
+        "06  Reinforcement Learning",
+        "Agent, environment, state, action space and cumulative rewards."
+      ],
+      [
+        "term",
+        "07  Quiz review",
+        "Answer reference for all 50 original quiz items."
+      ]
+    ],
+    [
+      [
+        "title",
+        "01 / Natural Language Processing"
+      ],
+      [
+        "term",
+        "Natural Language Processing (NLP)",
+        "AI field concerned with understanding and generating human language."
+      ],
+      [
+        "term",
+        "Natural language",
+        "Human communication can be ambiguous and context-dependent. “Bank” may mean a financial institution or the side of a river."
+      ],
+      [
+        "term",
+        "Machine language",
+        "Precisely defined machine instructions encoded in binary."
+      ],
+      [
+        "term",
+        "Sentiment analysis",
+        "Classifies opinions as positive, negative or neutral. “The service was excellent” is positive."
+      ],
+      [
+        "term",
+        "Automatic Speech Recognition (ASR / STT)",
+        "Converts spoken audio into machine-readable text."
+      ],
+      [
+        "term",
+        "Natural Language Understanding (NLU)",
+        "Interprets meaning, intent and context."
+      ],
+      [
+        "term",
+        "Text-to-Speech (TTS)",
+        "Converts written responses into spoken audio."
+      ],
+      [
+        "term",
+        "Transformers",
+        "Deep learning architecture underlying BERT and GPT, used to model relationships in language."
+      ],
+      [
+        "term",
+        "Respeaking",
+        "In the quiz’s audiovisual translation context, combining interpreting with live subtitling using ASR."
+      ],
+      [
+        "heading",
+        "NLU components"
+      ],
+      [
+        "term",
+        "Utterance",
+        "The actual words spoken or entered by a user."
+      ],
+      [
+        "term",
+        "Intent",
+        "The goal, such as booking a room."
+      ],
+      [
+        "term",
+        "Slot / slot value",
+        "A required information field and its supplied value, such as city = New York City."
+      ],
+      [
+        "term",
+        "Fulfillment",
+        "Carrying out the requested action."
+      ],
+      [
+        "p",
+        "Terminology clarification: the quiz calls New York City a slot; more precisely, it is the value of the city slot."
+      ]
+    ],
+    [
+      [
+        "title",
+        "02 / Voice User Interface"
+      ],
+      [
+        "term",
+        "Voice User Interface (VUI)",
+        "Allows interaction through spoken commands instead of relying on screens or physical controls."
+      ],
+      [
+        "term",
+        "Speech input",
+        "User supplies spoken words rather than typing."
+      ],
+      [
+        "term",
+        "Voice command",
+        "Spoken instruction interpreted to trigger a device function."
+      ],
+      [
+        "term",
+        "Wake word",
+        "Activation phrase that initiates command listening."
+      ],
+      [
+        "term",
+        "Command processing",
+        "Interprets a recognized command and routes it for execution."
+      ],
+      [
+        "term",
+        "Application logic",
+        "Determines how the requested operation is carried out."
+      ],
+      [
+        "term",
+        "Application development",
+        "Designing and creating software applications or systems."
+      ],
+      [
+        "term",
+        "Voice-based interaction",
+        "The overall exchange of spoken input and responses; examples include Siri and Alexa."
+      ],
+      [
+        "heading",
+        "Speech processing pipeline"
+      ],
+      [
+        "term",
+        "1. Audio capture and preprocessing",
+        "Capture speech and reduce interfering noise."
+      ],
+      [
+        "term",
+        "2. Feature extraction",
+        "Represent audio using informative features, such as spectrograms."
+      ],
+      [
+        "term",
+        "3. Acoustic modeling",
+        "Associate acoustic patterns with speech sounds or phonemes."
+      ],
+      [
+        "term",
+        "4. Language modeling and decoding",
+        "Choose a plausible word sequence using context and probability."
+      ],
+      [
+        "term",
+        "5. NLU and response generation",
+        "Interpret the request and generate or execute a response."
+      ],
+      [
+        "term",
+        "6. TTS",
+        "Render the written response as audible speech."
+      ],
+      [
+        "p",
+        "Troubleshooting: noisy input → preprocessing; correct phonemes but implausible words → decoding; correct text but no audible reply → check TTS and audio output. Accent, dialect and speaking rate can affect recognition accuracy. Test with varied speakers."
+      ]
+    ],
+    [
+      [
+        "title",
+        "03 / System Integration & Applied Workflows"
+      ],
+      [
+        "term",
+        "Retrieval-Augmented Generation (RAG)",
+        "Retrieves relevant information and supplies it as context for generation; it does not require training a new model for every question."
+      ],
+      [
+        "term",
+        "With Me Work (Prosci framework)",
+        "A human and AI collaborate, for example brainstorming and jointly refining an explanation."
+      ],
+      [
+        "term",
+        "Artificial General Intelligence (AGI)",
+        "Theoretical concept of AI with human-level capability across diverse intellectual tasks; not a claim that such a system exists."
+      ],
+      [
+        "term",
+        "Supervised learning",
+        "Learns from labeled examples, such as emails labeled spam or not spam."
+      ],
+      [
+        "term",
+        "Unsupervised learning",
+        "Finds patterns or groups in unlabeled data."
+      ],
+      [
+        "term",
+        "Reinforcement learning",
+        "Learns through interaction, actions and reward feedback."
+      ],
+      [
+        "heading",
+        "Dataset partitions"
+      ],
+      [
+        "term",
+        "Training set",
+        "Used to learn model parameters."
+      ],
+      [
+        "term",
+        "Validation set",
+        "Used to compare candidate models and select hyperparameters."
+      ],
+      [
+        "term",
+        "Test set",
+        "Reserved for final performance assessment after tuning."
+      ],
+      [
+        "p",
+        "Remember: training learns; validation selects; testing evaluates. Do not use the final test set to choose hyperparameters."
+      ]
+    ],
+    [
+      [
+        "title",
+        "04 / Model Evaluation and Computation"
+      ],
+      [
+        "p",
+        "A confusion matrix compares predicted classes with actual classes. For the quiz scenario, the positive class is “fail”."
+      ],
+      [
+        "table",
+        [
+          [
+            "Actual / predicted",
+            "Predicted fail",
+            "Predicted pass"
+          ],
+          [
+            "Actual fail",
+            "TP = 12",
+            "FN = 8"
+          ],
+          [
+            "Actual pass",
+            "FP = 4",
+            "TN = 76"
+          ]
+        ]
+      ],
+      [
+        "term",
+        "True positive (TP)",
+        "Actual positive correctly predicted positive."
+      ],
+      [
+        "term",
+        "True negative (TN)",
+        "Actual negative correctly predicted negative."
+      ],
+      [
+        "term",
+        "False positive (FP)",
+        "Actual negative incorrectly predicted positive."
+      ],
+      [
+        "term",
+        "False negative (FN)",
+        "Actual positive incorrectly predicted negative."
+      ],
+      [
+        "heading",
+        "Formulas and worked quiz example"
+      ],
+      [
+        "term",
+        "Precision = TP / (TP + FP)",
+        "12 / (12 + 4) = 0.75 = 75%. Of predicted failures, how many actually failed?"
+      ],
+      [
+        "term",
+        "Recall = TP / (TP + FN)",
+        "12 / (12 + 8) = 0.60 = 60%. Of actual failures, how many were detected?"
+      ],
+      [
+        "term",
+        "Accuracy = (TP + TN) / (TP + TN + FP + FN)",
+        "(12 + 76) / 100 = 0.88 = 88%. Of all predictions, how many were correct?"
+      ],
+      [
+        "heading",
+        "Additional practice (new examples)"
+      ],
+      [
+        "p",
+        "A classifier has TP = 21, TN = 63, FP = 7, FN = 9. Calculate precision, recall and accuracy."
+      ],
+      [
+        "p",
+        "Solutions: precision = 21/28 = 75%; recall = 21/30 = 70%; accuracy = 84/100 = 84%."
+      ]
+    ],
+    [
+      [
+        "title",
+        "05 / Human Pose & Gesture Recognition"
+      ],
+      [
+        "term",
+        "Human pose estimation",
+        "Computer vision task that estimates body-part positions from images."
+      ],
+      [
+        "term",
+        "PoseNet",
+        "Pose estimation model that detects body keypoints such as wrists and shoulders."
+      ],
+      [
+        "term",
+        "Keypoint",
+        "Estimated location of a body landmark."
+      ],
+      [
+        "term",
+        "Confidence score",
+        "Indicates how strongly the model supports a keypoint estimate; not a guarantee of correctness."
+      ],
+      [
+        "term",
+        "Heatmap",
+        "Spatial representation of likely locations of a keypoint."
+      ],
+      [
+        "term",
+        "Static gesture",
+        "A held pose, such as keeping one hand above the shoulder."
+      ],
+      [
+        "term",
+        "Dynamic gesture",
+        "A movement pattern over time, such as waving."
+      ],
+      [
+        "term",
+        "Gesture vocabulary",
+        "Set of gestures an application supports."
+      ],
+      [
+        "term",
+        "Feature extraction",
+        "Derives useful measurements from keypoints, such as relative wrist and shoulder positions or elbow angle."
+      ],
+      [
+        "term",
+        "Gesture-to-command mapping",
+        "Associates a recognized gesture with an application action."
+      ],
+      [
+        "heading",
+        "Presentation controller scenario"
+      ],
+      [
+        "p",
+        "Detect wrist and shoulder keypoints → check confidence → compare their vertical positions → require a sustained one-second hand raise → execute the mapped command. A sustained hold reduces accidental activation. To distinguish a wave from a still raised hand, analyze keypoint positions across successive frames. If tracking is uncertain, indicate uncertainty and withhold the command rather than assuming a valid gesture."
+      ]
+    ],
+    [
+      [
+        "title",
+        "06 / Reinforcement Learning"
+      ],
+      [
+        "term",
+        "Reinforcement Learning (RL)",
+        "Learning by interaction and feedback rather than relying exclusively on labeled examples or fixed instructions."
+      ],
+      [
+        "term",
+        "Agent",
+        "Learner and decision-maker that selects actions."
+      ],
+      [
+        "term",
+        "Environment",
+        "External system with which the agent interacts, including rules and obstacles."
+      ],
+      [
+        "term",
+        "State",
+        "Representation of the current situation, such as position and remaining health."
+      ],
+      [
+        "term",
+        "Action",
+        "A choice made by the agent."
+      ],
+      [
+        "term",
+        "Action space",
+        "Set of possible actions."
+      ],
+      [
+        "term",
+        "Discrete action space",
+        "Separate choices, such as up, down, left or right."
+      ],
+      [
+        "term",
+        "Continuous action space",
+        "Values within a range, such as a steering angle or modeled motor speed."
+      ],
+      [
+        "term",
+        "Reward",
+        "Feedback signal reflecting the outcome of an action. A penalty is a negative reward."
+      ],
+      [
+        "term",
+        "Cumulative reward",
+        "Long-term total reward that the agent seeks to maximize."
+      ],
+      [
+        "heading",
+        "Agent–environment interaction"
+      ],
+      [
+        "p",
+        "Observe state → select action → environment responds → receive reward and next state → repeat. The agent may accept a small immediate cost to obtain a larger future reward."
+      ],
+      [
+        "p",
+        "Example: a maze agent chooses one of four directions (discrete actions), receives a penalty for hitting a wall, and learns to reach its goal. A robot selecting any modeled speed within a range uses a continuous action space."
+      ]
+    ]
+  ],
+  "web": [
+    [
+      [
+        "title",
+        "01 PHP fundamentals"
+      ],
+      [
+        "term",
+        "echo and print",
+        "Both display text or values. echo can accept multiple expressions; print accepts one and returns 1."
+      ],
+      [
+        "term",
+        "XAMPP",
+        "Local development environment providing Apache and PHP."
+      ],
+      [
+        "term",
+        "Dynamic typing",
+        "Assigning $score = 95; then $score = \"excellent\"; replaces the previous value. echo $score; outputs excellent."
+      ],
+      [
+        "term",
+        "var_dump($x)",
+        "Displays type and value, e.g. int(21). The source option “var() dump” is a typo."
+      ],
+      [
+        "term",
+        "== versus ===",
+        "Loose equality compares with type conversion where applicable; strict equality requires matching value and type."
+      ],
+      [
+        "term",
+        "switch / break",
+        "Without break, execution can fall through into subsequent cases."
+      ],
+      [
+        "term",
+        "Arrays",
+        "For $colors = [\"Red\", \"Green\", \"Blue\", \"Yellow\"]; $colors[1] = \"Purple\"; echo $colors[1]; outputs Purple (zero-based indexing)."
+      ],
+      [
+        "term",
+        "for loop",
+        "Starting $sum = 0; and adding $i for $i = 1 through 3 produces 6."
+      ],
+      [
+        "term",
+        "global",
+        "Inside a function, global $x; allows access to the global variable $x."
+      ],
+      [
+        "term",
+        "htmlspecialchars()",
+        "Encodes special HTML characters for safe HTML output; reduces XSS risk in the appropriate output context. It is not SQL injection prevention or encryption."
+      ]
+    ],
+    [
+      [
+        "title",
+        "02 Databases, SQL and PDO"
+      ],
+      [
+        "term",
+        "DBMS",
+        "Database Management System."
+      ],
+      [
+        "term",
+        "Primary key",
+        "Uniquely identifies each record. A UNIQUE constraint can also enforce uniqueness, but the primary key is the designated record identifier."
+      ],
+      [
+        "term",
+        "Normalization",
+        "Organizes tables to reduce redundancy and improve integrity."
+      ],
+      [
+        "term",
+        "CRUD",
+        "Create = INSERT; Read = SELECT; Update = UPDATE; Delete = DELETE."
+      ],
+      [
+        "term",
+        "INNER JOIN",
+        "Returns rows satisfying the join condition in both tables."
+      ],
+      [
+        "term",
+        "Database schema",
+        "Blueprint of tables, columns, types and relationships."
+      ],
+      [
+        "term",
+        "SQL injection",
+        "Malicious input alters SQL query structure."
+      ],
+      [
+        "term",
+        "Prepared statements",
+        "Bind user values separately from SQL syntax to prevent injection through those values."
+      ],
+      [
+        "term",
+        "PDO::query()",
+        "Executes a SQL statement and returns a PDOStatement result object. prepare() prepares a statement; execute() runs a prepared statement; exec() returns affected-row count."
+      ],
+      [
+        "term",
+        "Example",
+        "SELECT * FROM students; retrieves records. For user-supplied values use placeholders and bound parameters."
+      ]
+    ],
+    [
+      [
+        "title",
+        "03 Laravel setup and architecture"
+      ],
+      [
+        "term",
+        "Laravel",
+        "PHP web application framework."
+      ],
+      [
+        "term",
+        "Composer",
+        "PHP dependency manager; packages are stored in vendor/."
+      ],
+      [
+        "term",
+        "Installation",
+        "composer create-project laravel/laravel app-name. PHP and Composer are the basic tools."
+      ],
+      [
+        "term",
+        "Development server",
+        "php artisan serve"
+      ],
+      [
+        "term",
+        "Environment configuration",
+        ".env stores application and database settings; keep secrets private."
+      ],
+      [
+        "term",
+        "Public entry point",
+        "public/index.php; public/ contains directly accessible assets."
+      ],
+      [
+        "term",
+        "Artisan",
+        "Laravel command-line interface. php artisan route:list lists registered routes."
+      ],
+      [
+        "term",
+        "MVC",
+        "Model manages data; View displays the interface; Controller coordinates request handling."
+      ],
+      [
+        "term",
+        "Routing",
+        "Maps an incoming URL and HTTP method to an action. /students/{id} captures a dynamic route parameter."
+      ],
+      [
+        "term",
+        "Named routes",
+        "Generate URLs using route names rather than hard-coded paths."
+      ],
+      [
+        "term",
+        "HTTP request and response",
+        "GET retrieves information. Illuminate\\Http\\Request accesses submitted input; a response is returned to the client. Week 8 Q9 has mismatched choices; Request is the intended concept."
+      ],
+      [
+        "term",
+        "Controller command",
+        "php artisan make:controller StudentController"
+      ]
+    ],
+    [
+      [
+        "title",
+        "04 Eloquent, migrations and data"
+      ],
+      [
+        "term",
+        "Migrations",
+        "Versioned definitions for creating or modifying database tables."
+      ],
+      [
+        "term",
+        "Model",
+        "Eloquent class typically representing a database table."
+      ],
+      [
+        "term",
+        "$fillable",
+        "Allowlist of attributes that may be mass assigned."
+      ],
+      [
+        "term",
+        "Factories",
+        "Generate sample or fake model data for testing."
+      ],
+      [
+        "term",
+        "Seeders",
+        "Populate database records; php artisan db:seed runs the configured seeder (which may call others)."
+      ],
+      [
+        "term",
+        "Model creation",
+        "php artisan make:model Book"
+      ],
+      [
+        "term",
+        "unique()",
+        "Adds a uniqueness constraint to a database column."
+      ],
+      [
+        "term",
+        "Book::all()",
+        "Retrieves all records for the model."
+      ],
+      [
+        "term",
+        "Book::paginate(10)",
+        "Retrieves records in pages of up to 10."
+      ],
+      [
+        "term",
+        "Pagination",
+        "Divides large result sets into manageable pages."
+      ]
+    ],
+    [
+      [
+        "title",
+        "05 CRUD application development"
+      ],
+      [
+        "term",
+        "Resource controller",
+        "php artisan make:controller TaskController --resource creates seven standard methods."
+      ],
+      [
+        "term",
+        "Resource routing",
+        "Route::resource('tasks', TaskController::class); registers standard resource routes."
+      ],
+      [
+        "term",
+        "index / show",
+        "GET: list records / display one record."
+      ],
+      [
+        "term",
+        "create / store",
+        "GET: show creation form; POST: save new record (SQL INSERT)."
+      ],
+      [
+        "term",
+        "edit / update",
+        "GET: show edit form; PUT or PATCH: modify existing record (SQL UPDATE)."
+      ],
+      [
+        "term",
+        "destroy",
+        "DELETE: remove a record (SQL DELETE)."
+      ],
+      [
+        "term",
+        "Route model binding",
+        "Automatically resolves a model from a route parameter; missing implicitly bound record normally produces 404."
+      ],
+      [
+        "term",
+        "SoftDeletes",
+        "Marks records using deleted_at rather than permanently removing them."
+      ],
+      [
+        "term",
+        "Form Request",
+        "Separates validation and authorization from controller logic."
+      ],
+      [
+        "term",
+        "Validation",
+        "For a string title, required|max:100 requires a value and limits it to 100 characters. email checks email format."
+      ],
+      [
+        "term",
+        "Flash messages",
+        "redirect()->with('success', 'Task added successfully!') flashes temporary session feedback for the next request."
+      ],
+      [
+        "term",
+        "Search and filter",
+        "Search can use text or numbers; filtering restricts records by conditions. when() conditionally applies query clauses, not necessarily the whole query."
+      ],
+      [
+        "term",
+        "Pagination",
+        "paginate(10) shows up to 10 per page; cursorPaginate() suits large ordered datasets and infinite scrolling; withQueryString() preserves search/filter parameters."
+      ]
+    ],
+    [
+      [
+        "title",
+        "06 Blade templates and frontend integration"
+      ],
+      [
+        "term",
+        "Blade",
+        "Laravel templating engine; .blade.php files live in resources/views. Its syntax improves readability and maintenance."
+      ],
+      [
+        "term",
+        "{{ $name }}",
+        "Escaped output; {!! $name !!} is unescaped and must not be used for untrusted HTML."
+      ],
+      [
+        "term",
+        "@extends",
+        "@extends('layouts.app') selects the parent resources/views/layouts/app.blade.php."
+      ],
+      [
+        "term",
+        "@section and @yield",
+        "Child @section('content') supplies content for parent @yield('content')."
+      ],
+      [
+        "term",
+        "@forelse / @empty",
+        "Loop with an empty-collection branch."
+      ],
+      [
+        "term",
+        "Components",
+        "<x-layout> invokes a component; $slot holds content between opening and closing tags. Class-based components such as the quiz’s badge can have a PHP class; anonymous components such as alert use a Blade file."
+      ],
+      [
+        "term",
+        "@vite",
+        "Loads frontend CSS/JS entry points; npm run build bundles assets for production."
+      ],
+      [
+        "term",
+        "asset()",
+        "Generates an asset URL independent of the current route path."
+      ],
+      [
+        "term",
+        "storage:link",
+        "php artisan storage:link creates public/storage pointing to storage/app/public in the default configuration."
+      ],
+      [
+        "term",
+        "Validation",
+        "Checks input against rules. On ordinary web form failure Laravel redirects back with errors; old('field') restores input. When validation passes, processing continues."
+      ],
+      [
+        "term",
+        "CSRF",
+        "Cross-Site Request Forgery. @csrf inserts hidden _token; token mismatch typically produces 419 Page Expired."
+      ],
+      [
+        "term",
+        "Method spoofing",
+        "@method('PUT') or @method('DELETE') in a POST form lets Laravel interpret the intended HTTP method."
+      ]
+    ],
+    [
+      [
+        "title",
+        "07 CSS3 and responsive design"
+      ],
+      [
+        "term",
+        "CSS",
+        "Cascading Style Sheets; cascade determines which declarations apply."
+      ],
+      [
+        "term",
+        "Specificity",
+        "For comparable normal author rules: inline style > ID > class > element. Class uses . and ID uses #. If other cascade factors and specificity tie, later declaration wins."
+      ],
+      [
+        "term",
+        "Example",
+        "p{color:blue;} .highlight{color:green;} #note{color:orange;} applied to <p id=\"note\" class=\"highlight\">Hello!</p> displays orange."
+      ],
+      [
+        "term",
+        "Box model",
+        "Content → Padding → Border → Margin. Padding separates content from border."
+      ],
+      [
+        "term",
+        "box-sizing: border-box",
+        "Declared width includes padding and border, not margin."
+      ],
+      [
+        "term",
+        "Flexbox",
+        "One-dimensional layout. flex-direction: column stacks items vertically. justify-content: center and align-items: center center items along both axes."
+      ],
+      [
+        "term",
+        "CSS Grid",
+        "Two-dimensional layout using rows and columns; suitable for dashboards and galleries. Grid and Flexbox can be combined."
+      ],
+      [
+        "term",
+        "Media queries",
+        "@media applies styles under conditions such as screen width. Mobile-first starts with small-screen styles and uses min-width for larger screens."
+      ],
+      [
+        "term",
+        "Bootstrap 5",
+        "Provides ready-made classes and components."
+      ],
+      [
+        "term",
+        "Tailwind CSS",
+        "Utility-first classes such as flex, p-4 and bg-blue-500 combine to build custom designs."
+      ]
+    ],
+    [
+      [
+        "title",
+        "08 Authentication and authorization"
+      ],
+      [
+        "term",
+        "Authentication",
+        "Verifies who the user is."
+      ],
+      [
+        "term",
+        "Authorization",
+        "Determines which actions the user may perform."
+      ],
+      [
+        "term",
+        "Session regeneration",
+        "Regenerate session ID after login to mitigate session fixation."
+      ],
+      [
+        "term",
+        "Argon2id",
+        "Memory-hard password hashing algorithm designed to resist efficient cracking."
+      ],
+      [
+        "term",
+        "password_verify()",
+        "Native PHP function that safely verifies a plaintext password against a stored hash."
+      ],
+      [
+        "term",
+        "Middleware",
+        "Before middleware examines requests before the controller; after middleware can inspect or modify responses."
+      ],
+      [
+        "term",
+        "Laravel 11 middleware aliases",
+        "Register in bootstrap/app.php using $middleware->alias() in the middleware configuration."
+      ],
+      [
+        "term",
+        "Gates",
+        "Lightweight authorization callbacks for action-level checks."
+      ],
+      [
+        "term",
+        "Gate::before()",
+        "Can grant a super-admin authorization globally when configured to return true; not a blanket bypass of unrelated checks."
+      ],
+      [
+        "term",
+        "Policies",
+        "Organize model-related authorization. php artisan make:policy PostPolicy creates a policy class."
+      ],
+      [
+        "term",
+        "RBAC",
+        "Role-Based Access Control; a pivot table links users and roles in a many-to-many schema."
+      ]
+    ],
+    [
+      [
+        "title",
+        "09 Eloquent relationships"
+      ],
+      [
+        "term",
+        "One-to-one",
+        "In the quiz example, profiles.user_id references users.id and is unique."
+      ],
+      [
+        "term",
+        "One-to-many",
+        "students.department_id is not unique because multiple students may belong to one department. Department uses hasMany(Student::class); student uses belongsTo."
+      ],
+      [
+        "term",
+        "Many-to-many",
+        "Pivot table bridges two tables and records associations."
+      ],
+      [
+        "term",
+        "detach(101)",
+        "$student->courses()->detach(101) removes enrollment in course 101, not the course itself."
+      ],
+      [
+        "term",
+        "Pivot attributes",
+        "$course->pivot->enrolled_at accesses an extra pivot field when included using withPivot('enrolled_at')."
+      ],
+      [
+        "term",
+        "Eager loading",
+        "Student::with('department')->get() normally uses two queries for 100 students and their departments, avoiding N+1 queries."
+      ],
+      [
+        "term",
+        "Lazy eager loading",
+        "$students->load('department') loads relationships after the parent collection has been retrieved."
+      ],
+      [
+        "term",
+        "Orphan record",
+        "Child foreign key refers to a nonexistent parent."
+      ],
+      [
+        "term",
+        "nullOnDelete()",
+        "Sets child foreign key to NULL when parent is deleted; column must be nullable."
+      ]
+    ]
+  ]
+}

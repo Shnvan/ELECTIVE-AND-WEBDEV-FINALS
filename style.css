@@ -1097,6 +1097,21 @@ article p {
   color: var(--ink);
   box-shadow: inset 0 -2px var(--accent);
 }
+.reader .reviewer-views {
+  gap: clamp(12px, 4vw, 24px);
+}
+.reader .reviewer-views button {
+  min-height: 44px;
+  font-size: 14px;
+  letter-spacing: normal;
+}
+.reader [hidden],
+[data-screen="reviewer"] #export-pdf[hidden] {
+  display: none;
+}
+.reader:has([data-review-view="professor"][aria-pressed="true"]) [data-subject] small {
+  display: none;
+}
 .professor-reviewer {
   display: flex;
   flex-wrap: wrap;
@@ -1108,7 +1123,7 @@ article p {
   border-bottom: 1px solid var(--rule);
   background: var(--paper);
 }
-.professor-reviewer h2 {
+.professor-reviewer p {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
@@ -1124,6 +1139,24 @@ article p {
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.professor-content section {
+  margin: 0;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.professor-content :is(h2, h3) {
+  margin: 0 0 12px;
+  line-height: 1.25;
+}
+.professor-content h3 { margin-top: 20px; }
+.reading.professor-content p { margin: 0 0 12px; }
+.professor-content table {
+  width: auto;
+  margin: 0 0 16px;
+  white-space: normal;
+  font: inherit;
+  font-size: 14px;
 }
 .reader input {
   flex: none;
