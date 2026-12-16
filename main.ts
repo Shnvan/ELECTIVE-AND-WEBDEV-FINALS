@@ -3,6 +3,27 @@ import { choiceKeys, correct, letters, questionById, questions, restore, start }
 import type { Attempt, Progress, Question, Subject } from "./quiz";
 
 const root = document.querySelector<HTMLElement>("#app")!;
+const artwork = document.querySelector<HTMLElement>(".art")!;
+const originals: Record<string, string> = {
+  home: "https://i.pinimg.com/736x/e6/46/d4/e646d4586072098e3be7c1b737e40012.jpg",
+  elective: "https://i.pinimg.com/originals/a0/98/da/a098da8eae689b2ce97da6dc8d21db4a.jpg",
+  web: "https://i.pinimg.com/originals/3b/59/11/3b5911b1bc56d3b09389df139a959e9c.jpg",
+};
+
+function updateArtwork() {
+  const source = originals[document.body.dataset.screen!];
+  if (artwork.querySelector("img")?.src === source) return;
+  artwork.replaceChildren();
+  if (!source) return;
+  const image = new Image();
+  image.alt = "";
+  image.referrerPolicy = "no-referrer";
+  image.hidden = true;
+  image.onload = () => { image.hidden = false; };
+  image.onerror = () => image.remove();
+  artwork.append(image);
+  image.src = source;
+}
 const dialog = document.querySelector("dialog")!;
 const subjects = { elective: "Elective", web: "WebDevelopment" };
 let storageWarning = false;
@@ -277,6 +298,7 @@ function render() {
       root.innerHTML = header("") + menu(false);
     }
   }
+  updateArtwork();
   warn();
   window.scrollTo(0, 0);
 }
