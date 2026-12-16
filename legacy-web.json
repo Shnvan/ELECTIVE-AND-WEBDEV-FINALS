@@ -1,0 +1,74 @@
+[
+  {
+    "id": "w7-6",
+    "prompt": "Which command starts Laravel’s local development server?",
+    "choices": [
+      "php artisan start",
+      "php artisan serve",
+      "php artisan open",
+      "php artisan run"
+    ],
+    "answer": "B",
+    "duplicateOf": "3-8"
+  },
+  {
+    "id": "w8-1",
+    "prompt": "What does MVC stand for in Laravel?",
+    "choices": [
+      "Model, View, Controller",
+      "Main, Visual, Code",
+      "Method, Variable, Class",
+      "Model, Value, Connection"
+    ],
+    "answer": "A",
+    "duplicateOf": "quiz-25"
+  },
+  {
+    "id": "g8-1",
+    "prompt": "What is Composer?",
+    "choices": [
+      "A database for Laravel",
+      "A PHP dependency manager",
+      "A web browser extension",
+      "A code editor"
+    ],
+    "answer": "B",
+    "duplicateOf": "w7-2"
+  },
+  {
+    "id": "g8-3",
+    "prompt": "Which command creates a new Laravel project using Composer?",
+    "choices": [
+      "composer create-project laravel/laravel project-name",
+      "composer install laravel",
+      "php artisan new project-name",
+      "laravel serve project-name"
+    ],
+    "answer": "A",
+    "duplicateOf": "w7-4"
+  },
+  {
+    "id": "g8-4",
+    "prompt": "Which command starts Laravel’s local development server?",
+    "choices": [
+      "php artisan run",
+      "composer serve",
+      "php artisan serve",
+      "php artisan start"
+    ],
+    "answer": "C",
+    "duplicateOf": "3-8"
+  },
+  {
+    "id": "g8-7",
+    "prompt": "What is Artisan?",
+    "choices": [
+      "Laravel’s command-line interface",
+      "Laravel’s template engine",
+      "A database migration tool from Composer",
+      "A testing website"
+    ],
+    "answer": "A",
+    "duplicateOf": "w7-9"
+  }
+]

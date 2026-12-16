@@ -1,6 +1,6 @@
 import { openReviewer } from "./reviewer";
 import { choiceKeys, correct, letters, questionById, questions, restore, start } from "./quiz";
-import type { Attempt, Progress, Question, Subject } from "./quiz";
+import type { Attempt, Progress, Question, QuizKey } from "./quiz";
 
 const root = document.querySelector<HTMLElement>("#app")!;
 const artwork = document.querySelector<HTMLElement>(".art")!;
@@ -25,9 +25,9 @@ function updateArtwork() {
   image.src = source;
 }
 const dialog = document.querySelector("dialog")!;
-const subjects = { elective: "Elective", web: "WebDevelopment" };
+const subjects = { elective: "Elective", web: "WebDevelopment", finals: "Finals Practice Quiz" };
 let storageWarning = false;
-function load(subject: Subject): Progress {
+function load(subject: QuizKey): Progress {
   try {
     return restore(subject);
   } catch {
@@ -35,8 +35,8 @@ function load(subject: Subject): Progress {
     return { scores: [] };
   }
 }
-const progress = { elective: load("elective"), web: load("web") };
-let subject: Subject = "elective";
+const progress = { elective: load("elective"), web: load("web"), finals: load("finals") };
+let subject: QuizKey = "elective";
 let showMap = false;
 let light = false;
 try {
@@ -95,32 +95,32 @@ function header(back: string | null, reading = false) {
 }
 
 function menu(home: boolean) {
-  const count = (key: Subject) =>
-    `<span><b class="count">${questions[key].length}</b> questions</span>`;
-  const state = progress[subject];
-  const active = state.active;
-  const status = active
-    ? "Resume · " + answered(active) + " / " + active.order.length
-    : state.last
-      ? "Results · " + score(state.last) + " / " + state.last.order.length
-      : count(subject);
-  function option(name: string, note: string, href?: string) {
-    const content = `<span class="title">${name}</span><span class="detail">${note} ${href ? arrow : ""}</span>`;
+  function quizOption(key: QuizKey, name: string) {
+    const { active, last } = progress[key];
+    const status = active
+      ? "Resume · " + answered(active) + " / " + active.order.length
+      : last
+        ? "Results · " + score(last, key) + " / " + last.order.length
+        : `<span><b class="count">${questions[key].length}</b> questions</span>`;
+    const source = key === "finals" ? "Based on our professor’s final exam reviewer." : "";
+    return option(name, status, "#" + key + (active || !last ? "/quiz" : "/results"), source);
+  }
+  function option(name: string, note: string, href?: string, source = "") {
+    const content = `<span class="title">${name}</span>
+      ${source ? `<span class="quiz-source">${source}</span>` : ""}
+      <span class="detail">${note} ${href ? arrow : ""}</span>`;
     return href
       ? `<a class="option" href="${href}">${content}</a>`
       : `<button class="option" disabled>${content}</button>`;
   }
   return `<main class="menu ${home ? "" : "modes"}">
-    ${option(
-      home ? "Elective" : "Quiz Compilation",
-      home ? "" : status,
-      home
-        ? "#elective"
-        : "#" + subject + (active || !state.last ? "/quiz" : "/results"),
-    )}
+    ${home ? option("Elective", "", "#elective")
+      : subject === "web" ? quizOption("web", "All Sections Quiz")
+      : quizOption("elective", "Quiz Compilation")}
     ${
       home
         ? option("WebDevelopment", "", "#web")
+        : subject === "web" ? quizOption("finals", subjects.finals)
         : option("Full Exam Mock", "Coming soon")
     }
     </main>
@@ -226,8 +226,8 @@ function quiz(a: Attempt) {
   </main>`;
 }
 
-function score(a: Attempt) {
-  return a.order.filter((id) => correct(questionById(subject, id), a.answers[id])).length;
+function score(a: Attempt, key: QuizKey = subject) {
+  return a.order.filter((id) => correct(questionById(key, id), a.answers[id])).length;
 }
 
 function results(a: Attempt) {
@@ -263,17 +263,18 @@ function render() {
   const [key, page, source] = location.hash.slice(1).split("/");
   document.documentElement.classList.toggle("light", light);
   if (key === "reviewer") {
-    const origin = page === "elective" || page === "web" ? page : "";
+    const origin = page === "elective" || page === "web" || page === "finals" ? page : "";
     const back = origin && ["quiz", "results", "review"].includes(source)
       ? origin + "/" + source : origin;
     document.body.dataset.screen = "reviewer";
     root.innerHTML = header(back, true) + '<main class="reader"></main>';
-    openReviewer(root.querySelector(".reader")!, origin || "elective");
-  } else if (key !== "elective" && key !== "web") {
+    openReviewer(root.querySelector(".reader")!, origin === "finals" ? "web" : origin || "elective");
+  } else if (key !== "elective" && key !== "web" && key !== "finals") {
     document.body.dataset.screen = "home";
     root.innerHTML = header(null) + menu(true);
   } else {
     subject = key;
+    const parent = subject === "finals" ? "web" : subject;
     const state = progress[subject];
     if (page === "quiz") {
       if (!state.active && state.last) {
@@ -285,15 +286,16 @@ function render() {
         save();
       }
       document.body.dataset.screen = "quiz";
-      root.innerHTML = header(subject) + quiz(state.active);
+      root.innerHTML = header(parent) + quiz(state.active);
       showFeedback(state.active);
     } else if (state.last && page === "review") {
       document.body.dataset.screen = "review";
       root.innerHTML = header(subject + "/results") + review(state.last);
     } else if (state.last && page === "results") {
       document.body.dataset.screen = "results";
-      root.innerHTML = header(subject) + results(state.last);
+      root.innerHTML = header(parent) + results(state.last);
     } else {
+      subject = parent;
       document.body.dataset.screen = subject;
       root.innerHTML = header("") + menu(false);
     }

@@ -1005,6 +1005,542 @@
     "quiz-60": {
       "term": "Pagination",
       "description": "Student::paginate(10) splits the dataset into pages. Blade renders navigation links with {{ $students->links() }}."
+    },
+    "w5-1": {
+      "term": "echo and print",
+      "description": "Both PHP constructs display text or values on a webpage."
+    },
+    "w5-2": {
+      "term": "XAMPP",
+      "description": "Provides Apache and PHP for running PHP files locally."
+    },
+    "w5-3": {
+      "term": "Variable Reassignment",
+      "description": "Assigning “excellent” after 95 replaces the previous $score, so echo prints excellent."
+    },
+    "w5-4": {
+      "term": "var_dump()",
+      "description": "Displays a variable’s data type and value, such as int(21). The PDF prints the function as “var() dump”."
+    },
+    "w5-5": {
+      "term": "Equality vs. Identity",
+      "description": "In PHP, == compares values after type conversion while === checks both value and type."
+    },
+    "w5-6": {
+      "term": "Switch Fall-Through",
+      "description": "Omitting break in a matched case lets execution continue into the next case blocks."
+    },
+    "w5-7": {
+      "term": "Array Assignment",
+      "description": "Replacing $colors[1] changes Green to Purple, which echo displays."
+    },
+    "w5-8": {
+      "term": "For Loop",
+      "description": "Starting at zero and adding 1, 2 and 3 gives a final sum of 6."
+    },
+    "w5-9": {
+      "term": "global",
+      "description": "Allows a function to access and modify a variable defined outside it in global scope."
+    },
+    "w5-10": {
+      "term": "htmlspecialchars()",
+      "description": "Encodes special HTML characters before displaying user input to reduce the risk of script injection."
+    },
+    "w6-1": {
+      "term": "DBMS",
+      "description": "Database Management System software organizes and manages stored data."
+    },
+    "w6-2": {
+      "term": "Primary Key",
+      "description": "Uniquely identifies a record in a table."
+    },
+    "w6-3": {
+      "term": "Normalization",
+      "description": "Organizes data into well-structured tables to reduce redundancy."
+    },
+    "w6-4": {
+      "term": "SELECT",
+      "description": "Reads or retrieves data from a database."
+    },
+    "w6-5": {
+      "term": "CRUD",
+      "description": "Create, Read, Update and Delete are the four database operations."
+    },
+    "w6-6": {
+      "term": "INNER JOIN",
+      "description": "Returns only matching rows from both tables."
+    },
+    "w6-7": {
+      "term": "Database Schema",
+      "description": "The logical blueprint of a database, including tables, columns and relationships."
+    },
+    "w6-8": {
+      "term": "SQL Injection",
+      "description": "A vulnerability where malicious SQL enters a query through user input."
+    },
+    "w6-9": {
+      "term": "Prepared Statements",
+      "description": "Keep user-supplied values separate from SQL instructions."
+    },
+    "w6-10": {
+      "term": "PDO::query()",
+      "description": "Runs an SQL statement and returns a result set as a PDOStatement."
+    },
+    "w7-1": {
+      "term": "Laravel",
+      "description": "A PHP framework for building web applications."
+    },
+    "w7-2": {
+      "term": "Composer",
+      "description": "A dependency manager for PHP packages."
+    },
+    "w7-3": {
+      "term": "vendor/",
+      "description": "Stores the packages downloaded by Composer."
+    },
+    "w7-4": {
+      "term": "composer create-project",
+      "description": "Run composer create-project laravel/laravel app-name to create a Laravel project."
+    },
+    "w7-5": {
+      "term": "PHP and Composer",
+      "description": "The two tools used to create and run a basic Laravel project."
+    },
+    "w7-7": {
+      "term": ".env",
+      "description": "Stores app settings such as the application name and database details."
+    },
+    "w7-8": {
+      "term": "public/",
+      "description": "The entry folder containing Laravel’s index.php file."
+    },
+    "w7-9": {
+      "term": "Artisan",
+      "description": "Laravel’s command-line tool for common application tasks."
+    },
+    "w7-10": {
+      "term": "php artisan route:list",
+      "description": "Displays all registered application routes and their URLs."
+    },
+    "w8-2": {
+      "term": "View",
+      "description": "The MVC component responsible for displaying the user interface."
+    },
+    "w8-3": {
+      "term": "Route",
+      "description": "Determines which application action handles an incoming request."
+    },
+    "w8-4": {
+      "term": "GET",
+      "description": "The HTTP method commonly used to retrieve information."
+    },
+    "w8-5": {
+      "term": "Route Parameter",
+      "description": "In /students/{id}, the {id} placeholder captures a dynamic value from the URL."
+    },
+    "w8-6": {
+      "term": "Named Routes",
+      "description": "Generate URLs using route names so links can survive path changes."
+    },
+    "w8-7": {
+      "term": "Resource CRUD",
+      "description": "Laravel resource routing supports Create, Read, Update and Delete operations."
+    },
+    "w8-8": {
+      "term": "Controller Generation",
+      "description": "Run php artisan make:controller StudentController to create the controller."
+    },
+    "w8-9": {
+      "term": "Request Object",
+      "description": "A controller reads submitted form input through Request. The PDF marks D, a table creation method, and omits Request."
+    },
+    "w8-10": {
+      "term": "HTTP Response",
+      "description": "The result a server returns to the client after handling a request."
+    },
+    "w9-1": {
+      "term": "Blade Syntax",
+      "description": "Simple template syntax makes Laravel views easier to read and maintain."
+    },
+    "w9-2": {
+      "term": "php artisan storage:link",
+      "description": "Links public/storage to storage/app/public so the browser can access public files."
+    },
+    "w9-3": {
+      "term": "resources/views",
+      "description": "The default directory for Laravel Blade templates."
+    },
+    "w9-4": {
+      "term": "Validation",
+      "description": "Checks whether a user’s input follows the specified rules."
+    },
+    "w9-5": {
+      "term": "@csrf",
+      "description": "Adds a CSRF token to a Laravel form."
+    },
+    "w9-6": {
+      "term": "Public Folder",
+      "description": "Contains files the browser can access directly."
+    },
+    "w9-7": {
+      "term": "<x-layout>",
+      "description": "Blade syntax for calling a layout component."
+    },
+    "w9-8": {
+      "term": "@extends",
+      "description": "Connects a child page to its parent layout in Blade."
+    },
+    "w9-9": {
+      "term": "CSRF",
+      "description": "Cross-Site Request Forgery tricks a browser into sending an unwanted request."
+    },
+    "w9-10": {
+      "term": "Validation Errors",
+      "description": "Incorrect form input produces error messages and redirects the user back."
+    },
+    "w10-1": {
+      "term": "Migrations",
+      "description": "Create and modify database tables in Laravel."
+    },
+    "w10-2": {
+      "term": "Laravel Model",
+      "description": "Represents a database table in the application."
+    },
+    "w10-3": {
+      "term": "$fillable",
+      "description": "Lists the model attributes allowed during mass assignment."
+    },
+    "w10-4": {
+      "term": "Factories",
+      "description": "Generate fake records for testing."
+    },
+    "w10-5": {
+      "term": "Pagination",
+      "description": "Divides a collection of records into smaller pages."
+    },
+    "w10-6": {
+      "term": "Model Generation",
+      "description": "Run php artisan make:model Book to create a Book model."
+    },
+    "w10-7": {
+      "term": "unique()",
+      "description": "Prevents duplicate values in a database column defined by a migration."
+    },
+    "w10-8": {
+      "term": "Book::all()",
+      "description": "Retrieves all records from the Book model’s database table."
+    },
+    "w10-9": {
+      "term": "php artisan db:seed",
+      "description": "Runs the database seeders registered in the application."
+    },
+    "w10-10": {
+      "term": "Book::paginate(10)",
+      "description": "Displays ten book records per page."
+    },
+    "w11-1": {
+      "term": "Update",
+      "description": "The U in CRUD means modifying an existing record."
+    },
+    "w11-2": {
+      "term": "Delete",
+      "description": "The D in CRUD means removing a record."
+    },
+    "w11-3": {
+      "term": "POST",
+      "description": "The HTTP method typically used for the Create operation."
+    },
+    "w11-4": {
+      "term": "INSERT",
+      "description": "The SQL command corresponding to Create."
+    },
+    "w11-5": {
+      "term": "Form Request",
+      "description": "Validates user input before it reaches the controller."
+    },
+    "w11-6": {
+      "term": "Flash Messages",
+      "description": "Provide temporary feedback after a CRUD action."
+    },
+    "w11-7": {
+      "term": "cursorPaginate()",
+      "description": "Cursor pagination supports large datasets and infinite scrolling."
+    },
+    "w11-8": {
+      "term": "Filter Functionality",
+      "description": "Displays records matching a specific condition."
+    },
+    "w11-9": {
+      "term": "Search Functionality",
+      "description": "Search can find text and keywords as well as numbers."
+    },
+    "w11-10": {
+      "term": "Filtering vs. Search",
+      "description": "Filters apply specific conditions. Keyword lookup is the search function."
+    },
+    "g1-1": {
+      "term": "Resource Controller",
+      "description": "php artisan make:controller TaskController --resource creates the seven resource methods."
+    },
+    "g1-2": {
+      "term": "Resource Routes",
+      "description": "Route::resource('tasks', TaskController::class) registers all standard task routes."
+    },
+    "g1-3": {
+      "term": "store()",
+      "description": "Handles a submitted form and saves a new task."
+    },
+    "g1-4": {
+      "term": "Task::all()",
+      "description": "Retrieves all task records from the database inside index()."
+    },
+    "g1-5": {
+      "term": "Update",
+      "description": "The CRUD operation that modifies existing information."
+    },
+    "g1-6": {
+      "term": "max:100",
+      "description": "In the title validation rule, this limits the input to 100 characters."
+    },
+    "g1-7": {
+      "term": "email",
+      "description": "The validation rule that checks whether an input has an email address format."
+    },
+    "g1-8": {
+      "term": "Session",
+      "description": "Laravel temporarily stores flash messages in the session."
+    },
+    "g1-9": {
+      "term": "with()",
+      "description": "Calling ->with('success', 'Task added successfully!') on a redirect stores a temporary success message."
+    },
+    "g1-10": {
+      "term": "paginate(10)",
+      "description": "Displays ten records per page."
+    },
+    "g3-1": {
+      "term": "Database (DB)",
+      "description": "An organized place to store data."
+    },
+    "g3-2": {
+      "term": "Read",
+      "description": "The R in CRUD means Read, commonly implemented with SQL SELECT."
+    },
+    "g3-3": {
+      "term": "Many-to-Many",
+      "description": "A junction or bridge table connects the two entities."
+    },
+    "g3-4": {
+      "term": "Insertion Anomaly",
+      "description": "Adding new data requires entering unnecessary information."
+    },
+    "g3-5": {
+      "term": "Third Normal Form (3NF)",
+      "description": "Eliminates transitive dependencies for non-prime attributes."
+    },
+    "g3-6": {
+      "term": "Database Schema",
+      "description": "The complete database design includes tables and the links between them."
+    },
+    "g3-7": {
+      "term": "Foreign Key",
+      "description": "An enforced foreign key requires a non-null child reference to match a valid parent."
+    },
+    "g3-8": {
+      "term": "Prepared Statements",
+      "description": "Placeholders separate SQL code from user input, treating the values as literal data."
+    },
+    "g3-9": {
+      "term": "Deletion Anomaly",
+      "description": "Deleting a record removes unrelated information in the same row. This is a deletion anomaly."
+    },
+    "g3-10": {
+      "term": "UPDATE Without WHERE",
+      "description": "UPDATE students SET name = 'Anna' affects every row when the WHERE clause is missing."
+    },
+    "g4-1": {
+      "term": "Plain Text Passwords",
+      "description": "Anyone who gains access to a plain text password database can read the original passwords."
+    },
+    "g4-2": {
+      "term": "Password Hash",
+      "description": "A password hash is designed to be one-way and cannot simply be reversed."
+    },
+    "g4-3": {
+      "term": "Hashing",
+      "description": "Transforms input data into a hash value or hash code."
+    },
+    "g4-4": {
+      "term": "Password Storage",
+      "description": "Applications should store password hashes and keep readable passwords out of the database."
+    },
+    "g4-5": {
+      "term": "Viewer",
+      "description": "The Viewer role can read content."
+    },
+    "g4-6": {
+      "term": "Editor",
+      "description": "The Editor role can create and update content."
+    },
+    "g4-7": {
+      "term": "Admin",
+      "description": "The Admin role can manage users and settings."
+    },
+    "g4-8": {
+      "term": "Role-Based Access Control",
+      "description": "Roles group permissions that can be assigned to users."
+    },
+    "g4-9": {
+      "term": "Authorization",
+      "description": "Signing in verifies identity. Permissions still determine which actions a user can perform."
+    },
+    "g4-10": {
+      "term": "Session Creation",
+      "description": "After verifying credentials, an application may create a session."
+    },
+    "g5-1": {
+      "term": "Referential Integrity",
+      "description": "Prevents a student from being assigned to a nonexistent section."
+    },
+    "g5-2": {
+      "term": "N+1 Query Count",
+      "description": "One query for 30 students plus one related query per student gives 31 queries."
+    },
+    "g5-3": {
+      "term": "Many-to-Many Enrollment",
+      "description": "Multiple students can enroll in multiple subjects."
+    },
+    "g5-4": {
+      "term": "Through Relationship",
+      "description": "A school can access its students through its teachers."
+    },
+    "g5-5": {
+      "term": "Pivot Data",
+      "description": "An enrollment date belongs to the link between a student and a subject."
+    },
+    "g5-6": {
+      "term": "Lazy Eager Loading",
+      "description": "Retrieves related records together after the original collection has been fetched."
+    },
+    "g5-7": {
+      "term": "Pivot Keys",
+      "description": "A student-subject pivot table uses student_id and subject_id."
+    },
+    "g5-8": {
+      "term": "withDefault()",
+      "description": "Supplies a default related object when a blog post has no assigned author."
+    },
+    "g5-9": {
+      "term": "Nested Eager Loading",
+      "description": "Loads relationships across multiple levels together."
+    },
+    "g5-10": {
+      "term": "N+1 Query Problem",
+      "description": "Retrieving related records individually inside a loop adds a query for each parent record."
+    },
+    "g6-1": {
+      "term": "Model",
+      "description": "The MVC component that retrieves database information and manages data."
+    },
+    "g6-2": {
+      "term": "Controller",
+      "description": "In the restaurant analogy, the waiter takes the order to the kitchen and brings the food back."
+    },
+    "g6-3": {
+      "term": "routes/web.php",
+      "description": "Defines web interface routes for a Laravel application."
+    },
+    "g6-4": {
+      "term": "Optional Route Parameter",
+      "description": "Place a question mark after the parameter name inside braces, as in {id?}."
+    },
+    "g6-5": {
+      "term": "Named Route",
+      "description": "A stable route name simplifies URL generation and prevents broken links when paths change."
+    },
+    "g6-6": {
+      "term": "Route::resource()",
+      "description": "A single resource declaration generates seven standard CRUD routes."
+    },
+    "g6-7": {
+      "term": "StudentController",
+      "description": "The Artisan command php artisan make:controller StudentController creates a new controller."
+    },
+    "g6-8": {
+      "term": "Model Logic",
+      "description": "The quiz places database operations in models to keep controllers focused."
+    },
+    "g6-9": {
+      "term": "$request->validate()",
+      "description": "Checks incoming controller input against validation rules."
+    },
+    "g6-10": {
+      "term": "Add Student Validation",
+      "description": "Missing required fields stop processing. The key gives 422 for a validation error, as in a JSON response."
+    },
+    "g7-1": {
+      "term": ".blade.php",
+      "description": "The correct extension for Blade template files in Laravel."
+    },
+    "g7-2": {
+      "term": "Escaped Blade Output",
+      "description": "Use {{ $name }} to escape displayed data and help prevent cross-site scripting (XSS)."
+    },
+    "g7-3": {
+      "term": "Template Inheritance",
+      "description": "A child page uses @extends('layouts.app') to choose layouts/app.blade.php as its parent."
+    },
+    "g7-4": {
+      "term": "Class-Based Component",
+      "description": "The example <x-badge> uses Badge.php for PHP logic plus a Blade file. The <x-alert> example is anonymous."
+    },
+    "g7-5": {
+      "term": "@vite",
+      "description": "Loads bundled CSS and JavaScript in Blade."
+    },
+    "g7-6": {
+      "term": "asset()",
+      "description": "Generates a full asset URL that works regardless of the current page."
+    },
+    "g7-7": {
+      "term": "_token",
+      "description": "The hidden form field created by the @csrf directive."
+    },
+    "g7-8": {
+      "term": "419 Page Expired",
+      "description": "The status Laravel commonly returns for a CSRF token failure."
+    },
+    "g7-9": {
+      "term": "old('field')",
+      "description": "Refills a field with its previous input after failed validation."
+    },
+    "g7-10": {
+      "term": "Successful Validation",
+      "description": "Once all validation rules pass, the controller continues processing the data."
+    },
+    "g8-2": {
+      "term": "composer.lock",
+      "description": "Records the exact package versions installed in a project."
+    },
+    "g8-5": {
+      "term": "Environment Settings",
+      "description": "The .env file stores environment-specific settings such as database credentials."
+    },
+    "g8-6": {
+      "term": ".env Privacy",
+      "description": "Keep .env out of version control because it can contain sensitive passwords and keys."
+    },
+    "g8-8": {
+      "term": "Route Listing",
+      "description": "php artisan route:list shows all registered routes."
+    },
+    "g8-9": {
+      "term": "public/index.php",
+      "description": "The entry point for web requests in a Laravel application."
+    },
+    "g8-10": {
+      "term": "routes/",
+      "description": "The folder containing web route definitions, including web.php."
     }
   }
 }

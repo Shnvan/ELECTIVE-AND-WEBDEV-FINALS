@@ -1,6 +1,9 @@
 import banks from "./questions.json";
+import finals from "./finals.json";
+import retiredWeb from "./legacy-web.json";
 
 export type Subject = keyof typeof banks;
+export type QuizKey = Subject | "finals";
 export type Question = {
   id: string;
   prompt: string;
@@ -22,14 +25,16 @@ export type Progress = {
   scores: { points: number; total: number }[];
 };
 
-export const questions: Record<Subject, Question[]> = banks;
+export const questions: Record<QuizKey, Question[]> = { ...banks, finals };
 
-// Older attempts included a second VUI question with Siri and Alexa swapped.
-// Keep it available for resume and review only.
+// Historical attempts need their original choices and answer letters, even
+// when an equivalent question is still available under another ID.
 const lookup = {
+  finals: new Map(questions.finals.map(q => [q.id, q])),
   elective: new Map(questions.elective.map((q) => [q.id, q])),
-  web: new Map(questions.web.map((q) => [q.id, q])),
+  web: new Map([...questions.web, ...retiredWeb].map((q) => [q.id, q])),
 };
+// The original VUI compilation repeated 4-2 with Siri and Alexa swapped.
 const original = lookup.elective.get("4-2")!;
 const [siri, alexa, ...rest] = original.choices;
 lookup.elective.set("4-10", {
@@ -38,7 +43,7 @@ lookup.elective.set("4-10", {
   choices: [alexa, siri, ...rest],
 });
 
-export function questionById(subject: Subject, id: string): Question {
+export function questionById(subject: QuizKey, id: string): Question {
   return lookup[subject].get(id)!;
 }
 
@@ -58,7 +63,7 @@ export function choiceKeys(q: Question, attempt?: Attempt) {
   return saved && [...saved].sort().join("") === original ? saved : original;
 }
 
-export function start(subject: Subject, previous?: Attempt): Attempt {
+export function start(subject: QuizKey, previous?: Attempt): Attempt {
   const blocks: string[][] = [];
   const choiceOrder: Record<string, string> = {};
   for (const q of questions[subject]) {
@@ -100,17 +105,22 @@ export function correct(q: Question, value = "") {
   return normalize(q.answer) === normalize(value);
 }
 
-export function restore(subject: Subject): Progress {
+export function restore(subject: QuizKey): Progress {
   const saved = localStorage.getItem("finals-v1-" + subject);
   if (saved) {
     const progress: Progress = JSON.parse(saved);
     const legacyTotal = subject === "elective" ? 50 : 91;
     const valid = (a?: Attempt) => {
       if (!a) return true;
-      const legacy = a.order.length === legacyTotal;
-      const expected = legacy
-        ? [...lookup[subject].keys()].filter((id) => !id.startsWith("quiz-"))
-        : questions[subject].map((q) => q.id);
+      // Resume earlier compilations at their original lengths until reset or retry.
+      let expected = questions[subject].map(q => q.id);
+      if (subject !== "finals" && a.order.length === legacyTotal) {
+        expected = [...lookup[subject].keys()].filter(id => !/^(quiz-|[wg]\d)/.test(id));
+      } else if (subject === "web" && a.order.length === 151) {
+        expected = expected.filter(id => !/^[wg]\d/.test(id));
+      } else if (subject === "web" && a.order.length === 291) {
+        expected = [...lookup.web.keys()];
+      }
       const ids = new Set(a.order);
       return (
         a.order.length === expected.length &&

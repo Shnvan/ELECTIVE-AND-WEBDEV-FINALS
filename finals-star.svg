@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="ink">
+      <stop stop-color="#26090e"/>
+      <stop offset="1" stop-color="#0c0c0d"/>
+    </radialGradient>
+    <radialGradient id="red" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="254">
+      <stop stop-color="#ff4149"/>
+      <stop offset=".55" stop-color="#ef1028"/>
+      <stop offset="1" stop-color="#b50020"/>
+    </radialGradient>
+    <g id="rays">
+      <path d="M0 -254 Q9 -108 33 -62 Q55 -68 147 -147 Q68 -55 62 -33 Q108 -9 254 0 L38 0 Q9 -9 0 -60Z"/>
+      <path d="M21 -135 Q34 -69 49 -84 L41 -72 Q28 -59 21 -135 M85 -41 Q112 -25 156 -22 Q91 -23 68 -37Z"/>
+      <path d="M40 -40 Q63 -54 99 -99 Q54 -63 40 -40" fill="#0c0c0d"/>
+    </g>
+  </defs>
+  <rect width="1200" height="630" fill="#0c0c0d"/>
+  <circle cx="600" cy="315" r="315" fill="url(#ink)"/>
+  <g transform="translate(600 315)" fill="url(#red)">
+    <use href="#rays"/>
+    <use href="#rays" transform="rotate(90)"/>
+    <use href="#rays" transform="rotate(180)"/>
+    <use href="#rays" transform="rotate(270)"/>
+    <path fill-rule="evenodd" d="M0 -92 L66 0 0 92 -66 0Z M0 -56 Q5 -7 35 0 Q5 7 0 56 Q-5 7 -35 0 Q-5 -7 0 -56Z"/>
+  </g>
+</svg>

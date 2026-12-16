@@ -2671,6 +2671,1359 @@
       "prompt": "Which combination splits a large dataset into pages and renders navigation links in Blade?",
       "choices": [],
       "answer": "Student::paginate(10) and {{ $students->links() }}"
+    },
+    {
+      "id": "w5-1",
+      "prompt": "Which of the following is TRUE about echo and print in PHP?",
+      "choices": [
+        "Both are used to display text or values on a webpage.",
+        "Both return the value 1.",
+        "print can accept multiple expressions, while echo accepts only one.",
+        "echo is used for comments, while print is used for HTML."
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w5-2",
+      "prompt": "Why do we use XAMPP when running PHP files locally?",
+      "choices": [
+        "It converts PHP code into JavaScript.",
+        "It provides a local environment with Apache and PHP to run PHP files.",
+        "It replaces HTML when creating webpages.",
+        "It automatically writes PHP comments in the code."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w5-3",
+      "prompt": "What will be the output of this PHP code?",
+      "choices": [
+        "95",
+        "An error occurs",
+        "95 excellent",
+        "excellent"
+      ],
+      "answer": "D",
+      "code": "$score = 95;\n$score = \"excellent\";\necho $score;"
+    },
+    {
+      "id": "w5-4",
+      "prompt": "Which PHP function displays a variable's data type and value, such as int(21)?",
+      "choices": [
+        "var() dump",
+        "isset()",
+        "print_r()",
+        "echo()"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w5-5",
+      "prompt": "What is the primary difference between the == and === operators in PHP?",
+      "choices": [
+        "== compares strings, while === compares integers.",
+        "== checks value and type, while === checks only value.",
+        "== checks only value, while === checks value and type.",
+        "== assigns a value, while === compares a value."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w5-6",
+      "prompt": "What happens in a switch statement if the break keyword is omitted in a matched case?",
+      "choices": [
+        "A syntax error is thrown by the script.",
+        "Execution continues into the next case blocks.",
+        "Execution stops and exits the statement.",
+        "The default block automatically executes."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w5-7",
+      "prompt": "What will be the output of this PHP code?",
+      "choices": [
+        "Red",
+        "Green",
+        "Purple",
+        "Yellow"
+      ],
+      "answer": "C",
+      "code": "<?php\n$colors = [\"Red\", \"Green\", \"Blue\", \"Yellow\"];\n$colors[1] = \"Purple\";\n\necho $colors[1];\n?>"
+    },
+    {
+      "id": "w5-8",
+      "prompt": "What will be the output of this PHP code?",
+      "choices": [
+        "3",
+        "6",
+        "9",
+        "0"
+      ],
+      "answer": "B",
+      "code": "<?php\n$sum = 0;\n\nfor ($i = 1; $i <= 3; $i++) {\n    $sum = $sum + $i;\n}\n\necho $sum;\n?>"
+    },
+    {
+      "id": "w5-9",
+      "prompt": "Which PHP keyword must be used inside a function to access and modify a variable defined outside in the global scope?",
+      "choices": [
+        "return",
+        "static",
+        "global",
+        "function"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w5-10",
+      "prompt": "Why is htmlspecialchars() used when processing user input in PHP?",
+      "choices": [
+        "To encode special HTML characters before displaying user input, reducing the risk of script injection attacks",
+        "To remove all special characters from user input before storing it in a database",
+        "To validate whether user input matches an expected format such as an email address",
+        "To encrypt sensitive user data before transmitting it to the server"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w6-1",
+      "prompt": "What does DBMS stand for?",
+      "choices": [
+        "Database Manipulation System",
+        "Database Management System",
+        "Data Backup and Management Service",
+        "Data Blueprint Management System"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w6-2",
+      "prompt": "Which key uniquely identifies a record in a table?",
+      "choices": [
+        "Foreign Key",
+        "Unique Key",
+        "Primary Key",
+        "Secondary Key"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w6-3",
+      "prompt": "What is the process of organizing data into well-structured tables to reduce data redundancy and improve data integrity?",
+      "choices": [
+        "Initialization",
+        "Normalization",
+        "Integration",
+        "Compilation"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w6-4",
+      "prompt": "Which SQL command is used to read or retrieve data from a database?",
+      "choices": [
+        "INSERT",
+        "UPDATE",
+        "SELECT",
+        "DELETE"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w6-5",
+      "prompt": "In database management, what does the acronym CRUD stand for?",
+      "choices": [
+        "Create, Read, Update, Delete",
+        "Copy, Remove, Undo, Delete",
+        "Create, Replace, Update, Drop",
+        "Connect, Read, Upload, Disconnect"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w6-6",
+      "prompt": "Which type of SQL JOIN returns matching rows only from both tables?",
+      "choices": [
+        "LEFT JOIN",
+        "RIGHT JOIN",
+        "FULL OUTER JOIN",
+        "INNER JOIN"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "w6-7",
+      "prompt": "What is the logical structure or blueprint of a database, including its tables, columns, data types, and relationships called?",
+      "choices": [
+        "Database Query",
+        "Database Schema",
+        "Database Engine",
+        "Database Transaction"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w6-8",
+      "prompt": "What is the term for a security vulnerability where malicious SQL is inserted through user input?",
+      "choices": [
+        "SQL Injection",
+        "SQL Phishing",
+        "SQL Constraints",
+        "SQL Exception"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w6-9",
+      "prompt": "To prevent malicious user input from altering SQL queries, what should you use?",
+      "choices": [
+        "Prepared Statements",
+        "Direct Queries",
+        "Truncate Command",
+        "Root Privileges"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w6-10",
+      "prompt": "In PHP Data Objects (PDO), which method is used to run an SQL statement and get a result set?",
+      "choices": [
+        "exec()",
+        "prepare()",
+        "query()",
+        "execute()"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w7-1",
+      "prompt": "What is Laravel?",
+      "choices": [
+        "A database management system",
+        "A PHP framework for building web applications",
+        "A JavaScript library for front-end design",
+        "A web server like Apache"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w7-2",
+      "prompt": "What is Composer?",
+      "choices": [
+        "A dependency manager for PHP",
+        "Laravel’s command line tool",
+        "A template engine for views",
+        "A tool for writing database queries"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w7-3",
+      "prompt": "Which folder stores the packages that Composer downloads?",
+      "choices": [
+        "public/",
+        "vendor/",
+        "routes/",
+        "storage/"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w7-4",
+      "prompt": "Which command creates a new Laravel project using Composer?",
+      "choices": [
+        "composer create-project laravel/laravel app-name",
+        "php artisan new app-name",
+        "composer open laravel",
+        "laravel run app-name"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w7-5",
+      "prompt": "Which two tools do we need to install to create and run a basic Laravel project?",
+      "choices": [
+        "PHP and Composer",
+        "Python and Composer",
+        "Node.js and MySQL",
+        "Photoshop and PHP"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w7-7",
+      "prompt": "What is the .env file used for?",
+      "choices": [
+        "To store the app’s settings, like the app name and database details",
+        "To store the app’s images",
+        "To write the app’s controllers",
+        "To list the app’s routes"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w7-8",
+      "prompt": "Which folder is the entry point of the app, where index.php is found?",
+      "choices": [
+        "app/",
+        "vendor/",
+        "public/",
+        "tests/"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w7-9",
+      "prompt": "What is Artisan?",
+      "choices": [
+        "A database for storing data",
+        "Laravel’s command line tool",
+        "A code editor",
+        "A web browser"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w7-10",
+      "prompt": "Which command shows all the routes (URLs) of the application?",
+      "choices": [
+        "php artisan route:list",
+        "php artisan serve",
+        "php artisan key:generate",
+        "php artisan make:controller"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w8-2",
+      "prompt": "Which MVC component is responsible for displaying the user interface?",
+      "choices": [
+        "Model",
+        "Route",
+        "Controller",
+        "View"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "w8-3",
+      "prompt": "In Laravel's typical MVC request cycle, what determines which application action handles an incoming URL?",
+      "choices": [
+        "Model",
+        "View",
+        "Route",
+        "Database"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w8-4",
+      "prompt": "Which HTTP method is commonly used to retrieve information from a Laravel application?",
+      "choices": [
+        "POST",
+        "DELETE",
+        "GET",
+        "PATCH"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w8-5",
+      "prompt": "In the route /students/{id}, what is the purpose of {id}?",
+      "choices": [
+        "It captures a dynamic value from the URL.",
+        "It creates a database table.",
+        "It defines a CSS style.",
+        "It deletes a student record."
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w8-6",
+      "prompt": "What is the main advantage of using named routes in Laravel?",
+      "choices": [
+        "They automatically create database records.",
+        "They allow URLs to be generated using route names.",
+        "They replace all controllers.",
+        "They automatically design web pages."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w8-7",
+      "prompt": "What does CRUD stand for in Laravel resource routing?",
+      "choices": [
+        "Connect, Run, Update, Display",
+        "Create, Read, Update, Delete",
+        "Create, Remove, Upload, Download",
+        "Control, Retrieve, Use, Develop"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w8-8",
+      "prompt": "Which Artisan command creates a StudentController in Laravel?",
+      "choices": [
+        "php artisan create:StudentController",
+        "php artisan make:model StudentController",
+        "php artisan run:controller StudentController",
+        "php artisan make:controller StudentController"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "w8-9",
+      "prompt": "Which Laravel object is commonly used inside a controller to access submitted form input?",
+      "choices": [
+        "A message sent by the browser to the server.",
+        "A result returned by the server to the client.",
+        "A command for creating a controller.",
+        "A method for creating database tables."
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "w8-10",
+      "prompt": "What is an HTTP Response in Laravel?",
+      "choices": [
+        "A message sent by the browser to the server.",
+        "A result returned by the server to the client.",
+        "A command for creating a controller.",
+        "A method for creating database tables."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w9-1",
+      "prompt": "Which of the following is an advantage of using Laravel Blade?",
+      "choices": [
+        "It completely eliminates the need for PHP",
+        "It replaces the need for HTML when creating web pages.",
+        "It makes templates easier to read and maintain through simple syntax.",
+        "It automatically creates databases for Laravel applications."
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w9-2",
+      "prompt": "What does php artisan storage:link do?",
+      "choices": [
+        "Creates a shortcut of public/ inside storage/app/public, so Laravel can read public files",
+        "Moves all uploaded files from storage/app/public to public/ permanently",
+        "Creates a shortcut of storage/app/public inside the public/ folder, so files can be accessed via the browser",
+        "Copies the public/ folder into storage/ so Vite can build it"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w9-3",
+      "prompt": "Where are Laravel Blade templates stored in a Laravel project?",
+      "choices": [
+        "app/Models",
+        "routes/web.php",
+        "resources/views",
+        "database/migrations"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w9-4",
+      "prompt": "What is the main purpose of validation in Laravel?",
+      "choices": [
+        "To change the website design",
+        "To check if the user's input follows the rules",
+        "To add images to the form",
+        "To create a new webpage"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w9-5",
+      "prompt": "Which Blade directive adds a CSRF token to a Laravel form?",
+      "choices": [
+        "@csrf",
+        "@token",
+        "@method",
+        "@secure"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w9-6",
+      "prompt": "Which folder holds files the browser is allowed to open directly?",
+      "choices": [
+        "Private folder",
+        "Storage folder",
+        "Public folder",
+        "Resource folder"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w9-7",
+      "prompt": "Which Blade syntax is used to call a component layout?",
+      "choices": [
+        "@extends",
+        "<x-layout>",
+        "@yield",
+        "@section"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w9-8",
+      "prompt": "Which Blade directive connects a child page to its parent layout?",
+      "choices": [
+        "@yield",
+        "@section",
+        "@extends",
+        "@endsection"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w9-9",
+      "prompt": "What does CSRF stand for?",
+      "choices": [
+        "Cookie Security Request Form",
+        "Cross-Site Request Forgery",
+        "Client-Side Rendering Framework",
+        "Cross-Server Resource Filter"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w9-10",
+      "prompt": "What happens when a user submits a form with incorrect information?",
+      "choices": [
+        "Laravel automatically deletes the form.",
+        "Laravel creates error messages and redirects the user back.",
+        "Laravel closes the website.",
+        "Laravel saves the incorrect information."
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w10-1",
+      "prompt": "Which Laravel feature is responsible for creating and modifying database tables?",
+      "choices": [
+        "Models",
+        "Migrations",
+        "Factories",
+        "Pagination"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w10-2",
+      "prompt": "What does a Laravel model represent?",
+      "choices": [
+        "A database table",
+        "A CSS file",
+        "A website page",
+        "A migration command"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w10-3",
+      "prompt": "What protects model attributes during mass assignment?",
+      "choices": [
+        "Pagination",
+        "Seeders",
+        "$fillable",
+        "Factories"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w10-4",
+      "prompt": "Which feature generates fake data for testing?",
+      "choices": [
+        "Migrations",
+        "Factories",
+        "Models",
+        "Query Builder"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w10-5",
+      "prompt": "What is the purpose of pagination?",
+      "choices": [
+        "Create tables",
+        "Delete records",
+        "Generate fake information",
+        "Divide records into pages"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "w10-6",
+      "prompt": "Which Artisan command creates a new Laravel model named Book?",
+      "choices": [
+        "php artisan make:controller Book",
+        "php artisan make:model Book",
+        "php artisan make:migration Book",
+        "php artisan db:seed Book"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w10-7",
+      "prompt": "What does the unique() method do when defining a database column in a migration?",
+      "choices": [
+        "Allows duplicate values",
+        "Automatically generates random values",
+        "Prevents duplicate values",
+        "Makes the column optional"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w10-8",
+      "prompt": "Which Eloquent method retrieves all records from a model's database table?",
+      "choices": [
+        "Book::all()",
+        "Book::create()",
+        "Book::delete()",
+        "Book::paginate()"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "w10-9",
+      "prompt": "Which command runs all registered database seeders in a Laravel application?",
+      "choices": [
+        "php artisan migrate",
+        "php artisan make:seeder",
+        "php artisan db:seed",
+        "php artisan migrate:rollback"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "w10-10",
+      "prompt": "A website displays 10 books per page. Which Laravel method is being used?",
+      "choices": [
+        "Book::where()",
+        "Book::paginate(10)",
+        "Book::all()",
+        "Book::create()"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w11-1",
+      "prompt": "What does U in C.R.U.D stand for?",
+      "choices": [],
+      "answer": "Update"
+    },
+    {
+      "id": "w11-2",
+      "prompt": "What is the meaning of D in C.R.U.D ?",
+      "choices": [],
+      "answer": "Delete"
+    },
+    {
+      "id": "w11-3",
+      "prompt": "What is the HTTP Method used for the Create function in C.R.U.D?",
+      "choices": [],
+      "answer": "Post"
+    },
+    {
+      "id": "w11-4",
+      "prompt": "Which SQL command corresponds to the Create function?",
+      "choices": [],
+      "answer": "Insert"
+    },
+    {
+      "id": "w11-5",
+      "prompt": "Which component validates user input before it reaches the controller?",
+      "choices": [],
+      "answer": "Form request"
+    },
+    {
+      "id": "w11-6",
+      "prompt": "Why are Flash messages important in a C.R.U.D application?",
+      "choices": [],
+      "answer": "They provide feedback after an action"
+    },
+    {
+      "id": "w11-7",
+      "prompt": "Which pagination method is the most efficient for large datasets and infinite scrolling?",
+      "choices": [],
+      "answer": "cursorPaginate()"
+    },
+    {
+      "id": "w11-8",
+      "prompt": "What does Filter functionality do in a CRUD application?",
+      "choices": [],
+      "answer": "Displays records that match specific condition"
+    },
+    {
+      "id": "w11-9",
+      "prompt": "Search functionality can only find records using numbers",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "w11-10",
+      "prompt": "Filter functionality helps user find specific records using keywords",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g1-1",
+      "prompt": "Which command creates a controller with the seven resource methods?",
+      "choices": [
+        "php artisan make:controller TaskController --resource",
+        "php artisan make:model Task --resource",
+        "php artisan route:resource tasks",
+        "php artisan make:request TaskController"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g1-2",
+      "prompt": "Which single line automatically creates all the standard resource routes?",
+      "choices": [
+        "Route::get('tasks', TaskController::class);",
+        "Route::all('tasks', TaskController::class);",
+        "Route::crud('tasks', TaskController::class);",
+        "Route::resource('tasks', TaskController::class);"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "g1-3",
+      "prompt": "Which controller method handles the submitted form and saves a NEW task?",
+      "choices": [
+        "index()",
+        "edit()",
+        "store()",
+        "show()"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g1-4",
+      "prompt": "What does Task::all() do inside the index() method?",
+      "choices": [
+        "Deletes all tasks",
+        "Retrieves all task records from the database",
+        "Creates a new task",
+        "Divides tasks into pages"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g1-5",
+      "prompt": "Which CRUD operation modifies information that already exists in the database?",
+      "choices": [
+        "Create",
+        "Read",
+        "Update",
+        "Delete"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g1-6",
+      "prompt": "In the rule 'title' => 'required|max:100', what does max:100 mean?",
+      "choices": [
+        "The title cannot exceed 100 characters",
+        "The title must have at least 100 characters",
+        "The title must be the number 100",
+        "The form can only have 100 fields"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g1-7",
+      "prompt": "Which validation rule checks if the input follows a valid email format?",
+      "choices": [
+        "required",
+        "numeric",
+        "min",
+        "email"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "g1-8",
+      "prompt": "Where does Laravel temporarily store a flash message so it shows on the next request?",
+      "choices": [
+        "In the database",
+        "In the session",
+        "In the .env file",
+        "In the routes file"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g1-9",
+      "prompt": "What does ->with('success', 'Task added successfully!') do after a redirect?",
+      "choices": [
+        "Stores a temporary session message",
+        "Deletes the task",
+        "Validates the form input",
+        "Sends an email to the user"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g1-10",
+      "prompt": "What does paginate(10) do?",
+      "choices": [
+        "Creates 10 pages no matter how many records",
+        "Searches for 10 keywords",
+        "Displays 10 records per page",
+        "Filters tasks with status 10"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g3-1",
+      "prompt": "What is a Database (DB)?",
+      "choices": [
+        "A styling sheet for web pages",
+        "An organized place to store data",
+        "A programming language for server logic",
+        "A web browser extension"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g3-2",
+      "prompt": "Which of the following represents the \"R\" in CRUD operations?",
+      "choices": [
+        "REMOVE",
+        "READ / SELECT",
+        "RESET",
+        "RUN"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g3-3",
+      "prompt": "Which type of database relationship requires a junction (bridge) table to connect two entities?",
+      "choices": [
+        "One-to-One",
+        "One-to-Many",
+        "Many-to-Many",
+        "Zero-to-Many"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g3-4",
+      "prompt": "What does an Insertion anomaly mean in the context of database normalization?",
+      "choices": [
+        "Deleting data accidentally removes other important information",
+        "The same data must be updated in multiple places",
+        "Cannot add new data without adding unnecessary information",
+        "Data types mismatch during form submission"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g3-5",
+      "prompt": "Which specific normalization form deals with eliminating transitive dependencies for non-prime attributes?",
+      "choices": [
+        "First Normal Form (1NF)",
+        "Second Normal Form (2NF)",
+        "Third Normal Form (3NF)",
+        "Fourth Normal Form (4NF)"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g3-6",
+      "prompt": "A database schema refers to the whole design, including tables and their links.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g3-7",
+      "prompt": "A Foreign Key guarantees that child records link to valid parents and can never point to something that does not exist.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g3-8",
+      "prompt": "Prepared statements separate SQL code from user data by utilizing placeholders to treat inputs strictly as literal data",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g3-9",
+      "prompt": "An Update Anomaly happens when deleting a record accidentally removes other important unrelated information stored in the same row.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g3-10",
+      "prompt": "Executing the query UPDATE students SET name = 'Anna'; without a WHERE clause will safely target only the record with ID 1.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g4-1",
+      "prompt": "A database that stores passwords as plain text exposes the original passwords if someone gains access to it.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g4-2",
+      "prompt": "A password hash is designed to be reversed to reveal the original password.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g4-3",
+      "prompt": "Hashing transforms input data into a hash value or hash code.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g4-4",
+      "prompt": "An application should store password hashes instead of readable passwords.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g4-5",
+      "prompt": "A Viewer can read content.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g4-6",
+      "prompt": "An Editor can create and update content.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g4-7",
+      "prompt": "An Admin can manage users and settings.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g4-8",
+      "prompt": "In role-based access control, roles group permissions.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g4-9",
+      "prompt": "Every user who signs in automatically gets permission to perform every action.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g4-10",
+      "prompt": "After credentials are verified, an app may create a session.",
+      "choices": [
+        "True",
+        "False"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g5-1",
+      "prompt": "Which database concept prevents a student from being assigned to a nonexistent section?",
+      "choices": [
+        "Relational data modeling",
+        "Referential integrity",
+        "Eager loading",
+        "Pivot data"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g5-2",
+      "prompt": "A system retrieves 30 students and executes one additional query per student. How many queries are executed?",
+      "choices": [
+        "30",
+        "32",
+        "60",
+        "31"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "g5-3",
+      "prompt": "Which relationship allows multiple students to enroll in multiple subjects?",
+      "choices": [
+        "Many-to-Many",
+        "One-to-Many",
+        "One-to-One",
+        "Many-to-One"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g5-4",
+      "prompt": "What type of relationship allows a school to access its students through its teachers?",
+      "choices": [
+        "Inverse Relationship",
+        "Through Relationship",
+        "Polymorphic Relationship",
+        "Null Object Pattern"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g5-5",
+      "prompt": "Which information is most appropriate as pivot data in an enrollment table?",
+      "choices": [
+        "Student's birthdate",
+        "Subject description",
+        "Enrollment date",
+        "Student's full name"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g5-6",
+      "prompt": "Which strategy retrieves related records after the original collection has already been retrieved?",
+      "choices": [
+        "Nested eager loading",
+        "Lazy eager loading",
+        "Constrained eager loading",
+        "Regular eager loading"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g5-7",
+      "prompt": "Which pair of columns is needed in a pivot table connecting students and subjects?",
+      "choices": [
+        "student_id and section_id",
+        "subject_id and section_id",
+        "student_id and grade",
+        "student_id and subject_id"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "g5-8",
+      "prompt": "If a blog post has no assigned author, what method can we use to display \"Guest Author\" instead of returning null?",
+      "choices": [
+        "morphTo()",
+        "belongsTo()",
+        "withDefault()",
+        "hasManyThrough()"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g5-9",
+      "prompt": "Which strategy loads relationships across multiple levels using dot notation?",
+      "choices": [
+        "Nested eager loading",
+        "Lazy eager loading",
+        "Constrained eager loading",
+        "Lazy loading"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g5-10",
+      "prompt": "What happens when related records are repeatedly requested inside a loop using lazy loading?",
+      "choices": [
+        "Foreign key duplication",
+        "Referential integrity violation",
+        "N+1 query problem",
+        "Automatic eager loading"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g6-1",
+      "prompt": "Which component of the MVC architecture is responsible for getting information from the database and managing data?",
+      "choices": [
+        "The View",
+        "The Router",
+        "The Model",
+        "The Controller"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g6-2",
+      "prompt": "In the restaurant analogy for MVC, what role does the Controller play?",
+      "choices": [
+        "The kitchen cooking the food",
+        "The waiter taking the order to the kitchen and bringing the food back",
+        "The customer ordering the food",
+        "The food served on the table"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g6-3",
+      "prompt": "Which file is used to define routes for the web interface in a Laravel application?",
+      "choices": [
+        "routes/web.php",
+        "app/Http/routes.php",
+        "resources/web.php",
+        "config/routes.php"
+      ],
+      "answer": "A"
+    },
+    {
+      "id": "g6-4",
+      "prompt": "How do you indicate that a route parameter is optional in Laravel?",
+      "choices": [
+        "By wrapping the parameter in brackets []",
+        "By using the ->optional() method",
+        "By adding a question mark ? after the parameter name inside the curly braces",
+        "By leaving the curly braces empty {}"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g6-5",
+      "prompt": "What is the main advantage of assigning a specific \"Named Route\"?",
+      "choices": [
+        "It automatically creates a database table.",
+        "It connects directly to a Model.",
+        "It automatically generates 7 standard CRUD routes.",
+        "It makes URL generation easier and prevents broken links when URLs change."
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "g6-6",
+      "prompt": "How many standard CRUD routes are generated in just one line of code when using Route::resource()?",
+      "choices": [
+        "3 standard actions",
+        "5 standard actions",
+        "7 standard actions",
+        "9 standard actions"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g6-7",
+      "prompt": "What is the correct Artisan command to generate a new controller named StudentController?",
+      "choices": [
+        "php artisan build:controller StudentController",
+        "php artisan make:controller StudentController",
+        "php artisan new:controller StudentController",
+        "php artisan create:controller StudentController"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g6-8",
+      "prompt": "According to Laravel best practices, where should database operations be kept?",
+      "choices": [
+        "In the Views",
+        "In the Controllers",
+        "In the Models",
+        "In the Route files"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g6-9",
+      "prompt": "In a Laravel Controller, which method is used to check incoming form data against rules (such as 'required|email') before saving it to the database?",
+      "choices": [
+        "$request->check()",
+        "$request->query()",
+        "$request->validate()",
+        "$request->verify()"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g6-10",
+      "prompt": "When a user submits the “Add Student” form with missing required fields, what does Laravel do?",
+      "choices": [
+        "Saves the student with empty values",
+        "Ignores the missing fields and continues",
+        "Stops the process and returns a validation error (422)",
+        "Redirects the user to the homepage"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g7-1",
+      "prompt": "What is the correct file extension for Blade template files in Laravel?",
+      "choices": [],
+      "answer": ".blade.php"
+    },
+    {
+      "id": "g7-2",
+      "prompt": "Which Blade syntax should be used to display escaped data in order to protect the website against Cross-Site Scripting (XSS) attacks?",
+      "choices": [],
+      "answer": "{{ $name }}"
+    },
+    {
+      "id": "g7-3",
+      "prompt": "Which file is the parent layout in template inheritance, and which directive does the child page use to choose it?",
+      "choices": [],
+      "answer": "layouts/app.blade.php, @extends('layouts.app')"
+    },
+    {
+      "id": "g7-4",
+      "prompt": "Why is <x-badge> a class-based component while <x-alert> is anonymous?",
+      "choices": [],
+      "answer": "Because badge needs PHP logic, so it has a PHP class (Badge.php) plus a Blade file"
+    },
+    {
+      "id": "g7-5",
+      "prompt": "Which directive loads bundled CSS/JS?",
+      "choices": [],
+      "answer": "@vite"
+    },
+    {
+      "id": "g7-6",
+      "prompt": "_____ always gives the full address from the start of the site, so it works no matter which page you’re on.",
+      "choices": [],
+      "answer": "asset()"
+    },
+    {
+      "id": "g7-7",
+      "prompt": "What hidden field does @csrf add?",
+      "choices": [],
+      "answer": "_token"
+    },
+    {
+      "id": "g7-8",
+      "prompt": "What HTTP status does Laravel return on a CSRF failure?",
+      "choices": [],
+      "answer": "419 Page Expired"
+    },
+    {
+      "id": "g7-9",
+      "prompt": "Which helper refills a field after a failed validation?",
+      "choices": [],
+      "answer": "old('field')"
+    },
+    {
+      "id": "g7-10",
+      "prompt": "What happens when all validation rules pass?",
+      "choices": [],
+      "answer": "The controller continues processing the data"
+    },
+    {
+      "id": "g8-2",
+      "prompt": "Which file records the exact package versions installed in a project?",
+      "choices": [
+        "composer.json",
+        ".env",
+        "artisan",
+        "composer.lock"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "g8-5",
+      "prompt": "What is the .env file mainly used for?",
+      "choices": [
+        "Storing the project’s views",
+        "Storing environment-specific settings such as database credentials",
+        "Storing installed packages",
+        "Storing routes"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g8-6",
+      "prompt": "Why should the .env file NOT be committed to Git?",
+      "choices": [
+        "It is too large",
+        "Laravel cannot read it from Git",
+        "It is created automatically on every run",
+        "It contains sensitive information such as passwords and keys"
+      ],
+      "answer": "D"
+    },
+    {
+      "id": "g8-8",
+      "prompt": "Which Artisan command shows all registered routes?",
+      "choices": [
+        "php artisan list",
+        "php artisan migrate",
+        "php artisan route:list",
+        "php artisan make:route"
+      ],
+      "answer": "C"
+    },
+    {
+      "id": "g8-9",
+      "prompt": "Which file is the entry point of every web request in a Laravel app?",
+      "choices": [
+        "routes/web.php",
+        "public/index.php",
+        "app/Http/Kernel.php",
+        "bootstrap/cache"
+      ],
+      "answer": "B"
+    },
+    {
+      "id": "g8-10",
+      "prompt": "In which folder are the web route definitions (such as web.php) stored?",
+      "choices": [
+        "resources/",
+        "config/",
+        "storage/",
+        "routes/"
+      ],
+      "answer": "D"
     }
   ]
 }

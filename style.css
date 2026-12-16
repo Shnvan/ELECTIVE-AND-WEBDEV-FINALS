@@ -302,6 +302,12 @@ footer,
 .detail .arrow {
   color: var(--accent);
 }
+.quiz-source {
+  padding-inline: 0.4vw;
+  font-size: clamp(12px, 1.15vw, 16px);
+  line-height: 1.4;
+  color: var(--muted);
+}
 .count, .entry-number, .bar, .map button {
   font-variant-numeric: tabular-nums;
 }
@@ -707,6 +713,14 @@ article p {
   .title, .modes .title, .modes .option:first-child .title { font-size: 6vw; }
   .option:first-child .title { font-size: 10vw; }
   header, footer { height: 54px; }
+}
+[data-screen="web"] .modes .option .title {
+  font-size: min(5vw, 13svh);
+}
+@media (orientation: portrait) {
+  [data-screen="web"] .modes .option .title {
+    font-size: 8.1vw;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   section,

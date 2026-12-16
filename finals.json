@@ -1,0 +1,1422 @@
+[
+  {
+    "id": "final-1",
+    "term": "echo and print",
+    "prompt": "Which PHP output construct accepts just one expression and returns 1?",
+    "choices": [
+      "echo",
+      "print",
+      "var_dump()",
+      "htmlspecialchars()"
+    ],
+    "answer": "B",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-2",
+    "term": "XAMPP",
+    "prompt": "What does XAMPP provide for running PHP locally?",
+    "choices": [
+      "A development environment with Apache and PHP",
+      "A PHP dependency manager",
+      "A Laravel template engine",
+      "A command that lists routes"
+    ],
+    "answer": "A",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-3",
+    "term": "Dynamic typing",
+    "prompt": "What does the second assignment cause this code to display?",
+    "choices": [
+      "95",
+      "95excellent",
+      "A type mismatch error",
+      "excellent"
+    ],
+    "answer": "D",
+    "code": "$score = 95;\n$score = \"excellent\";\necho $score;",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-4",
+    "term": "var_dump($x)",
+    "prompt": "Which call displays both the type and value of $x, such as int(21)?",
+    "choices": [
+      "echo $x",
+      "print $x",
+      "var_dump($x)",
+      "htmlspecialchars($x)"
+    ],
+    "answer": "C",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-5",
+    "term": "== versus ===",
+    "prompt": "Which statement correctly compares PHP equality operators?",
+    "choices": [
+      "== requires matching type and value, while === can convert types.",
+      "=== requires matching type and value, while == can convert types.",
+      "Both compare only the type.",
+      "Both require identical types in every comparison."
+    ],
+    "answer": "B",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-6",
+    "term": "switch / break",
+    "prompt": "What can happen when a matched switch case ends without break?",
+    "choices": [
+      "Execution falls through into subsequent cases.",
+      "The switch always stops at the end of that case.",
+      "The switch restarts at the first case.",
+      "PHP automatically skips to the default case."
+    ],
+    "answer": "A",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-7",
+    "term": "Arrays",
+    "prompt": "What does this zero-based array example display?",
+    "choices": [
+      "Red",
+      "Green",
+      "Blue",
+      "Purple"
+    ],
+    "answer": "D",
+    "code": "$colors = [\"Red\", \"Green\", \"Blue\", \"Yellow\"];\n$colors[1] = \"Purple\";\necho $colors[1];",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-8",
+    "term": "for loop",
+    "prompt": "What is the final value of $sum after the loop?",
+    "choices": [
+      "3",
+      "4",
+      "6",
+      "9"
+    ],
+    "answer": "C",
+    "code": "$sum = 0;\nfor ($i = 1; $i <= 3; $i++) {\n    $sum += $i;\n}\necho $sum;",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-9",
+    "term": "global",
+    "prompt": "Which statement inside a PHP function makes the global variable $x accessible there?",
+    "choices": [
+      "echo $x;",
+      "global $x;",
+      "$x = 0;",
+      "return $x;"
+    ],
+    "answer": "B",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-10",
+    "term": "htmlspecialchars()",
+    "prompt": "What does htmlspecialchars() do when displaying user input in an appropriate HTML context?",
+    "choices": [
+      "Encodes special HTML characters to reduce XSS risk",
+      "Binds values to SQL placeholders",
+      "Encrypts the original input",
+      "Verifies a stored password hash"
+    ],
+    "answer": "A",
+    "pages": [
+      1
+    ]
+  },
+  {
+    "id": "final-11",
+    "term": "DBMS",
+    "prompt": "What does DBMS stand for?",
+    "choices": [
+      "Database Modeling Schema",
+      "Data Binding Management Service",
+      "Database Migration Server",
+      "Database Management System"
+    ],
+    "answer": "D",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "id": "final-12",
+    "term": "Primary key",
+    "prompt": "Which key serves as the designated identifier for each database record?",
+    "choices": [
+      "Foreign key",
+      "Any column with a UNIQUE constraint",
+      "Primary key",
+      "Any column in a pivot table"
+    ],
+    "answer": "C",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "id": "final-13",
+    "term": "Normalization",
+    "prompt": "Why organize database tables through normalization?",
+    "choices": [
+      "Duplicate shared data in every row",
+      "Reduce redundancy and improve data integrity",
+      "Replace all tables with one list",
+      "Divide query results into pages"
+    ],
+    "answer": "B",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "id": "final-14",
+    "term": "CRUD",
+    "prompt": "Which SQL commands correspond to Create, Read, Update and Delete, in that order?",
+    "choices": [
+      "INSERT, SELECT, UPDATE, DELETE",
+      "CREATE, SELECT, INSERT, DELETE",
+      "INSERT, UPDATE, SELECT, DELETE",
+      "SELECT, INSERT, DELETE, UPDATE"
+    ],
+    "answer": "A",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "id": "final-15",
+    "term": "INNER JOIN",
+    "prompt": "Which rows does an INNER JOIN return?",
+    "choices": [
+      "Every row in the left table regardless of matches",
+      "Every row in the right table regardless of matches",
+      "All rows from both tables including unmatched rows",
+      "Only rows that satisfy the join condition in both tables"
+    ],
+    "answer": "D",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "id": "final-16",
+    "term": "Database schema",
+    "prompt": "What describes a database’s tables, columns, types and relationships?",
+    "choices": [
+      "Result set",
+      "Prepared statement",
+      "Database schema",
+      "Primary key"
+    ],
+    "answer": "C",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "id": "final-17",
+    "term": "SQL injection",
+    "prompt": "Which vulnerability occurs when malicious input changes the structure of an SQL query?",
+    "choices": [
+      "Cross-Site Request Forgery",
+      "SQL injection",
+      "Session fixation",
+      "Cross-site scripting"
+    ],
+    "answer": "B",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "id": "final-18",
+    "term": "Prepared statements",
+    "prompt": "How do prepared statements protect a query from injection through user values?",
+    "choices": [
+      "Bind the values separately from SQL syntax",
+      "Encode the values as HTML",
+      "Convert every value to uppercase",
+      "Mark every column as unique"
+    ],
+    "answer": "A",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "id": "final-19",
+    "term": "PDO::query()",
+    "prompt": "Which PDO method runs an SQL statement directly and returns a PDOStatement result object on success?",
+    "choices": [
+      "prepare()",
+      "execute()",
+      "exec()",
+      "query()"
+    ],
+    "answer": "D",
+    "pages": [
+      2
+    ]
+  },
+  {
+    "id": "final-20",
+    "term": "Example",
+    "prompt": "What does the SQL statement retrieve, and what color is “Hello!” in the HTML example?",
+    "choices": [
+      "All student records and green text",
+      "Only the first student and orange text",
+      "All student records and orange text",
+      "All student records and blue text"
+    ],
+    "answer": "C",
+    "code": "SELECT * FROM students;\n\np { color: blue; }\n.highlight { color: green; }\n#note { color: orange; }\n<p id=\"note\" class=\"highlight\">Hello!</p>",
+    "pages": [
+      2,
+      7
+    ]
+  },
+  {
+    "id": "final-21",
+    "term": "Laravel",
+    "prompt": "Which PHP framework is used to build the web applications in the guide?",
+    "choices": [
+      "Composer",
+      "Laravel",
+      "Artisan",
+      "Blade"
+    ],
+    "answer": "B",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-22",
+    "term": "Composer",
+    "prompt": "Which tool manages PHP dependencies and stores downloaded packages in vendor/?",
+    "choices": [
+      "Composer",
+      "Artisan",
+      "Blade",
+      "XAMPP"
+    ],
+    "answer": "A",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-23",
+    "term": "Installation",
+    "prompt": "With PHP and Composer installed, which command creates a Laravel project named app-name?",
+    "choices": [
+      "php artisan make:project app-name",
+      "composer install laravel/laravel app-name",
+      "php artisan serve app-name",
+      "composer create-project laravel/laravel app-name"
+    ],
+    "answer": "D",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-24",
+    "term": "Development server",
+    "prompt": "Which command starts the local Laravel development server?",
+    "choices": [
+      "php artisan route:list",
+      "php artisan db:seed",
+      "php artisan serve",
+      "npm run build"
+    ],
+    "answer": "C",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-25",
+    "term": "Environment configuration",
+    "prompt": "Where should a Laravel project keep private environment settings such as database credentials?",
+    "choices": [
+      "public/index.php",
+      ".env",
+      "resources/views",
+      "public/storage"
+    ],
+    "answer": "B",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-26",
+    "term": "Public entry point",
+    "prompt": "Which file is the public entry point for a Laravel web request?",
+    "choices": [
+      "public/index.php",
+      "bootstrap/app.php",
+      "routes/web.php",
+      "resources/views/index.blade.php"
+    ],
+    "answer": "A",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-27",
+    "term": "Artisan",
+    "prompt": "Which Artisan command lists the registered routes?",
+    "choices": [
+      "php artisan serve",
+      "php artisan make:controller",
+      "php artisan storage:link",
+      "php artisan route:list"
+    ],
+    "answer": "D",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-28",
+    "term": "MVC",
+    "prompt": "Which assignment of responsibilities matches Laravel’s MVC pattern?",
+    "choices": [
+      "Model displays the interface, View coordinates requests, Controller manages data.",
+      "Model coordinates requests, View manages data, Controller displays the interface.",
+      "Model manages data, View displays the interface, Controller coordinates requests.",
+      "Model manages data, View coordinates requests, Controller displays the interface."
+    ],
+    "answer": "C",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-29",
+    "term": "Routing",
+    "prompt": "In a route that maps GET /students/{id} to an action, what does {id} represent?",
+    "choices": [
+      "The name of the controller",
+      "A dynamic URL parameter",
+      "The HTTP method",
+      "A fixed name for the route"
+    ],
+    "answer": "B",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-30",
+    "term": "Named routes",
+    "prompt": "How do named routes make URL generation easier when a path changes?",
+    "choices": [
+      "Generate the URL from a stable route name",
+      "Hard-code the current path in every view",
+      "Replace URL parameters with HTTP methods",
+      "Store each URL in a database migration"
+    ],
+    "answer": "A",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-31",
+    "term": "HTTP request and response",
+    "prompt": "Which Laravel class gives a controller access to submitted input before it returns a response?",
+    "choices": [
+      "Illuminate\\Http\\Response",
+      "StudentController",
+      "PostPolicy",
+      "Illuminate\\Http\\Request"
+    ],
+    "answer": "D",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-32",
+    "term": "Controller command",
+    "prompt": "Which command creates a controller named StudentController?",
+    "choices": [
+      "php artisan make:model StudentController",
+      "php artisan make:policy StudentController",
+      "php artisan make:controller StudentController",
+      "php artisan controller:create StudentController"
+    ],
+    "answer": "C",
+    "pages": [
+      3
+    ]
+  },
+  {
+    "id": "final-33",
+    "term": "Migrations",
+    "prompt": "Which Laravel feature provides versioned definitions for creating or changing database tables?",
+    "choices": [
+      "Factories",
+      "Migrations",
+      "Seeders",
+      "Policies"
+    ],
+    "answer": "B",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "id": "final-34",
+    "term": "Model",
+    "prompt": "What does an Eloquent model typically represent?",
+    "choices": [
+      "A database table",
+      "A Blade layout",
+      "A middleware alias",
+      "A resource route"
+    ],
+    "answer": "A",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "id": "final-35",
+    "term": "$fillable",
+    "prompt": "What does the $fillable property specify?",
+    "choices": [
+      "Attributes that must be unique",
+      "The relationships loaded with every query",
+      "The fields displayed in a Blade component",
+      "Attributes allowed during mass assignment"
+    ],
+    "answer": "D",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "id": "final-36",
+    "term": "Factories",
+    "prompt": "What generates fake model data for testing?",
+    "choices": [
+      "Policies",
+      "Migrations",
+      "Factories",
+      "Gates"
+    ],
+    "answer": "C",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "id": "final-37",
+    "term": "Seeders",
+    "prompt": "Which command runs the configured database seeder?",
+    "choices": [
+      "php artisan serve",
+      "php artisan db:seed",
+      "php artisan make:model",
+      "php artisan route:list"
+    ],
+    "answer": "B",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "id": "final-38",
+    "term": "Model creation",
+    "prompt": "Which Artisan command creates an Eloquent model called Book?",
+    "choices": [
+      "php artisan make:model Book",
+      "php artisan make:controller Book",
+      "php artisan make:policy Book",
+      "php artisan model:new Book"
+    ],
+    "answer": "A",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "id": "final-39",
+    "term": "unique()",
+    "prompt": "What does unique() add to a database column in a migration?",
+    "choices": [
+      "A default value for missing records",
+      "A link to a parent table",
+      "A timestamp for soft deletes",
+      "A constraint against duplicate values"
+    ],
+    "answer": "D",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "id": "final-40",
+    "term": "Book::all()",
+    "prompt": "Which call retrieves all records for the Book model in one collection?",
+    "choices": [
+      "Book::paginate(10)",
+      "Book::cursorPaginate()",
+      "Book::all()",
+      "Book::unique()"
+    ],
+    "answer": "C",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "id": "final-41",
+    "term": "Book::paginate(10)",
+    "prompt": "What does Book::paginate(10) return for the current page?",
+    "choices": [
+      "Exactly 10 pages of books",
+      "Up to 10 book records",
+      "Only the book with ID 10",
+      "All books after the first 10"
+    ],
+    "answer": "B",
+    "pages": [
+      4
+    ]
+  },
+  {
+    "id": "final-42",
+    "term": "Pagination",
+    "prompt": "A large ordered result set uses infinite scrolling and must keep search filters between pages. Which methods fit both needs?",
+    "choices": [
+      "cursorPaginate() and withQueryString()",
+      "paginate(10) and detach()",
+      "Book::all() and withQueryString()",
+      "cursorPaginate() and unique()"
+    ],
+    "answer": "A",
+    "pages": [
+      4,
+      5
+    ]
+  },
+  {
+    "id": "final-43",
+    "term": "Resource controller",
+    "prompt": "Which command creates TaskController with seven standard resource methods?",
+    "choices": [
+      "php artisan make:controller TaskController",
+      "php artisan make:model TaskController --resource",
+      "php artisan make:policy TaskController",
+      "php artisan make:controller TaskController --resource"
+    ],
+    "answer": "D",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-44",
+    "term": "Resource routing",
+    "prompt": "Which line registers the standard resource routes for tasks?",
+    "choices": [
+      "Route::get('tasks', TaskController::class);",
+      "Route::post('tasks', TaskController::class);",
+      "Route::resource('tasks', TaskController::class);",
+      "Route::controller('tasks', TaskController::class);"
+    ],
+    "answer": "C",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-45",
+    "term": "index / show",
+    "prompt": "Which two GET actions list all records and display one record, respectively?",
+    "choices": [
+      "show and index",
+      "index and show",
+      "create and store",
+      "edit and update"
+    ],
+    "answer": "B",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-46",
+    "term": "create / store",
+    "prompt": "Which sequence displays a creation form and then saves a new record with SQL INSERT?",
+    "choices": [
+      "GET create, then POST store",
+      "POST create, then GET store",
+      "GET store, then POST create",
+      "GET edit, then PATCH update"
+    ],
+    "answer": "A",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-47",
+    "term": "edit / update",
+    "prompt": "Which sequence displays the edit form and then modifies an existing record?",
+    "choices": [
+      "GET update, then POST edit",
+      "POST edit, then GET update",
+      "GET create, then POST store",
+      "GET edit, then PUT or PATCH update"
+    ],
+    "answer": "D",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-48",
+    "term": "destroy",
+    "prompt": "Which resource action and HTTP method correspond to removing a record with SQL DELETE?",
+    "choices": [
+      "update with PATCH",
+      "delete with GET",
+      "destroy with DELETE",
+      "destroy with POST"
+    ],
+    "answer": "C",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-49",
+    "term": "Route model binding",
+    "prompt": "What normally happens when implicit route model binding cannot find the requested record?",
+    "choices": [
+      "Laravel creates a new record.",
+      "Laravel returns 404.",
+      "Laravel returns 419 Page Expired.",
+      "Laravel returns the entire collection."
+    ],
+    "answer": "B",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-50",
+    "term": "SoftDeletes",
+    "prompt": "How does SoftDeletes mark a record while preserving its data?",
+    "choices": [
+      "Sets a deleted_at timestamp",
+      "Deletes the database table",
+      "Clears every foreign key",
+      "Removes the row permanently"
+    ],
+    "answer": "A",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-51",
+    "term": "Form Request",
+    "prompt": "What keeps validation and authorization rules separate from controller logic?",
+    "choices": [
+      "A model factory",
+      "A Blade component",
+      "A database seeder",
+      "A Form Request class"
+    ],
+    "answer": "D",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-52",
+    "term": "Validation",
+    "prompt": "A string title must be present and at most 100 characters. Which rule and helper enforce this and restore input after a failed web submission?",
+    "choices": [
+      "email and old('title')",
+      "required|max:100 and asset('title')",
+      "required|max:100 and old('title')",
+      "max:100 and route('title')"
+    ],
+    "answer": "C",
+    "pages": [
+      5,
+      6
+    ]
+  },
+  {
+    "id": "final-53",
+    "term": "Flash messages",
+    "prompt": "What does this redirect store in the session?",
+    "choices": [
+      "A permanent task record",
+      "Temporary success feedback for the next request",
+      "A new session ID for every request",
+      "A database validation rule"
+    ],
+    "answer": "B",
+    "code": "redirect()->with('success', 'Task added successfully!');",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-54",
+    "term": "Search and filter",
+    "prompt": "How does when() support optional search and filter conditions?",
+    "choices": [
+      "Applies a query clause only when its condition holds",
+      "Prevents the entire query from running whenever a filter is empty",
+      "Restricts every search to numeric values",
+      "Automatically preserves the URL across pages"
+    ],
+    "answer": "A",
+    "pages": [
+      5
+    ]
+  },
+  {
+    "id": "final-55",
+    "term": "Blade",
+    "prompt": "Where does Laravel store Blade templates by default, and what extension do they use?",
+    "choices": [
+      "public/ and .blade.php",
+      "resources/views and .html",
+      "vendor/ and .php",
+      "resources/views and .blade.php"
+    ],
+    "answer": "D",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-56",
+    "term": "{{ $name }}",
+    "prompt": "Which Blade expression displays $name with HTML escaping?",
+    "choices": [
+      "{!! $name !!}",
+      "@yield('name')",
+      "{{ $name }}",
+      "@section('name')"
+    ],
+    "answer": "C",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-57",
+    "term": "@extends",
+    "prompt": "Which directive selects resources/views/layouts/app.blade.php as the parent layout?",
+    "choices": [
+      "@section('layouts.app')",
+      "@extends('layouts.app')",
+      "@yield('layouts.app')",
+      "@vite('layouts.app')"
+    ],
+    "answer": "B",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-58",
+    "term": "@section and @yield",
+    "prompt": "Which pair supplies content in a child view and displays it in the parent layout?",
+    "choices": [
+      "Child @section('content'), parent @yield('content')",
+      "Child @yield('content'), parent @section('content')",
+      "Child @extends('content'), parent @empty",
+      "Child @vite('content'), parent @extends('content')"
+    ],
+    "answer": "A",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-59",
+    "term": "@forelse / @empty",
+    "prompt": "Which Blade directives loop through a collection and provide a fallback when it is empty?",
+    "choices": [
+      "@section and @yield",
+      "@extends and @section",
+      "@csrf and @method",
+      "@forelse and @empty"
+    ],
+    "answer": "D",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-60",
+    "term": "Components",
+    "prompt": "Which variable holds content placed between <x-layout> and </x-layout>?",
+    "choices": [
+      "$fillable",
+      "$name",
+      "$slot",
+      "$request"
+    ],
+    "answer": "C",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-61",
+    "term": "@vite",
+    "prompt": "Which directive loads CSS and JavaScript entry points, and which command bundles them for production?",
+    "choices": [
+      "@vite and php artisan serve",
+      "@vite and npm run build",
+      "@extends and npm run build",
+      "@csrf and php artisan storage:link"
+    ],
+    "answer": "B",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-62",
+    "term": "asset()",
+    "prompt": "Which helper generates an asset URL independent of the current route path?",
+    "choices": [
+      "asset()",
+      "old()",
+      "when()",
+      "withQueryString()"
+    ],
+    "answer": "A",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-63",
+    "term": "storage:link",
+    "prompt": "What does php artisan storage:link create in the default configuration?",
+    "choices": [
+      "A storage/app/public link pointing to public/storage",
+      "A new resources/views directory",
+      "A route to public/index.php",
+      "A public/storage link pointing to storage/app/public"
+    ],
+    "answer": "D",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-64",
+    "term": "CSRF",
+    "prompt": "What hidden field does @csrf insert, and which status typically follows a token mismatch?",
+    "choices": [
+      "_method and 419 Page Expired",
+      "_token and 404 Not Found",
+      "_token and 419 Page Expired",
+      "_method and 200 OK"
+    ],
+    "answer": "C",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-65",
+    "term": "Method spoofing",
+    "prompt": "How can a POST form tell Laravel to interpret the request as DELETE?",
+    "choices": [
+      "@csrf",
+      "@method('DELETE')",
+      "@section('DELETE')",
+      "@method('POST')"
+    ],
+    "answer": "B",
+    "pages": [
+      6
+    ]
+  },
+  {
+    "id": "final-66",
+    "term": "CSS",
+    "prompt": "In Cascading Style Sheets, what determines which competing declarations apply to an element?",
+    "choices": [
+      "The cascade",
+      "The box model",
+      "The grid layout",
+      "The viewport alone"
+    ],
+    "answer": "A",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "id": "final-67",
+    "term": "Specificity",
+    "prompt": "For comparable normal author styles, which order runs from highest to lowest specificity?",
+    "choices": [
+      "ID, inline style, element, class",
+      "Class, element, ID, inline style",
+      "Inline style, class, ID, element",
+      "Inline style, ID, class, element"
+    ],
+    "answer": "D",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "id": "final-68",
+    "term": "Box model",
+    "prompt": "What is the correct CSS box model order from the inside out?",
+    "choices": [
+      "Content, margin, border, padding",
+      "Padding, content, margin, border",
+      "Content, padding, border, margin",
+      "Content, border, padding, margin"
+    ],
+    "answer": "C",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "id": "final-69",
+    "term": "box-sizing: border-box",
+    "prompt": "Which parts are included in the declared width with border-box sizing?",
+    "choices": [
+      "Content alone",
+      "Content, padding and border",
+      "Content, padding, border and margin",
+      "Content and margin only"
+    ],
+    "answer": "B",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "id": "final-70",
+    "term": "Flexbox",
+    "prompt": "Which Flexbox settings stack items vertically and center them along both axes in horizontal writing mode?",
+    "choices": [
+      "flex-direction: column, justify-content: center, align-items: center",
+      "flex-direction: row, justify-content: center, align-items: center",
+      "flex-direction: column, justify-content: start, align-items: center",
+      "flex-direction: column, justify-content: center, align-items: start"
+    ],
+    "answer": "A",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "id": "final-71",
+    "term": "CSS Grid",
+    "prompt": "Which layout system arranges dashboard panels across both rows and columns in a single grid?",
+    "choices": [
+      "A single Flexbox column",
+      "A single Flexbox row",
+      "The CSS box model",
+      "CSS Grid"
+    ],
+    "answer": "D",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "id": "final-72",
+    "term": "Media queries",
+    "prompt": "Which strategy follows mobile-first responsive design?",
+    "choices": [
+      "Start with desktop styles and use max-width for smaller screens.",
+      "Use one fixed width for every viewport.",
+      "Start with small-screen styles and use min-width queries for larger screens.",
+      "Apply small-screen styles only at the largest min-width."
+    ],
+    "answer": "C",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "id": "final-73",
+    "term": "Bootstrap 5",
+    "prompt": "Which framework does the guide associate with ready-made classes and components?",
+    "choices": [
+      "Tailwind CSS",
+      "Bootstrap 5",
+      "Laravel",
+      "Blade"
+    ],
+    "answer": "B",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "id": "final-74",
+    "term": "Tailwind CSS",
+    "prompt": "Which framework uses utility classes such as flex, p-4 and bg-blue-500 to build custom designs?",
+    "choices": [
+      "Tailwind CSS",
+      "Bootstrap 5",
+      "CSS Grid",
+      "Blade"
+    ],
+    "answer": "A",
+    "pages": [
+      7
+    ]
+  },
+  {
+    "id": "final-75",
+    "term": "Authentication",
+    "prompt": "Which process verifies who a user is?",
+    "choices": [
+      "Authorization",
+      "Session regeneration",
+      "Route model binding",
+      "Authentication"
+    ],
+    "answer": "D",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-76",
+    "term": "Authorization",
+    "prompt": "Which process determines whether a signed-in user may perform an action?",
+    "choices": [
+      "Authentication",
+      "Password hashing",
+      "Authorization",
+      "Input validation"
+    ],
+    "answer": "C",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-77",
+    "term": "Session regeneration",
+    "prompt": "Why regenerate the session ID after login?",
+    "choices": [
+      "To assign the user a new role",
+      "To mitigate session fixation",
+      "To change the stored password hash",
+      "To authorize every action"
+    ],
+    "answer": "B",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-78",
+    "term": "Argon2id",
+    "prompt": "Which memory-hard algorithm is designed for password hashing?",
+    "choices": [
+      "Argon2id",
+      "password_verify()",
+      "htmlspecialchars()",
+      "Gate::before()"
+    ],
+    "answer": "A",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-79",
+    "term": "password_verify()",
+    "prompt": "Which native PHP function checks a plaintext password against a stored hash?",
+    "choices": [
+      "var_dump()",
+      "htmlspecialchars()",
+      "unique()",
+      "password_verify()"
+    ],
+    "answer": "D",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-80",
+    "term": "Middleware",
+    "prompt": "How do before and after middleware differ in Laravel?",
+    "choices": [
+      "Before edits the outgoing response, after routes the initial request.",
+      "Both run only after the controller returns.",
+      "Before examines the incoming request, after can modify the outgoing response.",
+      "Both run only before the controller receives input."
+    ],
+    "answer": "C",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-81",
+    "term": "Laravel 11 middleware aliases",
+    "prompt": "Where and how are middleware aliases registered in Laravel 11?",
+    "choices": [
+      "public/index.php using $middleware->alias()",
+      "bootstrap/app.php using $middleware->alias()",
+      "routes/web.php using Route::resource()",
+      ".env using $middleware->alias()"
+    ],
+    "answer": "B",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-82",
+    "term": "Gates",
+    "prompt": "Which Laravel feature provides lightweight authorization callbacks for individual actions?",
+    "choices": [
+      "Gates",
+      "Factories",
+      "Seeders",
+      "Named routes"
+    ],
+    "answer": "A",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-83",
+    "term": "Gate::before()",
+    "prompt": "What happens when a Gate::before() callback returns true for a super-admin?",
+    "choices": [
+      "It skips every unrelated validation and security check.",
+      "It changes the user’s stored password.",
+      "It deletes the user’s assigned roles.",
+      "It grants the authorization check before the normal gate runs."
+    ],
+    "answer": "D",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-84",
+    "term": "Policies",
+    "prompt": "Which command creates a policy class for organizing authorization around posts?",
+    "choices": [
+      "php artisan make:controller PostPolicy",
+      "php artisan make:model PostPolicy",
+      "php artisan make:policy PostPolicy",
+      "php artisan make:request PostPolicy"
+    ],
+    "answer": "C",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-85",
+    "term": "RBAC",
+    "prompt": "In role-based access control, how can many users each have multiple roles?",
+    "choices": [
+      "One unique role ID is stored per user.",
+      "A pivot table links user IDs to role IDs.",
+      "Each role can reference only one user.",
+      "The session ID serves as the role ID."
+    ],
+    "answer": "B",
+    "pages": [
+      8
+    ]
+  },
+  {
+    "id": "final-86",
+    "term": "One-to-one",
+    "prompt": "Which design ensures that each user can have at most one profile?",
+    "choices": [
+      "A unique profiles.user_id referencing users.id",
+      "A non-unique profiles.user_id referencing users.id",
+      "A pivot table allowing many profiles per user",
+      "A unique profile name without a user reference"
+    ],
+    "answer": "A",
+    "pages": [
+      9
+    ]
+  },
+  {
+    "id": "final-87",
+    "term": "One-to-many",
+    "prompt": "A department has many students. Which design models this relationship?",
+    "choices": [
+      "A unique students.department_id and one profile per department",
+      "A unique departments.student_id and hasMany(Department::class)",
+      "A unique student name with no department reference",
+      "A non-unique students.department_id and hasMany(Student::class)"
+    ],
+    "answer": "D",
+    "pages": [
+      9
+    ]
+  },
+  {
+    "id": "final-88",
+    "term": "Many-to-many",
+    "prompt": "How are individual associations recorded between two tables in a many-to-many relationship?",
+    "choices": [
+      "One table stores a single unique reference to the other.",
+      "Every association creates a new database table.",
+      "Each association gets a row in a pivot table.",
+      "One related record replaces the previous record."
+    ],
+    "answer": "C",
+    "pages": [
+      9
+    ]
+  },
+  {
+    "id": "final-89",
+    "term": "detach(101)",
+    "prompt": "What does this Eloquent call remove?",
+    "choices": [
+      "The course 101 record itself",
+      "The student’s enrollment in course 101",
+      "The student’s entire record",
+      "All of the student’s course enrollments"
+    ],
+    "answer": "B",
+    "code": "$student->courses()->detach(101);",
+    "pages": [
+      9
+    ]
+  },
+  {
+    "id": "final-90",
+    "term": "Pivot attributes",
+    "prompt": "With withPivot('enrolled_at') configured, how do you read the enrollment date on a related course?",
+    "choices": [
+      "$course->pivot->enrolled_at",
+      "$course->enrolled_at",
+      "$course->pivot->course_id",
+      "$course->withPivot->enrolled_at"
+    ],
+    "answer": "A",
+    "pages": [
+      9
+    ]
+  },
+  {
+    "id": "final-91",
+    "term": "Eager loading",
+    "prompt": "How many queries does this normally run to load 100 students and their departments?",
+    "choices": [
+      "1",
+      "100",
+      "101",
+      "2"
+    ],
+    "answer": "D",
+    "code": "Student::with('department')->get();",
+    "pages": [
+      9
+    ]
+  },
+  {
+    "id": "final-92",
+    "term": "Lazy eager loading",
+    "prompt": "Which call loads departments together after the student collection has already been retrieved?",
+    "choices": [
+      "Student::with('department')->get()",
+      "$students->detach('department')",
+      "$students->load('department')",
+      "$students->withQueryString()"
+    ],
+    "answer": "C",
+    "pages": [
+      9
+    ]
+  },
+  {
+    "id": "final-93",
+    "term": "Orphan record",
+    "prompt": "Which situation describes an orphan record?",
+    "choices": [
+      "A parent has several valid child records.",
+      "A child foreign key refers to a nonexistent parent.",
+      "Two students reference the same existing department.",
+      "An enrollment has an extra pivot attribute."
+    ],
+    "answer": "B",
+    "pages": [
+      9
+    ]
+  },
+  {
+    "id": "final-94",
+    "term": "nullOnDelete()",
+    "prompt": "What does nullOnDelete() do when the parent is deleted?",
+    "choices": [
+      "Sets the child’s nullable foreign key to NULL",
+      "Deletes the child record automatically",
+      "Makes the child’s foreign key unique",
+      "Leaves the deleted parent ID in the foreign key"
+    ],
+    "answer": "A",
+    "pages": [
+      9
+    ]
+  }
+]

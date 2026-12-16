@@ -28,6 +28,10 @@ const sections = {
   elective: ["4", "2", "7", "6", "8"],
   web: ["5", "3", "4", "8", "11", "7"],
 };
+const webSections: Record<string, string> = {
+  w5: "5", w6: "1", w7: "3", w8: "4", w9: "8", w10: "11", w11: "7",
+  g1: "7", g3: "1", g4: "10", g5: "11", g6: "4", g7: "8", g8: "3",
+};
 
 export function studyNote(subject: Subject, q: Question) {
   const notes: Record<string, { term: string; description: string; example?: string }> = descriptions[subject];
@@ -41,7 +45,7 @@ export function studyGroups(subject: Subject) {
     const [group, number] = q.id.split("-");
     const key = group === "quiz"
       ? sections[subject][Math.floor((Number(number) - 1) / 10)]
-      : group;
+      : webSections[group] ?? group;
     const title = topics[subject][key] ?? "Other topics";
     if (!groups.has(title)) groups.set(title, []);
     groups.get(title)!.push(q);
