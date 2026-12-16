@@ -102,11 +102,34 @@ body {
   width: min(35.5vw, 68svh);
   height: min(100svh, 62vw);
 }
-[data-screen="quiz"] {
-  --image: url("./artwork/quiz.jpg");
-  --placement: right center;
-  --size: min(32vw, 45svh, 736px) auto;
-  --fade: linear-gradient(to left, #000, transparent max(7vw, 50vw - 380px));
+.art img[data-side] {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(50vw - 400px, 26vw, 55svh);
+  height: auto;
+  max-height: 100svh;
+  object-position: center;
+  mask-image: linear-gradient(var(--inward), black 15%, transparent 97%),
+    linear-gradient(transparent 1%, black 13% 85%, transparent 99%);
+  mask-composite: intersect;
+}
+.art [data-side="left"] {
+  left: 0;
+  clip-path: inset(0 2% 0 0);
+  --inward: to right;
+}
+.art [data-side="right"] {
+  right: 0;
+  clip-path: inset(0 0 0 2%);
+  --inward: to left;
+}
+.art[data-key="quiz-web"] [data-side="left"] {
+  filter: invert(1) hue-rotate(180deg);
+}
+.art[data-key="quiz-finals"] [data-side="right"] {
+  mask-image: radial-gradient(ellipse at 58% 50%, black 22%, transparent 70%);
+  opacity: .8;
 }
 [data-screen="reviewer"],
 [data-screen="review"] {
@@ -593,22 +616,31 @@ article p {
   padding: 12px;
 }
 @media (max-width: 1040px) {
-  [data-screen="quiz"],
   [data-screen="reviewer"],
   [data-screen="review"] {
     --fade: linear-gradient(black, transparent 96px);
     --size: 240px auto;
   }
-  [data-screen="quiz"] {
-    --alignment: 62%;
-    --placement: var(--alignment) -56px;
+  [data-screen="quiz"] .art {
+    position: absolute;
+    height: 108px;
+    overflow: hidden;
+    mask-image: linear-gradient(black, transparent);
   }
+  .art img[data-side] {
+    width: min(54vw, 280px);
+    top: 38%;
+    max-height: none;
+    opacity: .55;
+  }
+  .art img[data-side="left"] { left: 5vw; }
+  .art img[data-side="right"] { right: 5vw; }
   [data-screen="reviewer"],
   [data-screen="review"] {
     --alignment: 38%;
     --placement: var(--alignment) -75px;
   }
-  :is([data-screen="quiz"], [data-screen="review"], [data-screen="reviewer"]) .art {
+  :is([data-screen="review"], [data-screen="reviewer"]) .art {
     position: absolute;
     height: 96px;
     mask-image:

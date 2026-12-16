@@ -10,12 +10,36 @@ const originals: Record<string, string> = {
   web: "https://i.pinimg.com/originals/3b/59/11/3b5911b1bc56d3b09389df139a959e9c.jpg",
 };
 
+const quizArt: Record<QuizKey, [string, string]> = {
+  elective: [
+    "https://i.pinimg.com/736x/d1/eb/bd/d1ebbdb8edda41f472daabe7e1445a88.jpg",
+    new URL("./artwork/quiz.jpg", import.meta.url).href,
+  ],
+  web: [
+    "https://i.pinimg.com/originals/f7/dd/78/f7dd78bc9f86dedba571bc5bcf3240de.png",
+    "https://i.pinimg.com/736x/d4/d9/7b/d4d97be3a5d151fe4c07bf70af52dc8c.jpg",
+  ],
+  finals: [
+    "https://i.pinimg.com/1200x/ba/ff/41/baff4153927dcec032bb39243e98febc.jpg",
+    "https://i.pinimg.com/736x/45/24/a1/4524a1f464c774723ab92dc39282167e.jpg",
+  ],
+};
+
 function updateArtwork() {
-  const source = originals[document.body.dataset.screen!];
-  if (artwork.querySelector("img")?.src === source) return;
+  const screen = document.body.dataset.screen!;
+  const pair = screen === "quiz" ? subject : "";
+  const key = pair ? "quiz-" + pair : screen;
+  if (artwork.dataset.key === key) return;
+  artwork.dataset.key = key;
   artwork.replaceChildren();
-  if (!source) return;
+  if (pair) {
+    quizArt[pair].forEach((source, i) => addArtwork(source, i ? "right" : "left"));
+  } else if (originals[screen]) addArtwork(originals[screen]);
+}
+
+function addArtwork(source: string, side = "") {
   const image = new Image();
+  if (side) image.dataset.side = side;
   image.alt = "";
   image.referrerPolicy = "no-referrer";
   image.hidden = true;
