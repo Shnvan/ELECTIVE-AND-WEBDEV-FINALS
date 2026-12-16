@@ -1,4 +1,5 @@
 import { openReviewer } from "./reviewer";
+import { openArtworkViewer } from "./artworkViewer";
 import { choiceKeys, correct, letters, questionById, questions, restore, start } from "./quiz";
 import type { Attempt, Progress, Question, QuizKey } from "./quiz";
 
@@ -29,9 +30,13 @@ const pairedArt: Record<"elective" | "web" | "finals" | "reviewer", [string, str
   ],
 };
 
+function quizArtworkKey(key: QuizKey) {
+  return key === "finals" || key === "webidentification" ? "finals" : parentSubject(key);
+}
+
 function updateArtwork() {
   const screen = document.body.dataset.screen!;
-  const artSubject = subject === "finals" || subject === "webidentification" ? "finals" : parentSubject(subject);
+  const artSubject = quizArtworkKey(subject);
   const pair = screen === "quiz" ? pairedArt[artSubject] : screen === "reviewer" ? pairedArt.reviewer : null;
   const key = screen === "quiz" ? "quiz-" + artSubject : screen;
   if (artwork.dataset.key === key) return;
@@ -159,6 +164,7 @@ function header(back: string | null, reading = false, attempt?: Attempt) {
     <nav id="quiz-tools" aria-label="Quiz tools" ${started ? "inert" : ""}>${controls}
       ${compact.matches ? '<button id="reset">Reset</button>' : ""}
     </nav>
+    <button type="button" id="view-artwork" aria-haspopup="dialog">View artwork</button>
   </header>`;
 }
 
@@ -533,6 +539,13 @@ function recordAnswer(a: Attempt, value: string) {
 root.addEventListener("click", (event) => {
   const button = (event.target as Element).closest("button");
   if (!button || button.closest(".reader") || button.id === "export-pdf" || button.id === "quiz-menu") return;
+  if (button.id === "view-artwork") {
+    setToolsOpen(false);
+    openArtworkViewer(pairedArt[quizArtworkKey(subject)], () => {
+      root.querySelector<HTMLButtonElement>("#view-artwork")?.focus({ preventScroll: true });
+    });
+    return;
+  }
   if (button.id === "theme") {
     light = !light;
     document.documentElement.classList.toggle("light", light);
@@ -593,6 +606,7 @@ root.addEventListener("click", (event) => {
     ?.focus({ preventScroll: true });
 });
 window.addEventListener("hashchange", () => {
+  document.querySelector<HTMLDialogElement>(".artwork-viewer[open]")?.close();
   showMap = false;
   render();
 });
