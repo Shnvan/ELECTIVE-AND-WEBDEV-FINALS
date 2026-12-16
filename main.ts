@@ -10,7 +10,7 @@ const originals: Record<string, string> = {
   web: "https://i.pinimg.com/originals/3b/59/11/3b5911b1bc56d3b09389df139a959e9c.jpg",
 };
 
-const pairedArt: Record<Exclude<QuizKey, "machine"> | "reviewer", [string, string]> = {
+const pairedArt: Record<"elective" | "web" | "finals" | "reviewer", [string, string]> = {
   reviewer: [
     "https://i.pinimg.com/1200x/8a/04/b4/8a04b4b9dc1f58339973bb6fd76a1f23.jpg",
     "https://i.pinimg.com/1200x/93/2d/77/932d77cb3f6082d8bbbf154a9f251345.jpg",
@@ -31,8 +31,9 @@ const pairedArt: Record<Exclude<QuizKey, "machine"> | "reviewer", [string, strin
 
 function updateArtwork() {
   const screen = document.body.dataset.screen!;
-  const pair = screen === "quiz" ? pairedArt[subject === "machine" ? "elective" : subject] : screen === "reviewer" ? pairedArt.reviewer : null;
-  const key = screen === "quiz" ? "quiz-" + subject : screen;
+  const artSubject = subject === "finals" || subject === "webidentification" ? "finals" : parentSubject(subject);
+  const pair = screen === "quiz" ? pairedArt[artSubject] : screen === "reviewer" ? pairedArt.reviewer : null;
+  const key = screen === "quiz" ? "quiz-" + artSubject : screen;
   if (artwork.dataset.key === key) return;
   artwork.dataset.key = key;
   artwork.replaceChildren();
@@ -53,9 +54,18 @@ function addArtwork(source: string, side = "") {
   image.src = source;
 }
 const dialog = document.querySelector("dialog")!;
-const subjects = { elective: "Elective", web: "WebDevelopment", finals: "Finals Practice Quiz", machine: "Finals Practice Quiz" };
+const subjects: Record<QuizKey, string> = {
+  elective: "Elective",
+  web: "WebDevelopment",
+  finals: "Finals Practice Quiz",
+  machine: "Finals Practice Quiz",
+  webidentification: "Finals / Identification",
+  electiveidentification: "Finals / Identification",
+};
 function parentSubject(key: QuizKey) {
-  return key === "machine" ? "elective" : key === "finals" ? "web" : key;
+  if (key === "machine" || key === "electiveidentification") return "elective";
+  if (key === "finals" || key === "webidentification") return "web";
+  return key;
 }
 function isQuiz(key: string): key is QuizKey {
   return Object.hasOwn(subjects, key);
@@ -69,7 +79,11 @@ function load(subject: QuizKey): Progress {
     return { scores: [] };
   }
 }
-const progress = { elective: load("elective"), web: load("web"), finals: load("finals"), machine: load("machine") };
+const progress: Record<QuizKey, Progress> = {
+  elective: load("elective"), web: load("web"),
+  finals: load("finals"), machine: load("machine"),
+  webidentification: load("webidentification"), electiveidentification: load("electiveidentification"),
+};
 let subject: QuizKey = "elective";
 let showMap = false;
 let light = false;
@@ -171,19 +185,33 @@ document.addEventListener("keydown", event => {
 });
 
 function menu(home: boolean) {
-  function quizOption(key: QuizKey, name: string) {
+  function quizLink(key: QuizKey) {
     const { active, last } = progress[key];
     const status = active
       ? "Resume · " + answered(active) + " / " + active.order.length
       : last
         ? "Results · " + score(last, key) + " / " + last.order.length
         : `<span><b class="count">${questions[key].length}</b> questions</span>`;
-    const source = key !== parentSubject(key) ? "Based on our professor’s final exam reviewer." : "";
-    return option(name, status, "#" + key + (active || !last ? "/quiz" : "/results"), source);
+    return { status, href: "#" + key + (active || !last ? "/quiz" : "/results") };
   }
-  function option(name: string, note: string, href?: string, source = "") {
+  function quizOption(key: QuizKey, name: string) {
+    const { status, href } = quizLink(key);
+    return option(name, status, href);
+  }
+  function finalsOptions() {
+    const multipleChoice = quizLink(subject === "web" ? "finals" : "machine");
+    const identification = quizLink(subject === "web" ? "webidentification" : "electiveidentification");
+    return `<section class="finals-options" aria-labelledby="finals-title">
+      <h2 id="finals-title" class="title">Finals Practice Quiz</h2>
+      <p class="quiz-source">Based on our professor’s final exam reviewer.</p>
+      <div class="quiz-formats">
+        <a href="${multipleChoice.href}">Multiple Choice <span class="detail">${multipleChoice.status}</span></a>
+        <a href="${identification.href}">Identification <span class="detail">${identification.status}</span></a>
+      </div>
+    </section>`;
+  }
+  function option(name: string, note: string, href?: string) {
     const content = `<span class="title">${name}</span>
-      ${source ? `<span class="quiz-source">${source}</span>` : ""}
       <span class="detail">${note} ${href ? arrow : ""}</span>`;
     return href
       ? `<a class="option" href="${href}">${content}</a>`
@@ -196,8 +224,7 @@ function menu(home: boolean) {
     ${
       home
         ? option("WebDevelopment", "", "#web")
-        : subject === "web" ? quizOption("finals", subjects.finals)
-        : quizOption("machine", subjects.machine)
+        : finalsOptions()
     }
     </main>
     <footer>${home ? "Select a subject" : subjects[subject]}</footer>`;
@@ -231,7 +258,8 @@ function prompt(q: Question) {
 function choices(q: Question, attempt: Attempt) {
   const value = attempt.answers[q.id] ?? attempt.drafts?.[q.id] ?? "";
   if (!q.choices.length) {
-    return `<textarea aria-labelledby="prompt" spellcheck="false" placeholder="Your answer" rows="2">${escapeText(value)}</textarea>
+    const placeholder = q.aliases ? "Use the full term when applicable" : "Your answer";
+    return `<textarea aria-labelledby="prompt" spellcheck="false" placeholder="${placeholder}" rows="2">${escapeText(value)}</textarea>
       <button id="check" class="primary" ${value.trim() ? "" : "disabled"}>Check answer</button>`;
   }
   return [...choiceKeys(q, attempt)]

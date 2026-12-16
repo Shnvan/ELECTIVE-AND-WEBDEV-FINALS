@@ -378,6 +378,37 @@ footer,
   line-height: 1.4;
   color: var(--muted);
 }
+.finals-options {
+  display: grid;
+  gap: 12px;
+}
+[data-screen="elective"] .finals-options {
+  justify-items: end;
+  text-align: right;
+}
+.quiz-formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+[data-screen="elective"] .quiz-formats {
+  justify-content: flex-end;
+}
+.quiz-formats a {
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  font-size: 14px;
+}
+.quiz-formats a:hover {
+  border-color: var(--accent);
+}
+.quiz-formats .detail {
+  padding-inline: 0;
+  font-size: 11px;
+}
 .count, .entry-number, .bar, .map button {
   font-variant-numeric: tabular-nums;
 }

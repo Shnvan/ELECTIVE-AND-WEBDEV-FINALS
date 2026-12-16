@@ -2,14 +2,16 @@ import banks from "./questions.json";
 import finals from "./finals.json";
 import machine from "./elective-finals.json";
 import retiredWeb from "./legacy-web.json";
+import { asIdentification } from "./identification";
 
 export type Subject = keyof typeof banks;
-export type QuizKey = Subject | "finals" | "machine";
+export type QuizKey = Subject | "finals" | "machine" | "webidentification" | "electiveidentification";
 export type Question = {
   id: string;
   prompt: string;
   choices: string[];
   answer: string;
+  aliases?: string[];
   context?: string;
   code?: string;
   matrix?: { tp: number; tn: number; fp: number; fn: number };
@@ -28,13 +30,19 @@ export type Progress = {
   scores: { points: number; total: number }[];
 };
 
-export const questions: Record<QuizKey, Question[]> = { ...banks, finals, machine };
+export const questions: Record<QuizKey, Question[]> = {
+  ...banks, finals, machine,
+  webidentification: finals.map(asIdentification),
+  electiveidentification: machine.map(asIdentification),
+};
 
 // Historical attempts need their original choices and answer letters, even
 // when an equivalent question is still available under another ID.
 const lookup = {
   machine: new Map(questions.machine.map(q => [q.id, q])),
   finals: new Map(questions.finals.map(q => [q.id, q])),
+  webidentification: new Map(questions.webidentification.map(q => [q.id, q])),
+  electiveidentification: new Map(questions.electiveidentification.map(q => [q.id, q])),
   elective: new Map(questions.elective.map((q) => [q.id, q])),
   web: new Map([...questions.web, ...retiredWeb].map((q) => [q.id, q])),
 };
@@ -104,9 +112,30 @@ function normalizeSQL(input: string) {
 export function correct(q: Question, value = "") {
   if (q.id.startsWith("QUERYING"))
     return normalizeSQL(value) === normalizeSQL(q.answer);
+  if (q.aliases) {
+    return matchesIdentification(q.answer, q.aliases, value);
+  }
   const normalize = (text: string) =>
     text.trim().replace(/\s+/g, " ").toLowerCase();
   return normalize(q.answer) === normalize(value);
+}
+
+function matchesIdentification(answer: string, aliases: string[], value: string) {
+  if (/^\d+%$/.test(answer) && /^\d+(?:\.\d+)?\s*%?$/.test(value.trim())) {
+    const expected = Number.parseFloat(answer);
+    const number = Number.parseFloat(value);
+    return number === expected || (!value.includes("%") && number === expected / 100);
+  }
+
+  const normalize = (text: string) => text.trim().toLowerCase()
+    .replace(/[‘’]/g, "'")
+    .replace(/[.;]$/, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([,():=+\/|])\s*/g, "$1");
+  const accepted = [answer, ...aliases];
+  const bareFunction = answer.match(/^([\w:@]+)\(\)$/);
+  if (bareFunction) accepted.push(bareFunction[1]);
+  return accepted.some(answer => normalize(answer) === normalize(value));
 }
 
 export function restore(subject: QuizKey): Progress {
