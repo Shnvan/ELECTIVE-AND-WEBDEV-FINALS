@@ -128,7 +128,15 @@ body {
   mask-image: radial-gradient(ellipse at 58% 50%, black 22%, transparent 70%);
   opacity: .8;
 }
-[data-screen="reviewer"],
+.art[data-key="reviewer"] img[data-side="right"] {
+  transform: translateY(-50%) scaleX(-1);
+  --inward: to right;
+  clip-path: inset(0 2% 0 0);
+}
+.art[data-key="reviewer"] img[data-side] {
+  mask-image: linear-gradient(var(--inward), black 52%, transparent 98%),
+    linear-gradient(transparent, black 12% 85%, transparent);
+}
 [data-screen="review"] {
   --image: url("./artwork/review.jpg");
   --placement: left center;
@@ -614,6 +622,50 @@ dialog {
 dialog::backdrop {
   background: #000a;
 }
+html:has(.navigator[open]) { overflow: hidden; }
+.navigator[open] {
+  position: fixed;
+  margin: auto auto 0;
+  width: min(100%, 560px);
+  max-width: 100%;
+  max-height: 78dvh;
+  border-radius: 20px 20px 0 0;
+  padding: 0 20px max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+.navigator .handle {
+  padding: 13px;
+  touch-action: none;
+  cursor: grab;
+}
+.navigator .handle::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 4px;
+  border-radius: 4px;
+  margin: auto;
+  background: var(--muted);
+}
+.navigator .bar button { width: 44px; justify-content: center; font-size: 18px; }
+.navigator .filters { display: flex; gap: 20px; border-bottom: 1px solid var(--rule); }
+.navigator .filters button { min-height: 44px; font-size: 14px; color: var(--muted); }
+.navigator [aria-pressed="true"] { box-shadow: inset 0 -2px var(--accent); color: var(--ink); }
+.navigator .map {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 5px;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+}
+.navigator .map [aria-current="true"] { outline: 2px solid var(--accent); }
+.navigator .map button:focus-visible { outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .navigator[open] { animation: slide-up 220ms ease-out; }
+  @keyframes slide-up { from { transform: translateY(100%); } }
+}
 .results {
   margin: auto;
   text-align: center;
@@ -645,14 +697,17 @@ article p {
   padding: 12px;
 }
 @media (max-width: 1040px) {
-  [data-screen="reviewer"],
   [data-screen="review"] {
     --fade: linear-gradient(black, transparent 96px);
     --size: 240px auto;
   }
   [data-screen="quiz"] {
-    --banner: clamp(140px, 21svh, 175px);
+    --banner: clamp(104px, 35svh - 120px, 175px);
+    --dock: calc(64px + env(safe-area-inset-bottom));
   }
+  [data-screen="reviewer"] { --banner: clamp(104px, 17svh, 150px); }
+  [data-screen="reviewer"] header { height: var(--banner); align-items: flex-start; padding-top: 10px; }
+  [data-screen="reviewer"] .art,
   [data-screen="quiz"] .art {
     position: absolute;
     height: var(--banner);
@@ -681,24 +736,65 @@ article p {
     align-items: flex-start;
     padding-top: 10px;
   }
-  [data-screen="quiz"] .sheet { margin: -8px auto 28px; }
-  [data-screen="quiz"] section { margin: 12px 0 18px; }
-  [data-screen="quiz"] h2 { margin: 12px 0 20px; }
+  [data-screen="quiz"] #app { min-height: 100dvh; }
+  [data-screen="quiz"] .sheet {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  [data-screen="quiz"] .sheet > .actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    background: var(--paper);
+    box-shadow: 0 -1px var(--rule);
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+    z-index: 1;
+  }
+  [data-screen="quiz"] .sheet:has(textarea:focus) > .actions { position: static; }
+  [data-screen="quiz"] textarea { font-size: 16px; scroll-margin-bottom: 80px; }
+  [data-screen="quiz"] :is(.choice, .feedback, #check) { scroll-margin-bottom: var(--dock); }
+  [data-screen="quiz"] .choices .choice { padding-block: 11px; min-height: 48px; }
+  [data-screen="quiz"] #map { white-space: nowrap; }
+  [data-screen="quiz"] section { margin: 0 0 16px; }
+  [data-screen="quiz"] h2 { margin: 18px 0; }
   [data-screen="quiz"] .choices { gap: 8px; }
-  #quiz-tools .back { padding-inline: 10px; }
-}
-@media (max-width: 370px) {
-  #quiz-tools .back { gap: 4px; padding-inline: 6px; }
-  #quiz-tools .reviewer-link { padding-inline: 6px; margin-right: 4px; }
-  .quiz-header { gap: 4px; }
-}
-@media (max-width: 1040px) {
-  [data-screen="reviewer"],
+  .quiz-header { position: relative; z-index: 2; }
+  #quiz-tools {
+    position: absolute;
+    right: 0;
+    top: 60px;
+    flex-direction: column;
+    background: var(--paper);
+    padding: 6px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px #0003;
+  }
+  #quiz-tools > :is(a, button) {
+    margin: 0;
+    padding: 0 16px;
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: .08em;
+    border: none;
+  }
+  #quiz-tools #reset { color: var(--accent); }
+  #quiz-tools > :hover { background: color-mix(in srgb, var(--ink) 7%, var(--paper)); }
+  .art[data-key="reviewer"] img[data-side="left"] { object-position: center 10%; }
+  .art[data-key="reviewer"] img[data-side="right"] { object-position: center 40%; }
   [data-screen="review"] {
     --alignment: 38%;
     --placement: var(--alignment) -75px;
   }
-  :is([data-screen="review"], [data-screen="reviewer"]) .art {
+  [data-screen="review"] .art {
     position: absolute;
     height: 96px;
     mask-image:
@@ -941,6 +1037,10 @@ article p {
 .reading pre {
   white-space: pre-wrap;
   margin: 10px 0 0;
+}
+@media (max-width: 480px) {
+  [data-screen="quiz"] #app { padding-inline: clamp(16px, 4.5vw, 20px); }
+  [data-screen="quiz"] .choices .choice { padding-inline: 12px; gap: 10px; }
 }
 @media (max-width: 510px) {
   #theme {

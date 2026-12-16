@@ -10,7 +10,11 @@ const originals: Record<string, string> = {
   web: "https://i.pinimg.com/originals/3b/59/11/3b5911b1bc56d3b09389df139a959e9c.jpg",
 };
 
-const quizArt: Record<QuizKey, [string, string]> = {
+const pairedArt: Record<QuizKey | "reviewer", [string, string]> = {
+  reviewer: [
+    "https://i.pinimg.com/1200x/8a/04/b4/8a04b4b9dc1f58339973bb6fd76a1f23.jpg",
+    "https://i.pinimg.com/1200x/93/2d/77/932d77cb3f6082d8bbbf154a9f251345.jpg",
+  ],
   elective: [
     "https://i.pinimg.com/736x/d1/eb/bd/d1ebbdb8edda41f472daabe7e1445a88.jpg",
     new URL("./artwork/quiz.jpg", import.meta.url).href,
@@ -27,13 +31,13 @@ const quizArt: Record<QuizKey, [string, string]> = {
 
 function updateArtwork() {
   const screen = document.body.dataset.screen!;
-  const pair = screen === "quiz" ? subject : "";
-  const key = pair ? "quiz-" + pair : screen;
+  const pair = screen === "quiz" ? pairedArt[subject] : screen === "reviewer" ? pairedArt.reviewer : null;
+  const key = screen === "quiz" ? "quiz-" + subject : screen;
   if (artwork.dataset.key === key) return;
   artwork.dataset.key = key;
   artwork.replaceChildren();
   if (pair) {
-    quizArt[pair].forEach((source, i) => addArtwork(source, i ? "right" : "left"));
+    pair.forEach((source, i) => addArtwork(source, i ? "right" : "left"));
   } else if (originals[screen]) addArtwork(originals[screen]);
 }
 
@@ -106,6 +110,13 @@ const star = '<span class="star" aria-hidden="true"></span>';
 const arrow = '<span class="arrow" aria-hidden="true"></span>';
 const label = (text: string) => '<span class="caption">' + text + "</span>";
 
+const compact = matchMedia("(max-width: 1040px)");
+compact.addEventListener("change", () => {
+  if (document.body.dataset.screen !== "quiz") return;
+  showMap = false;
+  render();
+});
+
 function header(back: string | null, reading = false, attempt?: Attempt) {
   const brand =
     back === null
@@ -117,7 +128,7 @@ function header(back: string | null, reading = false, attempt?: Attempt) {
       <span class="orb"></span>${light ? "Light" : "Dark"}
     </button>`;
   if (!attempt) return `<header>${controls}</header>`;
-  const started = answered(attempt) > 0 || Object.keys(attempt.drafts ?? {}).length > 0;
+  const started = compact.matches || answered(attempt) > 0 || Object.keys(attempt.drafts ?? {}).length > 0;
   return `<header class="quiz-header">
     <button id="quiz-menu" aria-label="Quiz navigation" aria-controls="quiz-tools"
       aria-expanded="${!started}" ${started ? "" : "hidden"}>
@@ -125,7 +136,9 @@ function header(back: string | null, reading = false, attempt?: Attempt) {
         <circle cx="3" cy="3" r="2"/><circle cx="11" cy="3" r="2"/><circle cx="19" cy="3" r="2"/>
       </svg>
     </button>
-    <nav id="quiz-tools" aria-label="Quiz tools" ${started ? "inert" : ""}>${controls}</nav>
+    <nav id="quiz-tools" aria-label="Quiz tools" ${started ? "inert" : ""}>${controls}
+      ${compact.matches ? '<button id="reset">Reset</button>' : ""}
+    </nav>
   </header>`;
 }
 
@@ -259,22 +272,76 @@ function showFeedback(a: Attempt, reveal = false) {
   }
 }
 
+function questionGrid(a: Attempt) {
+  return a.order
+    .map(
+      (id, i) =>
+        `<button data-jump="${i}" aria-label="Question ${i + 1}, ${a.answers[id]?.trim() ? "answered" : "unanswered"}" class="${a.answers[id]?.trim() ? "filled" : ""}" aria-current="${a.position === i}">${i + 1}</button>`,
+    )
+    .join("");
+}
+
+function openNavigator(a: Attempt, trigger: HTMLButtonElement) {
+  const panel = document.createElement("dialog");
+  panel.className = "navigator";
+  panel.setAttribute("aria-labelledby", "navigator-title");
+  panel.innerHTML = `<div class="handle"></div>
+    <div class="bar"><strong id="navigator-title">Questions</strong>
+      <button autofocus aria-label="Close questions">✕</button></div>
+    <div class="filters"><button aria-pressed="true">All</button>
+      <button aria-pressed="false">Unanswered (${a.order.length - answered(a)})</button></div>
+    <div class="map">${questionGrid(a)}</div>
+    <p hidden role="status">All questions answered.</p>`;
+  root.append(panel);
+  const grid = panel.querySelector<HTMLElement>(".map")!;
+  const current = grid.querySelector<HTMLElement>('[aria-current="true"]')!;
+  const filters = panel.querySelectorAll<HTMLButtonElement>(".filters button");
+  function center() {
+    grid.scrollTop = current.hidden ? 0 : current.offsetTop - (grid.clientHeight - current.offsetHeight) / 2;
+  }
+  panel.onclose = () => {
+    panel.remove();
+    if (trigger.isConnected) trigger.focus({ preventScroll: true });
+  };
+  panel.onclick = event => {
+    const target = event.target as HTMLElement;
+    if (!target.closest("[data-jump]")) event.stopPropagation();
+    const rect = panel.getBoundingClientRect();
+    if ((target === panel && (event.clientY < rect.top || event.clientX < rect.left || event.clientX > rect.right)) ||
+        target.closest("[autofocus]") || target.closest("[data-jump]")) {
+      panel.close();
+    } else if (target.closest(".filters button")) {
+      const pending = target === filters[1];
+      filters.forEach(btn => btn.setAttribute("aria-pressed", String(btn === target)));
+      grid.querySelectorAll<HTMLButtonElement>(".filled").forEach(btn => btn.hidden = pending);
+      panel.querySelector("p")!.hidden = !pending || answered(a) < a.order.length;
+      center();
+    }
+  };
+  const handle = panel.querySelector<HTMLElement>(".handle")!;
+  handle.onpointerdown = event => {
+    handle.setPointerCapture(event.pointerId);
+    handle.onpointerup = end => {
+      if (end.clientY - event.clientY > 48) panel.close();
+    };
+  };
+  panel.showModal();
+  center();
+}
+
 function quiz(a: Attempt) {
   const pos = a.position;
   const total = a.order.length;
   const q = questionById(subject, a.order[pos]);
-  const map = a.order
-    .map(
-      (id, i) =>
-        `<button data-jump="${i}" aria-label="Question ${i + 1}${a.answers[id]?.trim() ? ", answered" : ""}" class="${a.answers[id]?.trim() ? "filled" : ""}" aria-current="${pos === i}">${i + 1}</button>`,
-    )
-    .join("");
+  const meter = `<progress value="${answered(a)}" max="${total}" aria-label="Answered"></progress>`;
   return `<main class="sheet">
-    <div class="bar">${label(subjects[subject])}<button id="reset">Reset</button></div>
-    <progress value="${answered(a)}" max="${total}" aria-label="Answered"></progress>
+    ${compact.matches ? `<div class="bar">${label(subjects[subject])}
+      <button id="map" aria-haspopup="dialog" aria-label="Question ${pos+1} of ${total}, open questions">${pos+1} / ${total} ▾</button></div>
+      ${meter}` : `<div class="bar">${label(subjects[subject])}<button id="reset">Reset</button></div>
+    ${meter}
     <div class="bar"><button id="map" aria-expanded="${showMap}">Questions ${showMap ? "−" : "+"}</button>
       <span>Question ${pos + 1} of ${total}</span></div>
-    ${showMap ? '<div class="map">' + map + "</div>" : ""}
+    ${showMap ? '<div class="map">' + questionGrid(a) + "</div>" : ""}`}
     <section>${prompt(q)}<div class="choices" role="group" aria-labelledby="prompt">${choices(q, a)}</div>
       <div class="${q.choices.length ? "sr-only" : "feedback"}" role="status" tabindex="-1"></div></section>
     <div class="actions"><button id="prev" ${pos === 0 ? "disabled" : ""}>Previous</button>
@@ -447,6 +514,7 @@ root.addEventListener("click", (event) => {
     return;
   }
   if (button.id === "reset") {
+    if (compact.matches) setToolsOpen(false);
     confirmAction("Reset this attempt?", "Reset", fresh);
     return;
   }
@@ -460,6 +528,7 @@ root.addEventListener("click", (event) => {
     return;
   }
   if (button.id === "map") {
+    if (compact.matches) return openNavigator(a, button);
     showMap = !showMap;
   } else {
     showMap = false;
@@ -473,7 +542,7 @@ root.addEventListener("click", (event) => {
     .querySelector<HTMLElement>(
       showMap
         ? "[aria-current=true]"
-        : ".choices input:checked, textarea, .choices input",
+        : compact.matches ? "#map" : ".choices input:checked, textarea, .choices input",
     )
     ?.focus({ preventScroll: true });
 });
