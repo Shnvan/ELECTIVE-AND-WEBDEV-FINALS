@@ -129,6 +129,7 @@ body {
   opacity: .8;
 }
 .art[data-key="reviewer"] img[data-side="left"] {
+  filter: invert(1);
   transform: translateY(-50%) scaleX(-1);
   --inward: to left;
   clip-path: inset(0 0 0 2%);
