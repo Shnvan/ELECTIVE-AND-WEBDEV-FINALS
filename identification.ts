@@ -7,12 +7,13 @@ const edits: Record<string, [prompt: string, answer: string, ...aliases: string[
   "final-5": ["Which PHP comparison operator requires both the value and type to match?", "===", "strict equality", "identity operator"],
   "final-6": ["What is it called when a switch case continues into the next case because break was omitted?", "Fall-through", "fall through", "switch fall-through", "switch fall through"],
   "final-10": ["Which PHP function encodes special HTML characters for display?", "htmlspecialchars()", "htmlspecialchars"],
+  "final-11": ["What type of software lets users define, query and manage a database?", "Database Management System (DBMS)"],
   "final-13": ["What is the process of organizing tables to reduce redundancy and improve data integrity?", "Normalization", "database normalization"],
   "final-15": ["Which SQL join returns only rows that match the join condition in both tables?", "INNER JOIN"],
-  "final-17": ["Which vulnerability occurs when malicious input changes the structure of an SQL query? Spell out SQL in your answer.", "Structured Query Language injection"],
+  "final-17": ["Which vulnerability occurs when malicious input changes the structure of an SQL query?", "Structured Query Language injection", "SQL injection"],
   "final-18": ["What SQL technique prepares a query with placeholders before binding user-supplied values?", "Prepared statements", "prepared statement", "parameterized query", "parameterized queries"],
   "final-20": ["What color does the browser give “Hello!” in the CSS example?", "Orange"],
-  "final-28": ["Which design pattern separates an application into the Model, View and Controller?", "Model-View-Controller", "model view controller", "model, view, controller"],
+  "final-28": ["Which design pattern separates an application into the Model, View and Controller?", "Model-View-Controller (MVC)", "model, view, controller"],
   "final-29": ["What is the {id} placeholder in /students/{id} called?", "Route parameter", "URL parameter", "dynamic URL parameter", "path parameter"],
   "final-30": ["What is a Laravel route with a stable name for URL generation called?", "Named route", "named routes"],
   "final-34": ["What database object does an Eloquent model typically represent?", "Database table", "table", "a database table"],
@@ -37,10 +38,10 @@ const edits: Record<string, [prompt: string, answer: string, ...aliases: string[
   "final-63": ["Which Artisan command links public/storage to storage/app/public?", "php artisan storage:link", "storage:link"],
   "final-64": ["What is the name of the hidden input inserted by Blade's @csrf directive?", "_token"],
   "final-65": ["What Laravel technique uses a hidden field to handle a POST form as a DELETE request?", "Method spoofing", "@method('DELETE')", "HTTP method spoofing"],
-  "final-67": ["Rank these selectors from highest to lowest specificity: class, element, and identifier.", "Identifier, class, element", "identifier > class > element", "identifier selector, class selector, element selector"],
+  "final-67": ["Rank these selectors from highest to lowest specificity: class, element, and identifier (ID).", "Identifier, class, element", "identifier > class > element", "identifier selector, class selector, element selector", "ID, class, element", "ID > class > element"],
   "final-69": ["Which box-sizing value includes padding and border in the declared width?", "border-box", "box-sizing: border-box"],
   "final-70": ["Which flex-direction value stacks items vertically in the usual horizontal writing mode?", "column", "flex-direction: column"],
-  "final-71": ["Which CSS layout system arranges dashboard panels across rows and columns?", "Grid Layout", "Grid", "Cascading Style Sheets Grid Layout"],
+  "final-71": ["Which CSS layout system arranges dashboard panels across rows and columns?", "Grid Layout", "Grid", "CSS Grid", "CSS Grid Layout", "Cascading Style Sheets Grid Layout"],
   "final-72": ["What responsive design strategy starts with small-screen styles and adds rules for larger screens?", "Mobile-first design", "mobile first design", "mobile-first", "mobile first"],
   "final-77": ["Which attack does regenerating the session ID after login help prevent?", "Session fixation", "session fixation attack"],
   "final-80": ["What kind of Laravel middleware modifies the response after the request handler runs?", "After middleware", "after"],
@@ -58,11 +59,11 @@ const edits: Record<string, [prompt: string, answer: string, ...aliases: string[
   "ml-8": ["What deep learning architecture underlies BERT and GPT and models relationships in language?", "Transformer", "Transformers", "Transformer architecture"],
   "ml-11": ["In “Book a room in New York City,” what is the user trying to do?", "Book a room", "booking a room", "book a hotel room", "reserve a room", "room booking"],
   "ml-12": ["What is the named field “city” called when it is filled with the value “New York City”?", "Slot"],
-  "ml-21": ["What is it called when a user asks a digital assistant a spoken question and hears its reply?", "Voice-based interaction", "voice based interaction"],
+  "ml-21": ["What is it called when a user asks a digital assistant a spoken question and hears its reply?", "Voice-based interaction (VBI)"],
   "ml-22": ["Which speech pipeline stage captures audio and reduces background noise before recognition?", "Audio capture and preprocessing", "audio preprocessing", "preprocessing", "noise reduction"],
   "ml-25": ["Which speech recognition process uses language context and probability to select a plausible word sequence?", "Language modeling and decoding", "language modelling and decoding", "language modeling", "language modelling", "decoding"],
-  "ml-26": ["After the speech is decoded, what process interprets its meaning and intent before generating a response?", "Natural Language Understanding"],
-  "ml-27": ["What technology should turn an assistant’s written reply into audible speech?", "Text-to-Speech", "text to speech", "speech synthesis"],
+  "ml-26": ["After the speech is decoded, what process interprets its meaning and intent before generating a response?", "Natural Language Understanding (NLU)"],
+  "ml-27": ["What technology should turn an assistant’s written reply into audible speech?", "Text-to-Speech (TTS)", "speech synthesis"],
   "ml-53": ["What score represents how sure a pose estimator is about a detected keypoint?", "Keypoint confidence score", "keypoint confidence", "confidence score", "confidence"],
   "ml-56": ["What type of gesture is identified by keypoint movement across successive frames?", "Dynamic gesture"],
   "ml-59": ["Which step links a recognized hand raise to advancing a slide?", "Gesture-to-command mapping", "gesture mapping", "gesture command mapping"],
@@ -71,10 +72,19 @@ const edits: Record<string, [prompt: string, answer: string, ...aliases: string[
   "ml-69": ["What is the sum of the rewards collected over a sequence of actions called?", "Cumulative reward", "total reward", "return"],
 };
 
+const abbreviations: Record<string, string> = {
+  "ml-33": "RL",
+};
+
 export function asIdentification(q: Question): Question {
   const [prompt, keyedAnswer, ...aliases] = edits[q.id] ??
     [q.prompt, q.choices["ABCDE".indexOf(q.answer)]];
-  const answer = keyedAnswer.replace(/ \([A-Z]{2,}\)$/, "");
+  const expanded = keyedAnswer.match(/^(.+) \(([A-Z]{2,})\)$/);
+  const answer = expanded?.[1] ?? keyedAnswer;
+  const abbreviation = expanded?.[2] ?? abbreviations[q.id];
+  if (abbreviation) {
+    aliases.push(abbreviation, `${answer} (${abbreviation})`);
+  }
   if (answer.includes("-") && /^[a-z -]+$/i.test(answer)) {
     aliases.push(answer.replaceAll("-", " "));
   }

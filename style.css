@@ -373,41 +373,79 @@ footer,
   color: var(--accent);
 }
 .quiz-source {
-  padding-inline: 0.4vw;
   font-size: clamp(12px, 1.15vw, 16px);
   line-height: 1.4;
   color: var(--muted);
 }
 .finals-options {
   display: grid;
-  gap: 12px;
+  gap: 8px;
+  max-width: 100%;
+  margin: 0;
+}
+.finals-options h2 {
+  margin: 0;
 }
 [data-screen="elective"] .finals-options {
   justify-items: end;
   text-align: right;
 }
 .quiz-formats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-[data-screen="elective"] .quiz-formats {
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: min(100%, 380px);
+  margin-top: 6px;
 }
 .quiz-formats a {
   display: grid;
-  gap: 4px;
-  padding: 8px 12px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 64px;
+  padding: 9px 12px;
   border: 1px solid var(--rule);
   background: var(--paper);
-  font-size: 14px;
+  font-size: clamp(13px, 2.5vw, 15px);
+  font-weight: 600;
+  text-align: left;
 }
-.quiz-formats a:hover {
+.quiz-formats a:is(:hover, :focus-visible) {
   border-color: var(--accent);
 }
-.quiz-formats .detail {
-  padding-inline: 0;
+.quiz-formats .arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 15px;
+  color: var(--accent);
+}
+.quiz-formats .format-status {
+  grid-column: 1;
+  color: var(--muted);
   font-size: 11px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.quiz-formats .count {
+  min-width: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+@media (max-width: 700px) {
+  .menu.modes .finals-options {
+    width: 100%;
+    justify-items: stretch;
+    text-align: left;
+  }
+  .menu.modes {
+    gap: clamp(20px, 4svh, 34px);
+  }
+}
+@media (max-width: 360px) {
+  .quiz-formats a { grid-template-columns: minmax(0, 1fr); }
+  .quiz-formats .arrow { display: none; }
 }
 .count, .entry-number, .bar, .map button {
   font-variant-numeric: tabular-nums;
@@ -954,11 +992,13 @@ article p {
   .option:first-child .title { font-size: 10vw; }
   header, footer { height: 54px; }
 }
-.modes .option .title {
+.modes .option .title,
+.modes .finals-options .title {
   font-size: min(5vw, 13svh);
 }
 @media (orientation: portrait) {
-  .modes .option .title {
+  .modes .option .title,
+  .modes .finals-options .title {
     font-size: 8.1vw;
   }
 }

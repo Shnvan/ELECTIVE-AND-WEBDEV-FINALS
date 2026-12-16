@@ -205,8 +205,8 @@ function menu(home: boolean) {
       <h2 id="finals-title" class="title">Finals Practice Quiz</h2>
       <p class="quiz-source">Based on our professor’s final exam reviewer.</p>
       <div class="quiz-formats">
-        <a href="${multipleChoice.href}">Multiple Choice <span class="detail">${multipleChoice.status}</span></a>
-        <a href="${identification.href}">Identification <span class="detail">${identification.status}</span></a>
+        <a href="${multipleChoice.href}"><span>Multiple Choice</span><span class="format-status">${multipleChoice.status}</span>${arrow}</a>
+        <a href="${identification.href}"><span>Identification</span><span class="format-status">${identification.status}</span>${arrow}</a>
       </div>
     </section>`;
   }
@@ -258,8 +258,7 @@ function prompt(q: Question) {
 function choices(q: Question, attempt: Attempt) {
   const value = attempt.answers[q.id] ?? attempt.drafts?.[q.id] ?? "";
   if (!q.choices.length) {
-    const placeholder = q.aliases ? "Use the full term when applicable" : "Your answer";
-    return `<textarea aria-labelledby="prompt" spellcheck="false" placeholder="${placeholder}" rows="2">${escapeText(value)}</textarea>
+    return `<textarea aria-labelledby="prompt" spellcheck="false" placeholder="Your answer" rows="2">${escapeText(value)}</textarea>
       <button id="check" class="primary" ${value.trim() ? "" : "disabled"}>Check answer</button>`;
   }
   return [...choiceKeys(q, attempt)]
