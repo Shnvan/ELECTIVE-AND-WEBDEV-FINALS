@@ -16,7 +16,7 @@ const quizArt: Record<QuizKey, [string, string]> = {
     new URL("./artwork/quiz.jpg", import.meta.url).href,
   ],
   web: [
-    "https://i.pinimg.com/originals/f7/dd/78/f7dd78bc9f86dedba571bc5bcf3240de.png",
+    "https://i.pinimg.com/736x/af/db/7c/afdb7c82d0f038eb0e54903ba5054db2.jpg",
     "https://i.pinimg.com/736x/d4/d9/7b/d4d97be3a5d151fe4c07bf70af52dc8c.jpg",
   ],
   finals: [
@@ -106,17 +106,50 @@ const star = '<span class="star" aria-hidden="true"></span>';
 const arrow = '<span class="arrow" aria-hidden="true"></span>';
 const label = (text: string) => '<span class="caption">' + text + "</span>";
 
-function header(back: string | null, reading = false) {
+function header(back: string | null, reading = false, attempt?: Attempt) {
   const brand =
     back === null
       ? '<span class="brand">' + star + "BSIT 3–4 <i></i> Finals</span>"
       : `<a class="back" href="#${back}">${arrow} Back</a>`;
-  return `<header>${brand}
+  const controls = `${brand}
     ${reading ? '<button class="reviewer-link" id="export-pdf">Export PDF</button>' : `<a class="reviewer-link" href="#reviewer/${location.hash.slice(1).replace(/[^a-z/]/g, "")}">Reviewer</a>`}
     <button id="theme" aria-label="Switch to ${light ? "dark" : "light"} mode">
       <span class="orb"></span>${light ? "Light" : "Dark"}
-    </button></header>`;
+    </button>`;
+  if (!attempt) return `<header>${controls}</header>`;
+  const started = answered(attempt) > 0 || Object.keys(attempt.drafts ?? {}).length > 0;
+  return `<header class="quiz-header">
+    <button id="quiz-menu" aria-label="Quiz navigation" aria-controls="quiz-tools"
+      aria-expanded="${!started}" ${started ? "" : "hidden"}>
+      <svg width="22" height="6" fill="currentColor" aria-hidden="true">
+        <circle cx="3" cy="3" r="2"/><circle cx="11" cy="3" r="2"/><circle cx="19" cy="3" r="2"/>
+      </svg>
+    </button>
+    <nav id="quiz-tools" aria-label="Quiz tools" ${started ? "inert" : ""}>${controls}</nav>
+  </header>`;
 }
+
+function setToolsOpen(open: boolean) {
+  const toggle = root.querySelector<HTMLButtonElement>("#quiz-menu");
+  const tools = root.querySelector<HTMLElement>("#quiz-tools");
+  if (!toggle || !tools || tools.inert === !open) return;
+  toggle.hidden = false;
+  toggle.setAttribute("aria-expanded", String(open));
+  if (!open && tools.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+  tools.inert = !open;
+}
+
+document.addEventListener("click", event => {
+  const toggle = root.querySelector<HTMLButtonElement>("#quiz-menu");
+  if (!toggle || toggle.hidden) return;
+  const target = event.target as Element;
+  if (toggle.contains(target)) setToolsOpen(toggle.getAttribute("aria-expanded") !== "true");
+  else if (!target.closest("#quiz-tools")) setToolsOpen(false);
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && root.querySelector("#quiz-menu:not([hidden])")) setToolsOpen(false);
+});
 
 function menu(home: boolean) {
   function quizOption(key: QuizKey, name: string) {
@@ -310,7 +343,7 @@ function render() {
         save();
       }
       document.body.dataset.screen = "quiz";
-      root.innerHTML = header(parent) + quiz(state.active);
+      root.innerHTML = header(parent, false, state.active) + quiz(state.active);
       showFeedback(state.active);
     } else if (state.last && page === "review") {
       document.body.dataset.screen = "review";
@@ -359,6 +392,7 @@ root.addEventListener("input", (e) => {
     )
   )
     return;
+  setToolsOpen(false);
   if (target instanceof HTMLTextAreaElement) {
     (a.drafts ??= {})[a.order[a.position]] = target.value;
     root.querySelector<HTMLButtonElement>("#check")!.disabled = !target.value.trim();
@@ -385,7 +419,7 @@ function recordAnswer(a: Attempt, value: string) {
 
 root.addEventListener("click", (event) => {
   const button = (event.target as Element).closest("button");
-  if (!button || button.closest(".reader") || button.id === "export-pdf") return;
+  if (!button || button.closest(".reader") || button.id === "export-pdf" || button.id === "quiz-menu") return;
   if (button.id === "theme") {
     light = !light;
     document.documentElement.classList.toggle("light", light);
