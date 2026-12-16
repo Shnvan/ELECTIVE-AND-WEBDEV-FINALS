@@ -8,6 +8,25 @@ const professorReports: Record<Subject, string> = {
   web: "webdev-final-exam-reviewer.pdf",
 };
 
+// Match code as printed in the handout, including arguments to old().
+const confirmedWebTerms = /\b(?:factories|database schema|composer|normalization|route model binding|gates|orphan record|padding|softdeletes?|post|419(?: Page Expired)?)\b|\$(?:slot|fillable)\b|\.blade\.php\b|\b(?:cursorPaginate\(\)|asset\(\)|old\([^()]*\))/gi;
+
+function appendReviewerText(block: HTMLElement, text: string, subject: Subject) {
+  if (subject !== "web") {
+    block.append(text);
+    return;
+  }
+  let end = 0;
+  for (const match of text.matchAll(confirmedWebTerms)) {
+    const start = match.index;
+    const term = document.createElement("strong");
+    term.textContent = match[0];
+    block.append(text.slice(end, start), term);
+    end = start + match[0].length;
+  }
+  block.append(text.slice(end));
+}
+
 function professorContent(subject: Subject) {
   const content = document.createDocumentFragment();
   for (const blocks of professorReviewers[subject]) {
@@ -34,9 +53,10 @@ function professorContent(subject: Subject) {
       if (kind === "term") {
         const term = document.createElement("strong");
         term.textContent = value;
-        block.append(term, " — " + description);
+        block.append(term);
+        appendReviewerText(block, " — " + description, subject);
       } else {
-        block.textContent = value;
+        appendReviewerText(block, value, subject);
       }
       section.append(block);
     }
