@@ -129,7 +129,8 @@ body {
   opacity: .8;
 }
 .art[data-key="reviewer"] img[data-side="left"] {
-  filter: invert(1);
+  /* Suppress the cloudy midtones while keeping the fine strands of hair. */
+  filter: invert(1) brightness(.78) contrast(1.65) brightness(.86);
   transform: translateY(-50%) scaleX(-1);
   --inward: to left;
   clip-path: inset(0 0 0 2%);
@@ -137,6 +138,14 @@ body {
 .art[data-key="reviewer"] img[data-side] {
   mask-image: linear-gradient(var(--inward), black 52%, transparent 98%),
     linear-gradient(transparent, black 12% 85%, transparent);
+}
+@media (min-width: 1041px) {
+  .art[data-key="reviewer"] img[data-side="left"] {
+    /* The flipped image's bottom-right corner appears at the left screen edge. */
+    mask-image: linear-gradient(to left, black 52%, transparent 98%),
+      linear-gradient(transparent, black 12% 79%, transparent),
+      radial-gradient(ellipse 51% 39% at 100% 94%, transparent 32%, black);
+  }
 }
 [data-screen="review"] {
   --image: url("./artwork/review.jpg");
