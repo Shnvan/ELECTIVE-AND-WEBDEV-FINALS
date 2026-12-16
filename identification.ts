@@ -55,7 +55,7 @@ const edits: Record<string, [prompt: string, answer: string, ...aliases: string[
   "final-89": ["Which method in this code removes the association while leaving both models intact?", "detach()", "detach", "detach(101)"],
   "final-93": ["What is a child record whose foreign key refers to a missing parent called?", "Orphan record", "orphaned record", "orphan"],
   "final-94": ["What value does nullOnDelete() assign to a nullable foreign key after its parent is deleted?", "NULL"],
-  "ml-2": ["What NLP term describes a word like “bank” having more than one possible meaning?", "Ambiguity", "lexical ambiguity"],
+  "ml-2": ["What form of human communication depends on context?", "Natural language"],
   "ml-3": ["What language consists of precisely defined binary instructions executed by a processor?", "Machine language", "machine code"],
   "ml-8": ["What deep learning architecture underlies BERT and GPT and models relationships in language?", "Transformer", "Transformers", "Transformer architecture"],
   "ml-11": ["In “Book a room in New York City,” what is the user trying to do?", "Book a room", "booking a room", "book a hotel room", "reserve a room", "room booking"],
@@ -63,7 +63,6 @@ const edits: Record<string, [prompt: string, answer: string, ...aliases: string[
   "ml-21": ["What is it called when a user asks a digital assistant a spoken question and hears its reply?", "Voice-based interaction (VBI)"],
   "ml-22": ["Which speech pipeline stage captures audio and reduces background noise before recognition?", "Audio capture and preprocessing", "audio preprocessing", "preprocessing", "noise reduction"],
   "ml-25": ["Which speech recognition process uses language context and probability to select a plausible word sequence?", "Language modeling and decoding", "language modelling and decoding", "language modeling", "language modelling", "decoding"],
-  "ml-26": ["After the speech is decoded, what process interprets its meaning and intent before generating a response?", "Natural Language Understanding (NLU)"],
   "ml-27": ["What technology should turn an assistant’s written reply into audible speech?", "Text-to-Speech (TTS)", "speech synthesis"],
   "ml-53": ["What score represents how sure a pose estimator is about a detected keypoint?", "Keypoint confidence score", "keypoint confidence", "confidence score", "confidence"],
   "ml-56": ["What type of gesture is identified by keypoint movement across successive frames?", "Dynamic gesture"],
@@ -117,21 +116,46 @@ const webHints: Record<number, string> = {
   59: "_____ / @empty", 69: "box-sizing", 81: "Laravel 11 middleware aliases", 83: "Gate method", 94: "nullOnDelete()",
 };
 
+// Applied questions retain their own prompts. Show the source example or
+// notation in feedback while still accepting the original short answers.
+const appliedAnswers: Record<string, string> = {
+  "ml-11": "booking a room",
+  "final-6": "fall through",
+  "final-67": "ID > class > element",
+  "final-68": "Content → Padding → Border → Margin",
+  "final-89": "detach(101)",
+  "final-91": "two queries",
+};
+
 function identificationClue(q: FinalsItem, original: string) {
   const n = Number(q.id.split("-")[1]);
   const elective = q.id.startsWith("ml-");
-  if ((elective ? appliedElective : appliedWeb).has(n)) return { prompt: original };
+  if ((elective ? appliedElective : appliedWeb).has(n)) {
+    const expected = elective && n >= 37 && n <= 40 ? q.term : appliedAnswers[q.id];
+    return { prompt: original, expected };
+  }
 
   const text = definition(q);
-  if (elective) return { prompt: text, context: electiveScenarios.has(n) ? original : q.context };
+  // Use the source heading for feedback, excluding pipeline step numbers.
+  if (elective) return {
+    prompt: text, context: electiveScenarios.has(n) ? original : q.context,
+    expected: q.term.replace(/^\d+\.\s*/, ""),
+  };
   const hidden = blanks[n];
   if (hidden && !text.includes(hidden)) throw new Error("Missing identification blank for " + q.id);
-  return { prompt: hidden ? text.replace(hidden, "_____") : text, context: webHints[n] ?? q.context };
+  // Some WebDev prompts ask for just one part of a compound heading.
+  const partial: Record<number, string> = {
+    5: "===", 45: "index", 46: "store", 47: "update", 59: "@forelse", 69: "border-box",
+  };
+  return {
+    prompt: hidden ? text.replace(hidden, "_____") : text, context: webHints[n] ?? q.context,
+    expected: hidden ?? partial[n] ?? q.term,
+  };
 }
 
 const reviewerAliases: Record<string, string[]> = {
   "ml-5": ["STT", "ASR / STT", "Automatic Speech Recognition (ASR / STT)", "Speech-to-Text", "Speech to Text"],
-  "ml-26": ["NLU and response generation", "Natural Language Understanding and response generation"],
+  "ml-26": ["Natural Language Understanding and response generation", "NLU", "Natural Language Understanding", "Natural Language Understanding (NLU)"],
   "ml-29": ["With Me Work (Prosci framework)"],
   "final-19": ["PDO::query()", "PDO::query"],
   "final-30": ["Named routes"],
@@ -139,13 +163,16 @@ const reviewerAliases: Record<string, string[]> = {
   "final-59": ["@forelse / @empty"],
   "final-53": ["Flash messages"],
   "final-66": ["cascade"],
+  "final-68": ["Content > Padding > Border > Margin", "Content -> Padding -> Border -> Margin"],
+  "final-91": ["two", "2 queries"],
 };
 
 export function asIdentification(q: FinalsItem): Question {
   const [original, keyedAnswer, ...aliases] = edits[q.id] ??
     [q.prompt, q.choices["ABCDE".indexOf(q.answer)]];
-  const clue = identificationClue(q, original);
+  const { expected, ...clue } = identificationClue(q, original);
   aliases.push(...(reviewerAliases[q.id] ?? []));
+  if (q.solution && !q.matrix) aliases.push(q.solution);
   const expanded = keyedAnswer.match(/^(.+) \(([A-Z]{2,})\)$/);
   const answer = expanded?.[1] ?? keyedAnswer;
   const abbreviation = expanded?.[2] ?? abbreviations[q.id];
@@ -155,5 +182,10 @@ export function asIdentification(q: FinalsItem): Question {
   if (answer.includes("-") && /^[a-z -]+$/i.test(answer)) {
     aliases.push(answer.replaceAll("-", " "));
   }
-  return { ...q, ...clue, answer, aliases, choices: [] };
+  if (expected && expected !== answer) {
+    aliases.push(answer);
+    const bareFunction = answer.match(/^([\w:@]+)\(\)$/);
+    if (bareFunction) aliases.push(bareFunction[1]);
+  }
+  return { ...q, ...clue, answer: expected ?? answer, aliases, choices: [] };
 }
