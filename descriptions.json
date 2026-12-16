@@ -519,7 +519,7 @@
     },
     "3-9": {
       "term": "Web Routes",
-      "description": "Laravel defines routes for the web interface in routes/web.php. The PDF key lists database/seeders/."
+      "description": "Laravel defines routes for the web interface in routes/web.php."
     },
     "3-10": {
       "term": "Request Entry Point",
