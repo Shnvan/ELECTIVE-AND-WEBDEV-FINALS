@@ -34,9 +34,8 @@ const webSections: Record<string, string> = {
 };
 
 export function studyNote(subject: Subject, q: Question) {
-  const notes: Record<string, { term: string; description: string; example?: string }> = descriptions[subject];
-  const note = notes[q.id];
-  return { ...note, example: note.example ?? q.context ?? q.code };
+  const notes: Record<string, { term: string; description: string }> = descriptions[subject];
+  return notes[q.id];
 }
 
 export function studyGroups(subject: Subject) {

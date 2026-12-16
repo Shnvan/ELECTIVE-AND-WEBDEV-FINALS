@@ -22,12 +22,6 @@ function topicList(subject: Subject) {
       name.textContent = note.term;
       body.textContent = note.description;
       entry.append(index, name, body);
-      const example = note.example;
-      if (example) {
-        const code = document.createElement("pre");
-        code.textContent = example;
-        entry.append(code);
-      }
       group.append(entry);
     }
     list.append(group);

@@ -2,71 +2,71 @@
   "elective": {
     "2-1": {
       "term": "Natural Language vs. Machine Language",
-      "description": "Natural language can be ambiguous. Machine language uses exact instructions in binary code."
+      "description": "Natural language is human communication whose meaning depends on context. Machine language consists of binary instructions a processor executes."
     },
     "2-2": {
       "term": "Ambiguity",
-      "description": "One word or sentence can have multiple meanings, like “bow” as a gesture or the front of a ship."
+      "description": "A word or sentence is ambiguous when it has more than one plausible interpretation."
     },
     "2-3": {
       "term": "Sentiment Analysis",
-      "description": "Machine learning classifies a review as positive, negative or neutral."
+      "description": "An NLP technique that identifies the attitude expressed in text, often as positive, negative or neutral."
     },
     "2-4": {
       "term": "Text-to-Speech (TTS)",
-      "description": "Converts a voice application’s text response back into spoken audio."
+      "description": "Speech synthesis technology that converts written text into spoken words using a computer-generated voice."
     },
     "2-5": {
       "term": "Automatic Speech Recognition (ASR)",
-      "description": "Converts human speech into machine-readable text."
+      "description": "Technology that recognizes spoken words in an audio signal and transcribes them into text."
     },
     "2-6": {
       "term": "Natural Language Understanding (NLU)",
-      "description": "Identifies meaning, intention and context in human language."
+      "description": "The part of NLP that interprets meaning, intent and context in human language."
     },
     "2-7": {
       "term": "Respeaking",
-      "description": "In audiovisual translation, an interpreter repeats speech into ASR software to create live subtitles."
+      "description": "A live subtitling technique in which a speaker repeats or interprets speech for automatic transcription."
     },
     "2-8": {
       "term": "Deep Learning & Transformers",
-      "description": "Models like BERT and GPT process huge volumes of text and capture complex syntactic relationships."
+      "description": "Deep learning uses layers of neural networks. Transformers use attention to relate words to their context."
     },
     "2-9": {
       "term": "Slot",
-      "description": "In a hotel booking, “book a room” is the intent and “New York City” fills the city slot."
+      "description": "A field that stores a specific detail from a request, such as the time or destination needed to carry out an intent."
     },
     "2-10": {
       "term": "Language Modeling & Decoding",
-      "description": "Hospital ASR uses medical context and probability to choose “recognize speech” over “wreck a nice beach.”"
+      "description": "A language model estimates how likely a word sequence is. A speech decoder combines those probabilities with audio evidence to select a transcription."
     },
     "4-1": {
       "term": "Voice User Interface (VUI)",
-      "description": "Voice commands control devices or applications without screens or physical controls."
+      "description": "An interface that lets people control a device or application through spoken commands."
     },
     "4-2": {
-      "term": "Voice Interface Examples",
-      "description": "The quiz lists Siri, Alexa and Google Voice as voice interfaces. Agnes is the exception."
+      "term": "Voice Assistant",
+      "description": "Software that interprets spoken requests and provides information or performs tasks through a voice interface."
     },
     "4-3": {
       "term": "Voice-Based Interaction (VBI)",
-      "description": "Andrea asks Siri for today’s weather and her iPhone responds with the current forecast."
+      "description": "An exchange in which a person speaks to a system and the system responds with speech or an action."
     },
     "4-4": {
       "term": "Application Development",
-      "description": "The process of creating software applications or systems."
+      "description": "The process of designing, building, testing and maintaining software for a user task."
     },
     "4-5": {
       "term": "Text-to-Speech (TTS)",
-      "description": "The voice assistant component that produces a spoken response from text."
+      "description": "Speech synthesis technology that converts written text into spoken words using a computer-generated voice."
     },
     "4-6": {
       "term": "Speech Input",
-      "description": "Users communicate with a computer through spoken words instead of typing."
+      "description": "Spoken input captured by a microphone and converted into a digital signal for processing."
     },
     "4-7": {
       "term": "Speech Recognition Accuracy",
-      "description": "Accents, dialects and speaking speeds can affect recognition of the same command."
+      "description": "A measure of how closely recognized words match the original speech. Accents, speaking speed and noise can affect it."
     },
     "4-8": {
       "term": "Voice Command",
@@ -74,19 +74,19 @@
     },
     "4-9": {
       "term": "Wake Word",
-      "description": "Activates the device so it begins listening for a voice command."
+      "description": "A particular word or phrase that signals a voice assistant to listen for a command."
     },
     "7-1": {
       "term": "Retrieval-Augmented Generation (RAG)",
-      "description": "RAG retrieves relevant information and uses it as context for generating an answer."
+      "description": "A technique that retrieves relevant documents and supplies them as context to a model generating a response."
     },
     "7-2": {
       "term": "With Me Work",
-      "description": "In Prosci’s AI Integration Framework, a student and AI brainstorm and improve an explanation together."
+      "description": "A category in Prosci's AI Integration Framework in which a person and AI collaborate to develop and refine a result."
     },
     "7-3": {
       "term": "Natural Language Processing (NLP)",
-      "description": "The branch of AI that understands and generates human language."
+      "description": "The field of AI that enables computers to analyze, understand and generate human language."
     },
     "7-4": {
       "term": "Artificial General Intelligence (AGI)",
@@ -94,11 +94,11 @@
     },
     "7-5": {
       "term": "Supervised Learning",
-      "description": "Emails labeled “spam” or “not spam” provide known answers for training."
+      "description": "A learning method that uses labeled input-output pairs to predict the correct output for new inputs."
     },
     "7-6": {
-      "term": "Reinforcement Learning",
-      "description": "A game-playing agent learns from actions that earn rewards or penalties."
+      "term": "Reinforcement Learning (RL)",
+      "description": "Learning through trial and error in which an agent uses rewards from its environment to improve its decisions over time."
     },
     "7-7": {
       "term": "Validation Set",
@@ -106,19 +106,19 @@
     },
     "7-8": {
       "term": "Recall",
-      "description": "For the “fail” class, 12 correctly identified students ÷ 20 actual failures gives 60% recall."
+      "description": "The fraction of actual positives the model detects. Recall = true positives / (true positives + false negatives)."
     },
     "7-9": {
       "term": "Precision",
-      "description": "Of 16 students flagged as failing, 12 failed and 4 passed. Precision is 12 ÷ 16 = 75%."
+      "description": "The fraction of predicted positives that are correct. Precision = true positives / (true positives + false positives)."
     },
     "7-10": {
       "term": "Accuracy",
-      "description": "Overall accuracy counts correct predictions. With 12 TP, 76 TN, 4 FP and 8 FN, (12 + 76) ÷ 100 = 88%."
+      "description": "The fraction of predictions that are correct. Accuracy = (true positives + true negatives) / total predictions."
     },
     "6-1": {
       "term": "Human Pose Estimation",
-      "description": "Estimates body-part positions by locating keypoints such as joints."
+      "description": "A computer vision technique that estimates body posture by locating anatomical landmarks in images or video."
     },
     "6-2": {
       "term": "Keypoint Confidence",
@@ -126,7 +126,7 @@
     },
     "6-3": {
       "term": "Body Keypoints",
-      "description": "PoseNet detects landmarks such as wrists and shoulders in an image."
+      "description": "Reference points on the body, such as shoulders and wrists, whose coordinates describe a pose."
     },
     "6-4": {
       "term": "PoseNet Heatmap",
@@ -134,11 +134,11 @@
     },
     "6-5": {
       "term": "Static Gesture",
-      "description": "Holding one hand above the shoulder forms a fixed pose."
+      "description": "A fixed hand or body position recognized by its shape or posture."
     },
     "6-6": {
       "term": "Dynamic Gesture",
-      "description": "Recognition depends on movement over time, such as a hand waving."
+      "description": "A gesture defined by the direction, sequence or timing of movements over time."
     },
     "6-7": {
       "term": "Gesture Vocabulary",
@@ -150,27 +150,27 @@
     },
     "6-9": {
       "term": "Gesture Hold Time",
-      "description": "A 1-second hand-raise hold prevents accidental commands in the presentation application."
+      "description": "The minimum time a pose must be maintained before the system accepts it as a command, reducing accidental triggers."
     },
     "6-10": {
       "term": "Tracking Uncertainty",
-      "description": "The app signals uncertain tracking when it cannot reliably detect required body keypoints."
+      "description": "Low confidence in estimated body positions, often caused by poor lighting, motion blur or hidden keypoints."
     },
     "8-1": {
       "term": "Reinforcement Learning (RL)",
-      "description": "Learning by doing through trial, error and feedback from the environment."
+      "description": "Learning through trial and error in which an agent uses rewards from its environment to improve its decisions over time."
     },
     "8-2": {
       "term": "Agent",
-      "description": "The learner and decision-maker that chooses actions in reinforcement learning."
+      "description": "The decision-maker that observes the environment, chooses actions and learns from rewards."
     },
     "8-3": {
       "term": "Environment",
-      "description": "Everything outside the agent, including rules, obstacles and possible interactions."
+      "description": "The world outside the agent that responds to its actions with new states and rewards."
     },
     "8-4": {
       "term": "State",
-      "description": "A snapshot of the current situation provided by the environment."
+      "description": "A representation of the environment's current situation at a particular time."
     },
     "8-5": {
       "term": "Action Space",
@@ -182,63 +182,63 @@
     },
     "8-7": {
       "term": "Discrete Action Space",
-      "description": "Moving up, down, left or right gives the agent four distinct choices."
+      "description": "A set of distinct, countable actions available to an agent."
     },
     "8-8": {
       "term": "Continuous Action Space",
-      "description": "The agent can choose any steering angle or speed within a range."
+      "description": "A range of possible action values, such as any steering angle within given limits."
     },
     "8-9": {
       "term": "Reward",
-      "description": "A feedback signal that tells the agent how good or bad its last action was."
+      "description": "A numerical signal from the environment that indicates the immediate outcome of an action."
     },
     "8-10": {
       "term": "Cumulative Reward",
-      "description": "The agent’s ultimate goal is to maximize total reward over time, its long-term score."
+      "description": "The sum of rewards an agent collects over a sequence of actions. Maximizing it encourages long-term success."
     },
     "quiz-1": {
       "term": "Voice-Based Interaction (VBI)",
-      "description": "Users interact with technology through spoken language without keyboards or touchscreens."
+      "description": "An exchange in which a person speaks to a system and the system responds with speech or an action."
     },
     "quiz-2": {
       "term": "Audrey",
-      "description": "Bell Labs created Audrey, one of the first voice recognition systems, in 1952."
+      "description": "A speech recognition system developed at Bell Labs in 1952 to recognize spoken digits from zero to nine."
     },
     "quiz-3": {
       "term": "User Research",
-      "description": "The first step in developing a VUI is researching users and their needs."
+      "description": "The study of users' goals, vocabulary and speaking habits to guide the design of a voice interface."
     },
     "quiz-4": {
       "term": "Speech Synthesis",
-      "description": "An AI-generated voice creates artificial speech from written text, as in Alexa and Siri."
+      "description": "The artificial production of human speech, often by converting written text into audio."
     },
     "quiz-5": {
       "term": "VUI Accessibility",
-      "description": "Voice control makes technology accessible without buttons, especially for people with disabilities."
+      "description": "Hands-free access to device functions through speech, especially for users who have difficulty with visual or physical controls."
     },
     "quiz-6": {
       "term": "Speech Input",
-      "description": "A microphone captures human speech and the system converts sound waves into digital signals."
+      "description": "Spoken input captured by a microphone and converted into a digital signal for processing."
     },
     "quiz-7": {
       "term": "Prototyping & Testing",
-      "description": "Test sample dialogues with different accents, dialects, speech patterns and vocabulary."
+      "description": "Building sample voice interactions and testing how well they handle different accents, vocabulary and speech patterns."
     },
     "quiz-8": {
       "term": "Voice User Interface (VUI)",
-      "description": "A voice user interface lets users communicate with a device through speech or spoken commands."
+      "description": "An interface that lets people control a device or application through spoken commands."
     },
     "quiz-9": {
       "term": "Context Management",
-      "description": "The system remembers previous parts of a conversation to interpret follow-up requests."
+      "description": "Tracking information from earlier turns in a conversation to interpret follow-up requests."
     },
     "quiz-10": {
       "term": "IBM Shoebox",
-      "description": "Introduced in 1962, Shoebox could understand 16 English words."
+      "description": "An early speech recognition system introduced in 1962 that could recognize 16 English words."
     },
     "quiz-11": {
       "term": "Intent Recognition",
-      "description": "In “Set an alarm for 6 AM,” the assistant identifies setting an alarm as the user’s intent."
+      "description": "The process of identifying the goal a user wants to accomplish from a spoken or written request."
     },
     "quiz-12": {
       "term": "Semantic Analysis",
@@ -246,19 +246,19 @@
     },
     "quiz-13": {
       "term": "Statistical Translation",
-      "description": "Learns patterns from previously translated documents to predict translations."
+      "description": "A translation method that estimates probable translations from patterns in previously translated text pairs."
     },
     "quiz-14": {
       "term": "Neural Machine Translation (NMT)",
-      "description": "NMT uses neural networks to produce fluent, natural translations."
+      "description": "A translation method that uses neural networks to generate text in another language based on the source sentence and its context."
     },
     "quiz-15": {
       "term": "Text-to-Speech (TTS)",
-      "description": "Converts written text into spoken words using a computer-generated voice."
+      "description": "Speech synthesis technology that converts written text into spoken words using a computer-generated voice."
     },
     "quiz-16": {
-      "term": "Machine Translation Types",
-      "description": "The four types are rule-based, neural machine, statistical and LLM-based translation."
+      "term": "Machine Translation",
+      "description": "Automatic conversion of text between languages using rules, statistical models, neural networks or large language models."
     },
     "quiz-17": {
       "term": "Natural Language Application",
@@ -266,11 +266,11 @@
     },
     "quiz-18": {
       "term": "Response Generation",
-      "description": "After processing a user’s question, a chatbot creates and displays an appropriate answer."
+      "description": "The process of turning an interpreted request and relevant information into a natural-language reply."
     },
     "quiz-19": {
       "term": "Natural Language Processing (NLP)",
-      "description": "A field of computer science and AI that enables computers to understand and communicate using human language."
+      "description": "The field of AI that enables computers to analyze, understand and generate human language."
     },
     "quiz-20": {
       "term": "Rule-Based Translation",
@@ -278,59 +278,59 @@
     },
     "quiz-21": {
       "term": "Machine Learning Models",
-      "description": "Modeling in machine learning finds patterns in data to make predictions."
+      "description": "A machine learning model is a mathematical representation of patterns learned from data to make predictions or decisions."
     },
     "quiz-22": {
       "term": "Overfitting",
-      "description": "An overfit model memorizes training data but performs poorly on new data."
+      "description": "Learning training details or noise so closely that performance suffers on unseen data."
     },
     "quiz-23": {
       "term": "Structured Data",
-      "description": "Spreadsheets and student records organize data into rows and columns."
+      "description": "Data organized according to a predefined schema, usually in rows of records and columns of named fields."
     },
     "quiz-24": {
       "term": "Dataset Bias",
-      "description": "Training mostly on students with high attendance and good grades misrepresents the entire student population."
+      "description": "A systematic distortion in the data that misrepresents the population or conditions a model will encounter."
     },
     "quiz-25": {
       "term": "Model Training",
-      "description": "An iterative optimization process uses preprocessed data to update the model’s internal weights."
+      "description": "The iterative process of adjusting model parameters to reduce prediction error on training data."
     },
     "quiz-26": {
       "term": "Supervised Learning",
-      "description": "Labeled data pairs every input with its correct answer."
+      "description": "A learning method that uses labeled input-output pairs to predict the correct output for new inputs."
     },
     "quiz-27": {
       "term": "Accuracy",
-      "description": "The proportion of all predictions that are correct, including true positives and true negatives."
+      "description": "The fraction of predictions that are correct. Accuracy = (true positives + true negatives) / total predictions."
     },
     "quiz-28": {
       "term": "Recall",
-      "description": "True positives divided by all actual positive instances, including those the model missed."
+      "description": "The fraction of actual positives the model detects. Recall = true positives / (true positives + false negatives)."
     },
     "quiz-29": {
       "term": "Problem Definition",
-      "description": "The applied machine learning workflow starts by identifying business objectives and success metrics (KPIs)."
+      "description": "The step that translates a real-world objective into a learning task with measurable success criteria."
     },
     "quiz-30": {
       "term": "Exploratory Analysis & Feature Engineering",
-      "description": "Stage 3 of the workflow covers exploratory data analysis (EDA) and feature engineering."
+      "description": "Exploratory data analysis (EDA) uncovers patterns and anomalies. Feature engineering turns raw data into useful model inputs."
     },
     "quiz-31": {
       "term": "PoseNet Keypoints",
-      "description": "PoseNet detects 17 distinct anatomical keypoints on each person in single- or multi-person images."
+      "description": "The 17 anatomical landmarks PoseNet estimates for each person, each with coordinates and a confidence score."
     },
     "quiz-32": {
-      "term": "Static Gestures",
-      "description": "Holding a fixed “thumbs-up” or “stop” hand position for a specific duration forms a static posture."
+      "term": "Static Gesture",
+      "description": "A fixed hand or body position recognized by its shape or posture."
     },
     "quiz-33": {
       "term": "Pose Estimation & Motion Tracking",
-      "description": "Filming a moving human requires both locating body keypoints and tracking their movement across video frames."
+      "description": "Pose estimation locates body keypoints in each frame. Motion tracking follows their changing positions across frames."
     },
     "quiz-34": {
       "term": "PoseNet",
-      "description": "A computer vision tool that identifies keypoints in a human pose or figure."
+      "description": "A pose estimation model that locates 17 body keypoints per person in an image or video frame."
     },
     "quiz-35": {
       "term": "Application vs. Data Integration",
@@ -338,63 +338,63 @@
     },
     "quiz-36": {
       "term": "Point-to-Point Integration",
-      "description": "Direct connections start simple but can become tangled “spaghetti” architecture as more applications connect."
+      "description": "An integration pattern in which applications connect directly in pairs. Each additional connection must be maintained separately."
     },
     "quiz-37": {
       "term": "Sensor-Based Recognition",
-      "description": "Wearable devices use inertial measurement units (IMUs) or surface electromyography (SEMG) sensors to recognize human movement and gestures."
+      "description": "Gesture recognition using sensor measurements such as motion from an inertial measurement unit or electrical activity from muscles."
     },
     "quiz-38": {
       "term": "Fine-Grained Movements",
-      "description": "Precise micro-gestures include finger placements, wrist rotations and subtle facial or lip movements."
+      "description": "Small, precise movements such as changes in finger position, wrist rotation or facial expression."
     },
     "quiz-39": {
-      "term": "Gesture Commands",
-      "description": "Application integration converts a predefined gesture into a presentation command, such as advancing a slide."
+      "term": "Gesture Mapping",
+      "description": "An association between a recognized gesture and the application action it triggers."
     },
     "quiz-40": {
       "term": "Motion Tracking",
-      "description": "A fitness application tracks body movements across multiple video frames to analyze changes in exercise form."
+      "description": "The process of following changes in the position of a person, body part or object across successive video frames."
     },
     "quiz-41": {
       "term": "Reinforcement Learning vs. Agents",
-      "description": "Reinforcement learning uses trial and error. An intelligent agent observes its surroundings, makes decisions and acts."
+      "description": "Reinforcement learning is a method of learning from rewards. The agent is the decision-maker that uses the method."
     },
     "quiz-42": {
-      "term": "Environment Characteristics",
-      "description": "“Dynamite Intersection” is the quiz’s exception among characteristics of a reinforcement learning environment."
+      "term": "Environment Dynamics",
+      "description": "The rules that determine how an agent's actions affect the next state and the reward it receives."
     },
     "quiz-43": {
       "term": "Agent",
-      "description": "The learner or decision-maker that observes its environment and takes actions."
+      "description": "The decision-maker that observes the environment, chooses actions and learns from rewards."
     },
     "quiz-44": {
       "term": "Reward",
-      "description": "Feedback the environment gives an agent after an action."
+      "description": "A numerical signal from the environment that indicates the immediate outcome of an action."
     },
     "quiz-45": {
       "term": "Model-Based Learning",
-      "description": "The agent constructs an internal representation of how its environment works."
+      "description": "A method in which an agent uses a model of the environment to predict outcomes and plan actions."
     },
     "quiz-46": {
       "term": "Reinforcement Learning Techniques",
-      "description": "“Sahara” is the quiz’s exception among reinforcement learning techniques."
+      "description": "Methods for learning how to choose actions from rewards, including Q-learning, SARSA, deep Q-networks and policy gradients."
     },
     "quiz-47": {
       "term": "Data Requirements",
-      "description": "Reinforcement learning can be data-intensive because trial and error requires many interactions."
+      "description": "The amount of experience an agent needs to learn an effective strategy, often measured in interactions with its environment."
     },
     "quiz-48": {
       "term": "Model-Free Learning",
-      "description": "The agent learns from experience without building an explicit model of the environment."
+      "description": "A method in which an agent learns action values or a policy directly from experience without modeling the environment."
     },
     "quiz-49": {
       "term": "Feedback",
-      "description": "During “Receive Feedback,” the environment changes state and gives the agent a reward."
+      "description": "Information returned after an action, including a reward and an observation of the next state."
     },
     "quiz-50": {
       "term": "Environment",
-      "description": "The world or system where an AI agent interacts, makes decisions and learns."
+      "description": "The world outside the agent that responds to its actions with new states and rewards."
     }
   },
   "web": {
@@ -404,19 +404,19 @@
     },
     "5-2": {
       "term": "$_GET",
-      "description": "PHP’s superglobal for retrieving data sent through the GET query string."
+      "description": "A PHP superglobal array containing the parameters in the URL query string."
     },
     "5-3": {
       "term": "GET Query String",
-      "description": "A GET form with name=\"search\" and input “laptop” produces website.com/search.php?search=laptop."
+      "description": "The part of a URL after the question mark. A GET form encodes its named inputs there as key-value pairs."
     },
     "5-4": {
       "term": "Exception",
-      "description": "An unexpected problem that occurs while a PHP script is running."
+      "description": "An object thrown during execution to signal a problem that a matching catch block can handle."
     },
     "5-5": {
       "term": "$_POST",
-      "description": "Accesses form data submitted through the POST method."
+      "description": "A PHP superglobal array containing form fields submitted in the body of a standard HTTP POST form."
     },
     "5-6": {
       "term": "PHP Class",
@@ -424,23 +424,23 @@
     },
     "5-7": {
       "term": "Namespaces",
-      "description": "Organize PHP code and make related classes easier to autoload."
+      "description": "Named scopes that group related PHP classes, functions and constants and prevent naming conflicts."
     },
     "5-8": {
-      "term": "Conditional Output",
-      "description": "With $grade = 85, the elseif condition $grade >= 80 prints “Very Good.”"
+      "term": "Conditional Branching",
+      "description": "An if/elseif/else chain runs the first branch whose condition is true, or the optional else branch if none match."
     },
     "5-9": {
       "term": "Function Return Value",
-      "description": "The function calculate(5, 3) returns (5 + 3) × 2, so the output is 16."
+      "description": "The value a function sends back to its caller when a return statement ends execution."
     },
     "5-10": {
       "term": "Nested Array Indexing",
-      "description": "For Joben’s grades [85, 90, 88], $student[\"grades\"][2] outputs the third value, 88."
+      "description": "Accessing a value inside an array within another array by following successive keys or indexes."
     },
     "1-1": {
       "term": "Primary Key",
-      "description": "Uniquely identifies each record in a database table."
+      "description": "A column or combination of columns that uniquely identifies each row and cannot contain null values."
     },
     "1-2": {
       "term": "One-to-Many (1:M)",
@@ -448,11 +448,11 @@
     },
     "1-3": {
       "term": "Second Normal Form (2NF)",
-      "description": "Removes partial dependencies on part of a composite key."
+      "description": "A table is in 2NF when it is in first normal form and every non-key attribute depends on each candidate key in full."
     },
     "1-4": {
       "term": "Soft Delete",
-      "description": "A soft delete allows deleted data to be restored. A hard delete removes the record."
+      "description": "A deletion method that marks a row as deleted while retaining its data for possible restoration."
     },
     "1-5": {
       "term": "Durability",
@@ -472,18 +472,15 @@
     },
     "QUERYING-1": {
       "term": "DELETE",
-      "description": "Deletes the student whose student_id is 3.",
-      "example": "DELETE FROM students WHERE student_id = 3;"
+      "description": "An SQL statement that removes rows from a table. A WHERE clause limits which rows are removed."
     },
     "QUERYING-2": {
       "term": "SELECT",
-      "description": "Displays all records and columns from the students table.",
-      "example": "SELECT * FROM students;"
+      "description": "An SQL statement that retrieves data. SELECT * returns all columns of the matching rows."
     },
     "QUERYING-3": {
       "term": "UPDATE",
-      "description": "Changes the email of student ID 1 to nyra26@example.com.",
-      "example": "UPDATE students SET email = 'nyra26@example.com' WHERE student_id = 1;"
+      "description": "An SQL statement that changes existing rows. SET specifies new values and WHERE limits the rows affected."
     },
     "3-1": {
       "term": "Composer",
@@ -499,7 +496,7 @@
     },
     "3-4": {
       "term": "app/",
-      "description": "The Laravel folder containing Controllers under Http and the Models directory."
+      "description": "The directory for core application code, including models, HTTP controllers and service providers."
     },
     "3-5": {
       "term": ".env",
@@ -518,37 +515,36 @@
       "description": "Starts Laravel’s local development server."
     },
     "3-9": {
-      "term": "Web Routes",
-      "description": "Laravel defines routes for the web interface in routes/web.php."
+      "term": "routes/web.php",
+      "description": "The Laravel file that maps web requests to handlers, normally using session and CSRF middleware."
     },
     "3-10": {
-      "term": "Request Entry Point",
-      "description": "A request enters Laravel through public/index.php. The PDF key says the controller runs first."
+      "term": "public/index.php",
+      "description": "The entry point for web requests. It loads the autoloader and starts Laravel before routing the request to a handler."
     },
     "4-1": {
       "term": "Model-View-Controller (MVC)",
-      "description": "A software design pattern that divides an application into three components with separate responsibilities."
+      "description": "An architecture that separates data and business logic (Model), presentation (View) and request handling (Controller)."
     },
     "4-2": {
       "term": "Route",
-      "description": "Matches HTTP methods to URL patterns and captures dynamic values through route parameters."
+      "description": "A rule that maps an HTTP method and URL pattern to a function or controller action."
     },
     "4-3": {
       "term": "Controller",
-      "description": "Receives requests, obtains data from the Model and returns the appropriate response."
+      "description": "The MVC component that handles a request, coordinates model operations and returns a response."
     },
     "4-4": {
       "term": "String Response",
-      "description": "The example GET route for / returns the string “Hello World” directly.",
-      "example": "Route::get('/', function () {\n    return 'Hello World';\n});"
+      "description": "A response Laravel creates when a route or controller returns a string as the HTTP response body."
     },
     "4-5": {
       "term": "$request->only()",
-      "description": "$request->only(['name', 'email']) retrieves only the selected input fields."
+      "description": "A request method that returns an array containing only the requested input fields that are present."
     },
     "4-6": {
       "term": "Named Route",
-      "description": "Explicitly assigning a route a name lets links refer to it without a fixed URL."
+      "description": "A route with a unique name used to generate URLs and redirects independently of the underlying path."
     },
     "4-7": {
       "term": "$request->method()",
@@ -560,43 +556,43 @@
     },
     "4-9": {
       "term": "index()",
-      "description": "Visiting /students with GET calls the resource controller’s index() method."
+      "description": "The resource controller method that handles a GET request for a collection and returns a list of resources."
     },
     "4-10": {
-      "term": "Student Listing",
-      "description": "The /students resource route displays all three students, Agnes, Caelus and Stelle."
+      "term": "Resource Index",
+      "description": "The collection endpoint of a resource. A GET request calls index() to retrieve and display the collection."
     },
     "7-1": {
       "term": "CRUD",
       "description": "Create, Read, Update and Delete are the four basic data operations in a web application."
     },
     "7-2": {
-      "term": "Resource Routing",
-      "description": "Route::resource('students', StudentController::class) generates seven RESTful routes linked to the controller."
+      "term": "Route::resource()",
+      "description": "A Laravel method that registers seven standard resource routes for listing, creating, storing, showing, editing, updating and deleting records."
     },
     "7-3": {
       "term": "store()",
-      "description": "Handles submitted registration form data and saves the new student account."
+      "description": "The resource controller method that handles a POST request to save a new record."
     },
     "7-4": {
       "term": "Route Model Binding",
-      "description": "Automatically retrieves a student record by ID or returns a 404 error if it is missing."
+      "description": "Laravel's automatic conversion of a route parameter into a model instance. A missing record normally produces a 404 response."
     },
     "7-5": {
       "term": "@method('PUT')",
-      "description": "In a Blade form, @method('PUT') tells Laravel to treat the submission as an update request."
+      "description": "A Blade directive that adds a hidden _method field so Laravel handles a POST form as a PUT request."
     },
     "7-6": {
       "term": "SoftDeletes",
       "description": "Marks a record as deleted with a deleted_at timestamp so the data can be restored."
     },
     "7-7": {
-      "term": "Form Requests",
-      "description": "A class such as StoreStudentRequest separates validation and authorization logic from the controller."
+      "term": "Form Request",
+      "description": "A Laravel request class that groups authorization and validation rules and checks input before the controller action runs."
     },
     "7-8": {
       "term": "Flash Messages",
-      "description": "“Student created successfully!” is a temporary message shown after adding a student."
+      "description": "Temporary session messages available during the next request, often used for feedback after a redirect."
     },
     "7-9": {
       "term": "when()",
@@ -604,11 +600,11 @@
     },
     "7-10": {
       "term": "withQueryString()",
-      "description": "Preserves search and filter settings on page 2 and later pagination links."
+      "description": "A paginator method that appends the current query string to page links to preserve filters and search terms."
     },
     "8-1": {
       "term": "Blade",
-      "description": "Laravel’s templating engine for creating views."
+      "description": "Laravel's templating engine for combining HTML, dynamic data and directives into views."
     },
     "8-2": {
       "term": ".blade.php",
@@ -616,7 +612,7 @@
     },
     "8-3": {
       "term": "Escaped Output",
-      "description": "Blade’s {{ $name }} syntax displays a user’s name with HTML escaping."
+      "description": "Blade's double braces {{ }} escape HTML characters so the browser displays the value as text."
     },
     "8-4": {
       "term": "@forelse",
@@ -640,7 +636,7 @@
     },
     "8-9": {
       "term": "@vite",
-      "description": "Loads CSS and JavaScript entry points through Laravel’s Vite integration."
+      "description": "A Blade directive that includes CSS and JavaScript entry points from the Vite development server or production build."
     },
     "8-10": {
       "term": "npm run build",
@@ -648,15 +644,15 @@
     },
     "9-1": {
       "term": "CSS Specificity",
-      "description": "From highest to lowest specificity, the order is inline style, ID selector, class selector, element selector."
+      "description": "The weight CSS assigns to competing selectors. Within the same cascade priority, an ID outweighs a class and a class outweighs an element."
     },
     "9-2": {
       "term": "ID Selector",
-      "description": "The “Hello!” paragraph appears orange because #note overrides green .highlight and blue p."
+      "description": "A CSS selector prefixed with # that matches an element by its id attribute and has higher specificity than a class selector."
     },
     "9-3": {
       "term": "CSS Box Model",
-      "description": "From innermost to outermost, the layers are content, padding, border and margin."
+      "description": "The model that represents an element as a content area surrounded by padding, a border and an outer margin."
     },
     "9-4": {
       "term": "box-sizing: border-box",
@@ -672,7 +668,7 @@
     },
     "9-7": {
       "term": "CSS Grid",
-      "description": "A two-dimensional layout system for whole pages, photo galleries and dashboards."
+      "description": "A two-dimensional CSS layout system that arranges elements in rows and columns."
     },
     "9-8": {
       "term": "Mobile-First Design",
@@ -680,11 +676,11 @@
     },
     "9-9": {
       "term": "Tailwind CSS vs. Bootstrap",
-      "description": "Tailwind combines utility classes like flex and p-4. Bootstrap 5 provides ready-made components."
+      "description": "Tailwind CSS provides utility classes for individual styles. Bootstrap provides predesigned components and layout utilities."
     },
     "9-10": {
       "term": "Grid & Flexbox",
-      "description": "Use CSS Grid for the overall page layout and Flexbox inside individual grid cells."
+      "description": "Grid aligns items across rows and columns. Flexbox distributes items along one main axis. A grid cell can itself be a flex container."
     },
     "10-1": {
       "term": "Authentication vs. Authorization",
@@ -708,7 +704,7 @@
     },
     "10-6": {
       "term": "Middleware Aliases",
-      "description": "Laravel 11 registers custom HTTP middleware aliases in bootstrap/app.php with $middleware->alias()."
+      "description": "Short names for middleware classes that routes can reference. Laravel 11 registers them in bootstrap/app.php with $middleware->alias()."
     },
     "10-7": {
       "term": "Gates",
@@ -719,24 +715,24 @@
       "description": "An authorization hook that can grant a Super Admin access before other checks run."
     },
     "10-9": {
-      "term": "Policy Generation",
-      "description": "php artisan make:policy PostPolicy generates a Policy class for authorizing actions on an Eloquent model."
+      "term": "php artisan make:policy",
+      "description": "The Artisan command that generates a policy class for organizing authorization rules around a resource or model."
     },
     "10-10": {
       "term": "Pivot Table",
-      "description": "A many-to-many junction table joins users and roles in role-based access control (RBAC)."
+      "description": "An intermediate table that connects two tables in a many-to-many relationship by storing pairs of foreign keys."
     },
     "11-1": {
       "term": "One-to-One Foreign Key",
-      "description": "In a one-to-one migration, the profiles table holds the user_id foreign key."
+      "description": "A foreign key on the dependent table with a unique constraint so each parent can have at most one related row."
     },
     "11-2": {
       "term": "One-to-Many Foreign Key",
-      "description": "The students table omits unique() on department_id because multiple students can share a department."
+      "description": "A foreign key on the child table that can repeat so several rows can refer to the same parent."
     },
     "11-3": {
       "term": "hasMany()",
-      "description": "The parent Department model uses hasMany(Student::class) to retrieve all its students."
+      "description": "An Eloquent method on a parent model that defines a one-to-many relationship with its child records."
     },
     "11-4": {
       "term": "Junction Table",
@@ -744,19 +740,19 @@
     },
     "11-5": {
       "term": "detach()",
-      "description": "$student->courses()->detach(101) removes the student’s enrollment in Course 101 while keeping both records."
+      "description": "A many-to-many relationship method that removes pivot table links while keeping both related records."
     },
     "11-6": {
       "term": "Pivot Attributes",
-      "description": "While iterating through $student->courses, use $course->pivot->enrolled_at to read the extra pivot column."
+      "description": "Additional columns describing a many-to-many association. Eloquent exposes selected columns through the related model's pivot property."
     },
     "11-7": {
       "term": "Eager Loading",
-      "description": "Student::with('department')->get() runs two queries for 100 students, one for students and one for departments."
+      "description": "Loading related records in batches with with() as part of the original query plan to avoid a separate query for each parent."
     },
     "11-8": {
       "term": "Lazy Eager Loading",
-      "description": "After retrieving the parent collection, $students->load('department') fetches related departments in one query."
+      "description": "Loading a relationship in a batch with load() after the parent models have already been retrieved."
     },
     "11-9": {
       "term": "Orphan Record",
@@ -776,11 +772,11 @@
     },
     "quiz-3": {
       "term": "Reusable Functions",
-      "description": "A function lets several parts of a program repeat the same task with different inputs."
+      "description": "A named block of code that can be called repeatedly with different arguments to perform a task."
     },
     "quiz-4": {
       "term": "PHP Arrays",
-      "description": "Values can be added, updated, removed or accessed by numeric index or named key."
+      "description": "Ordered collections that associate integer or string keys with values."
     },
     "quiz-5": {
       "term": "PHP Tags",
@@ -788,7 +784,7 @@
     },
     "quiz-6": {
       "term": "Session",
-      "description": "A unique session ID lets a website access user data across multiple pages until the session ends."
+      "description": "A mechanism for preserving user data across HTTP requests by associating it with a session identifier."
     },
     "quiz-7": {
       "term": "Input Handling",
@@ -796,7 +792,7 @@
     },
     "quiz-8": {
       "term": "PHP Case Sensitivity",
-      "description": "The case-sensitive claim is false. PHP keywords like if, else and echo, class names and function names ignore case."
+      "description": "PHP distinguishes uppercase and lowercase letters in variable names. Keywords, class names and function names are case-insensitive."
     },
     "quiz-9": {
       "term": "Personal Home Page",
@@ -804,19 +800,19 @@
     },
     "quiz-10": {
       "term": "POST",
-      "description": "A login form sends the username and password in the request body, keeping credentials out of the URL."
+      "description": "An HTTP method that sends data in the request body, commonly used to submit forms and create records."
     },
     "quiz-11": {
       "term": "Laravel Project Creation",
-      "description": "The two ways to create a Laravel app in the course use the Laravel installer or Composer."
+      "description": "Creating a new Laravel application from its project template using the Laravel installer or Composer's create-project command."
     },
     "quiz-12": {
       "term": "APP_DEBUG",
-      "description": "Setting APP_DEBUG=true in production is unsafe. Use APP_DEBUG=false in the .env file."
+      "description": "An environment setting that controls detailed error output. It should be disabled in production to protect sensitive information."
     },
     "quiz-13": {
       "term": "Artisan",
-      "description": "Laravel’s command-line tool simplifies repetitive tasks and automates development workflows."
+      "description": "Laravel’s command-line tool for running and automating development tasks."
     },
     "quiz-14": {
       "term": "composer update",
@@ -828,27 +824,27 @@
     },
     "quiz-16": {
       "term": "Laravel Installation",
-      "description": "“Install” belongs to project setup and falls outside the Laravel request lifecycle."
+      "description": "The setup process that creates the application files, installs dependencies and prepares the local environment."
     },
     "quiz-17": {
       "term": "php artisan serve",
-      "description": "Runs a local development server for testing the Laravel app."
+      "description": "Starts Laravel’s local development server."
     },
     "quiz-18": {
       "term": "Composer",
-      "description": "PHP’s command-line dependency manager for Laravel and third-party packages."
+      "description": "Manages PHP dependencies and packages in a Laravel project."
     },
     "quiz-19": {
       "term": "Response Delivery",
-      "description": "In the Laravel request-response cycle, the Send stage delivers the response to the client."
+      "description": "The stage when the server sends the HTTP status, headers and response body to the client."
     },
     "quiz-20": {
       "term": "Service Providers",
-      "description": "The app/Providers folder contains service providers that bootstrap the application’s services."
+      "description": "Laravel classes that register dependencies and initialize application services during startup."
     },
     "quiz-21": {
       "term": "routes/web.php",
-      "description": "The standard file path for defining Laravel web routes."
+      "description": "The Laravel file that maps web requests to handlers, normally using session and CSRF middleware."
     },
     "quiz-22": {
       "term": "filled()",
@@ -856,47 +852,47 @@
     },
     "quiz-23": {
       "term": "Response",
-      "description": "“Send Response” ends Laravel’s MVC flow by returning the processed result to the user."
+      "description": "An HTTP message containing a status code, headers and an optional body that a server returns to a client."
     },
     "quiz-24": {
       "term": "View Response",
-      "description": "The statement return view('Blade.index') renders a Blade view as an HTTP response."
+      "description": "An HTTP response containing HTML rendered from a view template and the data supplied to it."
     },
     "quiz-25": {
       "term": "Model-View-Controller (MVC)",
-      "description": "MVC stands for Model, View and Controller in Laravel."
+      "description": "An architecture that separates data and business logic (Model), presentation (View) and request handling (Controller)."
     },
     "quiz-26": {
       "term": "Blade",
-      "description": "Laravel uses this templating engine to render views."
+      "description": "Laravel's templating engine for combining HTML, dynamic data and directives into views."
     },
     "quiz-27": {
-      "term": "Named Routes",
-      "description": "A name like students.index lets the URI path change without updating links or redirects."
+      "term": "Named Route",
+      "description": "A route with a unique name used to generate URLs and redirects independently of the underlying path."
     },
     "quiz-28": {
       "term": "HTTP Redirect",
-      "description": "Redirecting to the registration page with a success message is an HTTP response."
+      "description": "An HTTP response that directs the client to request another URL using a redirect status and a Location header."
     },
     "quiz-29": {
       "term": "create()",
-      "description": "The controller method that displays the student registration form at /students/create."
+      "description": "The resource controller method that displays a form for creating a new record."
     },
     "quiz-30": {
       "term": "MVC & Request Flow",
-      "description": "MVC organizes application components. The request-response flow describes how a user action is processed."
+      "description": "MVC separates application responsibilities. Request flow describes how a request passes through routing and a handler to produce a response."
     },
     "quiz-31": {
       "term": "Blade",
-      "description": "Laravel’s templating engine combines HTML with Blade directives and dynamic data."
+      "description": "Laravel's templating engine for combining HTML, dynamic data and directives into views."
     },
     "quiz-32": {
       "term": "Escaped Output",
-      "description": "The Blade syntax {{ $name }} displays escaped output."
+      "description": "Blade's double braces {{ }} escape HTML characters so the browser displays the value as text."
     },
     "quiz-33": {
       "term": "@forelse",
-      "description": "The @forelse directive can display an alternative message through @empty when a collection is empty."
+      "description": "A Blade loop with a built-in @empty case for an empty collection."
     },
     "quiz-34": {
       "term": "Blade Layout",
@@ -908,23 +904,23 @@
     },
     "quiz-36": {
       "term": "$slot",
-      "description": "A Blade component’s $slot variable receives the content inside its tags."
+      "description": "Holds content placed between a Blade component’s opening and closing tags."
     },
     "quiz-37": {
       "term": "@method('PUT')",
-      "description": "Method spoofing lets an HTML form submit a PUT request through POST."
+      "description": "A Blade directive that adds a hidden _method field so Laravel handles a POST form as a PUT request."
     },
     "quiz-38": {
       "term": "Method Spoofing",
-      "description": "HTML forms lack native PUT, PATCH and DELETE support. Laravel uses method spoofing for those methods."
+      "description": "A hidden _method field tells Laravel to interpret a POST form as a PUT, PATCH or DELETE request."
     },
     "quiz-39": {
       "term": "$request->validate()",
-      "description": "Checks submitted form data against Laravel validation rules."
+      "description": "A method that checks request data against rules and returns validated input or raises a validation exception."
     },
     "quiz-40": {
       "term": "@vite",
-      "description": "The @vite directive loads frontend assets. The claim that it replaces Laravel’s validation system is false."
+      "description": "A Blade directive that includes CSS and JavaScript entry points from the Vite development server or production build."
     },
     "quiz-41": {
       "term": "Database Migrations",
@@ -948,7 +944,7 @@
     },
     "quiz-46": {
       "term": "Query Builder vs. Eloquent",
-      "description": "Query Builder returns standard objects. Eloquent ORM returns model instances."
+      "description": "Query Builder constructs database queries and normally returns plain objects for rows. Eloquent maps rows to model instances."
     },
     "quiz-47": {
       "term": "N+1 Query Problem",
@@ -964,19 +960,19 @@
     },
     "quiz-50": {
       "term": "cursorPaginate()",
-      "description": "Uses a cursor or pointer to locate the next page without offset-based pagination."
+      "description": "A pagination method that uses ordered column values as a cursor to fetch adjacent records without a row offset."
     },
     "quiz-51": {
       "term": "Edit Route",
-      "description": "GET /items/{item}/edit displays a form pre-filled with the existing record’s data."
+      "description": "A GET route that calls edit() to display a form populated with an existing record's data."
     },
     "quiz-52": {
       "term": "Safe Deletion",
-      "description": "A plain HTML link using GET for a delete action can trigger accidental or cross-site deletions."
+      "description": "A state-changing operation that uses a DELETE request with authorization and CSRF protection for web forms."
     },
     "quiz-53": {
       "term": "Implicit Route Model Binding",
-      "description": "A {student} route parameter and Student $student type hint fetch the matching row or return a 404 error."
+      "description": "Laravel resolves a type-hinted model from a matching route parameter name and returns a 404 response if no record matches."
     },
     "quiz-54": {
       "term": "Thin Controller",
@@ -984,19 +980,19 @@
     },
     "quiz-55": {
       "term": "Form Request Validation",
-      "description": "When validation fails in a FormRequest class, Laravel redirects back with errors and old input."
+      "description": "Validation performed by a dedicated request class before a controller runs. Failed web forms redirect back with errors and prior input."
     },
     "quiz-56": {
-      "term": "Unique Rule Exclusion",
-      "description": "Rule::unique('students')->ignore($id) excludes the current record to avoid false duplicate errors during an update."
+      "term": "Rule::unique()->ignore()",
+      "description": "Excludes the record being updated from a uniqueness check so its unchanged value can pass validation."
     },
     "quiz-57": {
       "term": "$request->validated()",
-      "description": "Passes only validated fields for persistence when creating or updating a model."
+      "description": "A Form Request method that returns the input data that passed validation."
     },
     "quiz-58": {
       "term": "Post/Redirect/Get",
-      "description": "Redirecting after a POST store request prevents duplicate records when the user refreshes the page."
+      "description": "A pattern that redirects a successful POST to a GET page so refreshing the page does not repeat the submission."
     },
     "quiz-59": {
       "term": "Flash Message Lifetime",
@@ -1004,7 +1000,7 @@
     },
     "quiz-60": {
       "term": "Pagination",
-      "description": "Student::paginate(10) splits the dataset into pages. Blade renders navigation links with {{ $students->links() }}."
+      "description": "Dividing results into pages. Laravel's paginate() retrieves a page of records and links() renders the navigation controls."
     },
     "w5-1": {
       "term": "echo and print",
@@ -1016,11 +1012,11 @@
     },
     "w5-3": {
       "term": "Variable Reassignment",
-      "description": "Assigning “excellent” after 95 replaces the previous $score, so echo prints excellent."
+      "description": "Assigning a new value to an existing variable replaces its previous value and may change its type."
     },
     "w5-4": {
       "term": "var_dump()",
-      "description": "Displays a variable’s data type and value, such as int(21). The PDF prints the function as “var() dump”."
+      "description": "A PHP debugging function that displays the type, value and structure of one or more expressions."
     },
     "w5-5": {
       "term": "Equality vs. Identity",
@@ -1032,11 +1028,11 @@
     },
     "w5-7": {
       "term": "Array Assignment",
-      "description": "Replacing $colors[1] changes Green to Purple, which echo displays."
+      "description": "Assigning a value to an array key creates a new entry or replaces the value at an existing key."
     },
     "w5-8": {
       "term": "For Loop",
-      "description": "Starting at zero and adding 1, 2 and 3 gives a final sum of 6."
+      "description": "A loop that initializes a counter, checks a condition before each iteration and runs an update after each pass."
     },
     "w5-9": {
       "term": "global",
@@ -1052,19 +1048,19 @@
     },
     "w6-2": {
       "term": "Primary Key",
-      "description": "Uniquely identifies a record in a table."
+      "description": "A column or combination of columns that uniquely identifies each row and cannot contain null values."
     },
     "w6-3": {
       "term": "Normalization",
-      "description": "Organizes data into well-structured tables to reduce redundancy."
+      "description": "Organizes data into smaller, related tables to reduce redundancy and prevent inconsistencies."
     },
     "w6-4": {
       "term": "SELECT",
-      "description": "Reads or retrieves data from a database."
+      "description": "An SQL statement that retrieves data. SELECT * returns all columns of the matching rows."
     },
     "w6-5": {
       "term": "CRUD",
-      "description": "Create, Read, Update and Delete are the four database operations."
+      "description": "Create, Read, Update and Delete are the four basic data operations in a web application."
     },
     "w6-6": {
       "term": "INNER JOIN",
@@ -1080,7 +1076,7 @@
     },
     "w6-9": {
       "term": "Prepared Statements",
-      "description": "Keep user-supplied values separate from SQL instructions."
+      "description": "SQL statements with placeholders for separately bound values, keeping user input separate from SQL instructions."
     },
     "w6-10": {
       "term": "PDO::query()",
@@ -1092,31 +1088,31 @@
     },
     "w7-2": {
       "term": "Composer",
-      "description": "A dependency manager for PHP packages."
+      "description": "Manages PHP dependencies and packages in a Laravel project."
     },
     "w7-3": {
       "term": "vendor/",
-      "description": "Stores the packages downloaded by Composer."
+      "description": "The folder that holds Composer dependencies in a new Laravel project."
     },
     "w7-4": {
       "term": "composer create-project",
-      "description": "Run composer create-project laravel/laravel app-name to create a Laravel project."
+      "description": "A Composer command that creates a project directory from a package template and installs its dependencies."
     },
     "w7-5": {
       "term": "PHP and Composer",
-      "description": "The two tools used to create and run a basic Laravel project."
+      "description": "PHP runs Laravel application code. Composer installs and manages the PHP packages it depends on."
     },
     "w7-7": {
       "term": ".env",
-      "description": "Stores app settings such as the application name and database details."
+      "description": "Configures environment settings such as database credentials."
     },
     "w7-8": {
       "term": "public/",
-      "description": "The entry folder containing Laravel’s index.php file."
+      "description": "The web server's document root containing index.php and publicly accessible assets."
     },
     "w7-9": {
       "term": "Artisan",
-      "description": "Laravel’s command-line tool for common application tasks."
+      "description": "Laravel’s command-line tool for running and automating development tasks."
     },
     "w7-10": {
       "term": "php artisan route:list",
@@ -1128,7 +1124,7 @@
     },
     "w8-3": {
       "term": "Route",
-      "description": "Determines which application action handles an incoming request."
+      "description": "A rule that maps an HTTP method and URL pattern to a function or controller action."
     },
     "w8-4": {
       "term": "GET",
@@ -1136,23 +1132,23 @@
     },
     "w8-5": {
       "term": "Route Parameter",
-      "description": "In /students/{id}, the {id} placeholder captures a dynamic value from the URL."
+      "description": "A placeholder in a route pattern that captures a changing segment of the URL and passes it to the handler."
     },
     "w8-6": {
-      "term": "Named Routes",
-      "description": "Generate URLs using route names so links can survive path changes."
+      "term": "Named Route",
+      "description": "A route with a unique name used to generate URLs and redirects independently of the underlying path."
     },
     "w8-7": {
-      "term": "Resource CRUD",
-      "description": "Laravel resource routing supports Create, Read, Update and Delete operations."
+      "term": "Resource Routing",
+      "description": "A convention that maps HTTP methods and URL patterns to controller actions for creating, reading, updating and deleting records."
     },
     "w8-8": {
-      "term": "Controller Generation",
-      "description": "Run php artisan make:controller StudentController to create the controller."
+      "term": "php artisan make:controller",
+      "description": "The Artisan command that generates a controller class in the application's HTTP controllers directory."
     },
     "w8-9": {
-      "term": "Request Object",
-      "description": "A controller reads submitted form input through Request. The PDF marks D, a table creation method, and omits Request."
+      "term": "Illuminate\\Http\\Request",
+      "description": "The Laravel object that gives a handler access to the incoming URL, HTTP method, headers and submitted input."
     },
     "w8-10": {
       "term": "HTTP Response",
@@ -1160,7 +1156,7 @@
     },
     "w9-1": {
       "term": "Blade Syntax",
-      "description": "Simple template syntax makes Laravel views easier to read and maintain."
+      "description": "Blade's combination of directives such as @if and output expressions such as {{ }} for rendering dynamic HTML."
     },
     "w9-2": {
       "term": "php artisan storage:link",
@@ -1176,11 +1172,11 @@
     },
     "w9-5": {
       "term": "@csrf",
-      "description": "Adds a CSRF token to a Laravel form."
+      "description": "Adds a hidden form field containing the CSRF token."
     },
     "w9-6": {
-      "term": "Public Folder",
-      "description": "Contains files the browser can access directly."
+      "term": "public/",
+      "description": "The web server's document root containing index.php and publicly accessible assets."
     },
     "w9-7": {
       "term": "<x-layout>",
@@ -1188,7 +1184,7 @@
     },
     "w9-8": {
       "term": "@extends",
-      "description": "Connects a child page to its parent layout in Blade."
+      "description": "The Blade directive that lets a child view inherit a parent layout."
     },
     "w9-9": {
       "term": "CSRF",
@@ -1196,7 +1192,7 @@
     },
     "w9-10": {
       "term": "Validation Errors",
-      "description": "Incorrect form input produces error messages and redirects the user back."
+      "description": "Messages identifying which input rules failed. Laravel normally redirects web forms back with these messages in the session."
     },
     "w10-1": {
       "term": "Migrations",
@@ -1208,7 +1204,7 @@
     },
     "w10-3": {
       "term": "$fillable",
-      "description": "Lists the model attributes allowed during mass assignment."
+      "description": "Specifies which model attributes can be mass assigned."
     },
     "w10-4": {
       "term": "Factories",
@@ -1216,11 +1212,11 @@
     },
     "w10-5": {
       "term": "Pagination",
-      "description": "Divides a collection of records into smaller pages."
+      "description": "Dividing results into pages. Laravel's paginate() retrieves a page of records and links() renders the navigation controls."
     },
     "w10-6": {
-      "term": "Model Generation",
-      "description": "Run php artisan make:model Book to create a Book model."
+      "term": "php artisan make:model",
+      "description": "The Artisan command that generates a new Eloquent model class."
     },
     "w10-7": {
       "term": "unique()",
@@ -1232,75 +1228,75 @@
     },
     "w10-9": {
       "term": "php artisan db:seed",
-      "description": "Runs the database seeders registered in the application."
+      "description": "The Artisan command that executes database seeders."
     },
     "w10-10": {
       "term": "Book::paginate(10)",
-      "description": "Displays ten book records per page."
+      "description": "An Eloquent call that retrieves the current page of up to ten book records along with pagination information."
     },
     "w11-1": {
       "term": "Update",
-      "description": "The U in CRUD means modifying an existing record."
+      "description": "The CRUD operation that changes one or more fields of an existing record."
     },
     "w11-2": {
       "term": "Delete",
-      "description": "The D in CRUD means removing a record."
+      "description": "The CRUD operation that removes an existing record from the active dataset."
     },
     "w11-3": {
       "term": "POST",
-      "description": "The HTTP method typically used for the Create operation."
+      "description": "An HTTP method that sends data in the request body, commonly used to submit forms and create records."
     },
     "w11-4": {
       "term": "INSERT",
-      "description": "The SQL command corresponding to Create."
+      "description": "An SQL statement that adds one or more new rows to a table."
     },
     "w11-5": {
       "term": "Form Request",
-      "description": "Validates user input before it reaches the controller."
+      "description": "A Laravel request class that groups authorization and validation rules and checks input before the controller action runs."
     },
     "w11-6": {
       "term": "Flash Messages",
-      "description": "Provide temporary feedback after a CRUD action."
+      "description": "Temporary session messages available during the next request, often used for feedback after a redirect."
     },
     "w11-7": {
       "term": "cursorPaginate()",
-      "description": "Cursor pagination supports large datasets and infinite scrolling."
+      "description": "A pagination method that uses ordered column values as a cursor to fetch adjacent records without a row offset."
     },
     "w11-8": {
-      "term": "Filter Functionality",
-      "description": "Displays records matching a specific condition."
+      "term": "Filtering",
+      "description": "Restricting results to records that satisfy specified conditions, such as a category or date range."
     },
     "w11-9": {
-      "term": "Search Functionality",
-      "description": "Search can find text and keywords as well as numbers."
+      "term": "Search",
+      "description": "Retrieving records by matching a user's keyword, phrase or number against stored values."
     },
     "w11-10": {
       "term": "Filtering vs. Search",
       "description": "Filters apply specific conditions. Keyword lookup is the search function."
     },
     "g1-1": {
-      "term": "Resource Controller",
-      "description": "php artisan make:controller TaskController --resource creates the seven resource methods."
+      "term": "php artisan make:controller --resource",
+      "description": "An Artisan command with the --resource option that generates a controller with seven standard resource methods."
     },
     "g1-2": {
-      "term": "Resource Routes",
-      "description": "Route::resource('tasks', TaskController::class) registers all standard task routes."
+      "term": "Route::resource()",
+      "description": "A Laravel method that registers seven standard resource routes for listing, creating, storing, showing, editing, updating and deleting records."
     },
     "g1-3": {
       "term": "store()",
-      "description": "Handles a submitted form and saves a new task."
+      "description": "The resource controller method that handles a POST request to save a new record."
     },
     "g1-4": {
       "term": "Task::all()",
-      "description": "Retrieves all task records from the database inside index()."
+      "description": "An Eloquent call that retrieves all task records available to the model as a collection."
     },
     "g1-5": {
       "term": "Update",
-      "description": "The CRUD operation that modifies existing information."
+      "description": "The CRUD operation that changes one or more fields of an existing record."
     },
     "g1-6": {
       "term": "max:100",
-      "description": "In the title validation rule, this limits the input to 100 characters."
+      "description": "A validation rule that limits a string to 100 characters. For numeric input it sets a maximum value of 100."
     },
     "g1-7": {
       "term": "email",
@@ -1308,63 +1304,63 @@
     },
     "g1-8": {
       "term": "Session",
-      "description": "Laravel temporarily stores flash messages in the session."
+      "description": "A mechanism for preserving user data across HTTP requests by associating it with a session identifier."
     },
     "g1-9": {
-      "term": "with()",
-      "description": "Calling ->with('success', 'Task added successfully!') on a redirect stores a temporary success message."
+      "term": "Redirect with()",
+      "description": "A redirect response method that flashes a named value to the session for the next request."
     },
     "g1-10": {
       "term": "paginate(10)",
-      "description": "Displays ten records per page."
+      "description": "A method that retrieves up to ten records for the current page and returns a paginator with navigation information."
     },
     "g3-1": {
       "term": "Database (DB)",
-      "description": "An organized place to store data."
+      "description": "An organized collection of related data that can be stored, retrieved and updated."
     },
     "g3-2": {
       "term": "Read",
-      "description": "The R in CRUD means Read, commonly implemented with SQL SELECT."
+      "description": "The CRUD operation that retrieves stored records without changing them, typically through SQL SELECT."
     },
     "g3-3": {
       "term": "Many-to-Many",
-      "description": "A junction or bridge table connects the two entities."
+      "description": "A relationship in which each record on either side can link to multiple records on the other through a junction table."
     },
     "g3-4": {
       "term": "Insertion Anomaly",
-      "description": "Adding new data requires entering unnecessary information."
+      "description": "A design problem in which storing one fact requires supplying unrelated data."
     },
     "g3-5": {
       "term": "Third Normal Form (3NF)",
-      "description": "Eliminates transitive dependencies for non-prime attributes."
+      "description": "A table is in 3NF when it is in 2NF and non-key attributes do not depend transitively on a key through another non-key attribute."
     },
     "g3-6": {
       "term": "Database Schema",
-      "description": "The complete database design includes tables and the links between them."
+      "description": "The logical blueprint of a database, including tables, columns and relationships."
     },
     "g3-7": {
       "term": "Foreign Key",
-      "description": "An enforced foreign key requires a non-null child reference to match a valid parent."
+      "description": "A column or group of columns that references a key in another table or the same table to enforce valid relationships."
     },
     "g3-8": {
       "term": "Prepared Statements",
-      "description": "Placeholders separate SQL code from user input, treating the values as literal data."
+      "description": "SQL statements with placeholders for separately bound values, keeping user input separate from SQL instructions."
     },
     "g3-9": {
       "term": "Deletion Anomaly",
-      "description": "Deleting a record removes unrelated information in the same row. This is a deletion anomaly."
+      "description": "The unintended loss of a separate fact when a row containing multiple kinds of information is deleted."
     },
     "g3-10": {
       "term": "UPDATE Without WHERE",
-      "description": "UPDATE students SET name = 'Anna' affects every row when the WHERE clause is missing."
+      "description": "An SQL update with no row filter. Every row in the target table receives the changes specified by SET."
     },
     "g4-1": {
       "term": "Plain Text Passwords",
-      "description": "Anyone who gains access to a plain text password database can read the original passwords."
+      "description": "Passwords stored in their original readable form, exposing them to anyone with access to the stored data."
     },
     "g4-2": {
       "term": "Password Hash",
-      "description": "A password hash is designed to be one-way and cannot simply be reversed."
+      "description": "A one-way representation of a password that lets an application verify a login without storing the original password."
     },
     "g4-3": {
       "term": "Hashing",
@@ -1372,7 +1368,7 @@
     },
     "g4-4": {
       "term": "Password Storage",
-      "description": "Applications should store password hashes and keep readable passwords out of the database."
+      "description": "The practice of retaining a salted password hash for later verification while keeping the original password out of storage."
     },
     "g4-5": {
       "term": "Viewer",
@@ -1388,55 +1384,55 @@
     },
     "g4-8": {
       "term": "Role-Based Access Control",
-      "description": "Roles group permissions that can be assigned to users."
+      "description": "An access control model that assigns permissions to roles and grants them to users through role membership."
     },
     "g4-9": {
       "term": "Authorization",
-      "description": "Signing in verifies identity. Permissions still determine which actions a user can perform."
+      "description": "The process of determining whether a user has permission to perform an action or access a resource."
     },
     "g4-10": {
       "term": "Session Creation",
-      "description": "After verifying credentials, an application may create a session."
+      "description": "Establishing session state after authentication so subsequent requests can be associated with the signed-in user."
     },
     "g5-1": {
       "term": "Referential Integrity",
-      "description": "Prevents a student from being assigned to a nonexistent section."
+      "description": "A database rule requiring each non-null foreign key to refer to an existing record."
     },
     "g5-2": {
       "term": "N+1 Query Count",
-      "description": "One query for 30 students plus one related query per student gives 31 queries."
+      "description": "A query pattern with one initial query plus one related query for each of N records, for a total of N + 1 queries."
     },
     "g5-3": {
-      "term": "Many-to-Many Enrollment",
-      "description": "Multiple students can enroll in multiple subjects."
+      "term": "Many-to-Many",
+      "description": "A relationship in which each record on either side can link to multiple records on the other through a junction table."
     },
     "g5-4": {
       "term": "Through Relationship",
-      "description": "A school can access its students through its teachers."
+      "description": "An Eloquent relationship that gives a model access to distant records through an intermediate model."
     },
     "g5-5": {
       "term": "Pivot Data",
-      "description": "An enrollment date belongs to the link between a student and a subject."
+      "description": "Attributes of the association between two records, stored on the pivot table alongside its foreign keys."
     },
     "g5-6": {
       "term": "Lazy Eager Loading",
-      "description": "Retrieves related records together after the original collection has been fetched."
+      "description": "Loading a relationship in a batch with load() after the parent models have already been retrieved."
     },
     "g5-7": {
       "term": "Pivot Keys",
-      "description": "A student-subject pivot table uses student_id and subject_id."
+      "description": "The foreign keys in a junction table that identify the two records connected by each row."
     },
     "g5-8": {
       "term": "withDefault()",
-      "description": "Supplies a default related object when a blog post has no assigned author."
+      "description": "An Eloquent method that supplies a default model when a single related record is missing."
     },
     "g5-9": {
       "term": "Nested Eager Loading",
-      "description": "Loads relationships across multiple levels together."
+      "description": "Loading related records and their own relationships in batches, often using dot notation in with()."
     },
     "g5-10": {
       "term": "N+1 Query Problem",
-      "description": "Retrieving related records individually inside a loop adds a query for each parent record."
+      "description": "One query fetches the main records, then each record triggers an additional query for related data."
     },
     "g6-1": {
       "term": "Model",
@@ -1444,43 +1440,43 @@
     },
     "g6-2": {
       "term": "Controller",
-      "description": "In the restaurant analogy, the waiter takes the order to the kitchen and brings the food back."
+      "description": "The MVC component that handles a request, coordinates model operations and returns a response."
     },
     "g6-3": {
       "term": "routes/web.php",
-      "description": "Defines web interface routes for a Laravel application."
+      "description": "The Laravel file that maps web requests to handlers, normally using session and CSRF middleware."
     },
     "g6-4": {
       "term": "Optional Route Parameter",
-      "description": "Place a question mark after the parameter name inside braces, as in {id?}."
+      "description": "A route placeholder marked with a question mark, such as {id?}, that allows the URL segment to be omitted."
     },
     "g6-5": {
       "term": "Named Route",
-      "description": "A stable route name simplifies URL generation and prevents broken links when paths change."
+      "description": "A route with a unique name used to generate URLs and redirects independently of the underlying path."
     },
     "g6-6": {
       "term": "Route::resource()",
-      "description": "A single resource declaration generates seven standard CRUD routes."
+      "description": "A Laravel method that registers seven standard resource routes for listing, creating, storing, showing, editing, updating and deleting records."
     },
     "g6-7": {
-      "term": "StudentController",
-      "description": "The Artisan command php artisan make:controller StudentController creates a new controller."
+      "term": "php artisan make:controller",
+      "description": "The Artisan command that generates a controller class in the application's HTTP controllers directory."
     },
     "g6-8": {
       "term": "Model Logic",
-      "description": "The quiz places database operations in models to keep controllers focused."
+      "description": "The data operations, relationships and business rules a model handles independently of HTTP request handling."
     },
     "g6-9": {
       "term": "$request->validate()",
-      "description": "Checks incoming controller input against validation rules."
+      "description": "A method that checks request data against rules and returns validated input or raises a validation exception."
     },
     "g6-10": {
-      "term": "Add Student Validation",
-      "description": "Missing required fields stop processing. The key gives 422 for a validation error, as in a JSON response."
+      "term": "Validation Failure",
+      "description": "A failed rule stops normal processing. Web forms usually redirect back with errors. JSON requests receive a 422 response."
     },
     "g7-1": {
       "term": ".blade.php",
-      "description": "The correct extension for Blade template files in Laravel."
+      "description": "The file extension Laravel uses for Blade templates."
     },
     "g7-2": {
       "term": "Escaped Blade Output",
@@ -1488,15 +1484,15 @@
     },
     "g7-3": {
       "term": "Template Inheritance",
-      "description": "A child page uses @extends('layouts.app') to choose layouts/app.blade.php as its parent."
+      "description": "A Blade mechanism in which a child view selects a parent with @extends and fills its @yield placeholders with named sections."
     },
     "g7-4": {
       "term": "Class-Based Component",
-      "description": "The example <x-badge> uses Badge.php for PHP logic plus a Blade file. The <x-alert> example is anonymous."
+      "description": "A reusable Blade component that pairs a PHP class for data and behavior with a template for presentation."
     },
     "g7-5": {
       "term": "@vite",
-      "description": "Loads bundled CSS and JavaScript in Blade."
+      "description": "A Blade directive that includes CSS and JavaScript entry points from the Vite development server or production build."
     },
     "g7-6": {
       "term": "asset()",
@@ -1516,11 +1512,11 @@
     },
     "g7-10": {
       "term": "Successful Validation",
-      "description": "Once all validation rules pass, the controller continues processing the data."
+      "description": "The state in which input satisfies all required rules and the controller can continue with the validated data."
     },
     "g8-2": {
       "term": "composer.lock",
-      "description": "Records the exact package versions installed in a project."
+      "description": "Records the exact dependency versions installed for a project."
     },
     "g8-5": {
       "term": "Environment Settings",
@@ -1531,12 +1527,12 @@
       "description": "Keep .env out of version control because it can contain sensitive passwords and keys."
     },
     "g8-8": {
-      "term": "Route Listing",
-      "description": "php artisan route:list shows all registered routes."
+      "term": "php artisan route:list",
+      "description": "Displays all registered application routes and their URLs."
     },
     "g8-9": {
       "term": "public/index.php",
-      "description": "The entry point for web requests in a Laravel application."
+      "description": "The entry point for web requests. It loads the autoloader and starts Laravel before routing the request to a handler."
     },
     "g8-10": {
       "term": "routes/",
