@@ -1,5 +1,5 @@
 import { openReviewer } from "./reviewer";
-import { openArtworkViewer } from "./artworkViewer";
+import { enableArtworkPull } from "./artworkPull";
 import { choiceKeys, correct, letters, questionById, questions, restore, start } from "./quiz";
 import type { Attempt, Progress, Question, QuizKey } from "./quiz";
 
@@ -164,7 +164,7 @@ function header(back: string | null, reading = false, attempt?: Attempt) {
     <nav id="quiz-tools" aria-label="Quiz tools" ${started ? "inert" : ""}>${controls}
       ${compact.matches ? '<button id="reset">Reset</button>' : ""}
     </nav>
-    <button type="button" id="view-artwork" aria-haspopup="dialog">View artwork</button>
+    ${compact.matches ? '<div class="art-pull-edge" aria-hidden="true"></div>' : ""}
   </header>`;
 }
 
@@ -437,6 +437,8 @@ function review(a: Attempt) {
 
 function render() {
   const [key, page, source] = location.hash.slice(1).split("/");
+  document.body.style.removeProperty("--art-reveal");
+  document.body.classList.remove("pulling-art", "art-revealed");
   document.documentElement.classList.toggle("light", light);
   if (key === "reviewer") {
     const origin = isQuiz(page) ? page : "";
@@ -463,6 +465,8 @@ function render() {
       }
       document.body.dataset.screen = "quiz";
       root.innerHTML = header(parent, false, state.active) + quiz(state.active);
+      const edge = root.querySelector<HTMLElement>(".art-pull-edge");
+      if (edge) enableArtworkPull(edge);
       showFeedback(state.active);
     } else if (state.last && page === "review") {
       document.body.dataset.screen = "review";
@@ -539,13 +543,6 @@ function recordAnswer(a: Attempt, value: string) {
 root.addEventListener("click", (event) => {
   const button = (event.target as Element).closest("button");
   if (!button || button.closest(".reader") || button.id === "export-pdf" || button.id === "quiz-menu") return;
-  if (button.id === "view-artwork") {
-    setToolsOpen(false);
-    openArtworkViewer(pairedArt[quizArtworkKey(subject)], () => {
-      root.querySelector<HTMLButtonElement>("#view-artwork")?.focus({ preventScroll: true });
-    });
-    return;
-  }
   if (button.id === "theme") {
     light = !light;
     document.documentElement.classList.toggle("light", light);
@@ -606,7 +603,6 @@ root.addEventListener("click", (event) => {
     ?.focus({ preventScroll: true });
 });
 window.addEventListener("hashchange", () => {
-  document.querySelector<HTMLDialogElement>(".artwork-viewer[open]")?.close();
   showMap = false;
   render();
 });
