@@ -10,7 +10,7 @@ const originals: Record<string, string> = {
   web: "https://i.pinimg.com/originals/3b/59/11/3b5911b1bc56d3b09389df139a959e9c.jpg",
 };
 
-const pairedArt: Record<QuizKey | "reviewer", [string, string]> = {
+const pairedArt: Record<Exclude<QuizKey, "machine"> | "reviewer", [string, string]> = {
   reviewer: [
     "https://i.pinimg.com/1200x/8a/04/b4/8a04b4b9dc1f58339973bb6fd76a1f23.jpg",
     "https://i.pinimg.com/1200x/93/2d/77/932d77cb3f6082d8bbbf154a9f251345.jpg",
@@ -31,7 +31,7 @@ const pairedArt: Record<QuizKey | "reviewer", [string, string]> = {
 
 function updateArtwork() {
   const screen = document.body.dataset.screen!;
-  const pair = screen === "quiz" ? pairedArt[subject] : screen === "reviewer" ? pairedArt.reviewer : null;
+  const pair = screen === "quiz" ? pairedArt[subject === "machine" ? "elective" : subject] : screen === "reviewer" ? pairedArt.reviewer : null;
   const key = screen === "quiz" ? "quiz-" + subject : screen;
   if (artwork.dataset.key === key) return;
   artwork.dataset.key = key;
@@ -53,7 +53,13 @@ function addArtwork(source: string, side = "") {
   image.src = source;
 }
 const dialog = document.querySelector("dialog")!;
-const subjects = { elective: "Elective", web: "WebDevelopment", finals: "Finals Practice Quiz" };
+const subjects = { elective: "Elective", web: "WebDevelopment", finals: "Finals Practice Quiz", machine: "Finals Practice Quiz" };
+function parentSubject(key: QuizKey) {
+  return key === "machine" ? "elective" : key === "finals" ? "web" : key;
+}
+function isQuiz(key: string): key is QuizKey {
+  return Object.hasOwn(subjects, key);
+}
 let storageWarning = false;
 function load(subject: QuizKey): Progress {
   try {
@@ -63,7 +69,7 @@ function load(subject: QuizKey): Progress {
     return { scores: [] };
   }
 }
-const progress = { elective: load("elective"), web: load("web"), finals: load("finals") };
+const progress = { elective: load("elective"), web: load("web"), finals: load("finals"), machine: load("machine") };
 let subject: QuizKey = "elective";
 let showMap = false;
 let light = false;
@@ -172,7 +178,7 @@ function menu(home: boolean) {
       : last
         ? "Results · " + score(last, key) + " / " + last.order.length
         : `<span><b class="count">${questions[key].length}</b> questions</span>`;
-    const source = key === "finals" ? "Based on our professor’s final exam reviewer." : "";
+    const source = key !== parentSubject(key) ? "Based on our professor’s final exam reviewer." : "";
     return option(name, status, "#" + key + (active || !last ? "/quiz" : "/results"), source);
   }
   function option(name: string, note: string, href?: string, source = "") {
@@ -191,7 +197,7 @@ function menu(home: boolean) {
       home
         ? option("WebDevelopment", "", "#web")
         : subject === "web" ? quizOption("finals", subjects.finals)
-        : option("Full Exam Mock", "Coming soon")
+        : quizOption("machine", subjects.machine)
     }
     </main>
     <footer>${home ? "Select a subject" : subjects[subject]}</footer>`;
@@ -205,12 +211,19 @@ const students = `<div class="table"><table><caption>Table Name: students</capti
   </table></div>`;
 
 function prompt(q: Question) {
+  const m = q.matrix;
   return (
     (q.context ? "<pre>" + escapeText(q.context) + "</pre>" : "") +
     (q.id.startsWith("QUERYING") ? students : "") +
     '<h2 id="prompt">' +
     escapeText(q.prompt) +
     "</h2>" +
+    (m ? `<table class="matrix">
+      <caption>Positive class: fail</caption>
+      <thead><tr><th scope="col">Actual</th><th scope="col">Predicted fail</th><th scope="col">Predicted pass</th></tr></thead>
+      <tbody><tr><th scope="row">Fail</th><td>TP = ${m.tp}</td><td>FN = ${m.fn}</td></tr>
+      <tr><th scope="row">Pass</th><td>FP = ${m.fp}</td><td>TN = ${m.tn}</td></tr></tbody>
+    </table>` : "") +
     (q.code ? "<pre>" + escapeText(q.code) + "</pre>" : "")
   );
 }
@@ -262,7 +275,11 @@ function showFeedback(a: Attempt, reveal = false) {
     field.readOnly = true;
     root.querySelector("#check")?.remove();
   }
-  if (reveal) {
+  if (q.solution) {
+    const solution = root.querySelector<HTMLElement>(".solution")!;
+    solution.textContent = q.solution;
+    if (reveal) solution.scrollIntoView({ block: "nearest" });
+  } else if (reveal) {
     if (q.choices.length) {
       root.querySelector(".choice.right")?.scrollIntoView({ block: "nearest" });
       return;
@@ -343,7 +360,8 @@ function quiz(a: Attempt) {
       <span>Question ${pos + 1} of ${total}</span></div>
     ${showMap ? '<div class="map">' + questionGrid(a) + "</div>" : ""}`}
     <section>${prompt(q)}<div class="choices" role="group" aria-labelledby="prompt">${choices(q, a)}</div>
-      <div class="${q.choices.length ? "sr-only" : "feedback"}" role="status" tabindex="-1"></div></section>
+      <div class="${q.choices.length ? "sr-only" : "feedback"}" role="status" tabindex="-1"></div>
+      ${q.solution ? '<div class="feedback solution" aria-live="polite"></div>' : ""}</section>
     <div class="actions"><button id="prev" ${pos === 0 ? "disabled" : ""}>Previous</button>
     <button id="submit" class="${pos === total - 1 ? "primary" : ""}">Finish quiz</button>
     ${pos < total - 1 ? '<button class="primary" id="next">Next ' + arrow + "</button>" : ""}</div>
@@ -378,7 +396,8 @@ function review(a: Attempt) {
       return `<article>${label(i + 1 + " · " + (right ? "Correct" : value.trim() ? "Incorrect" : "Unanswered"))}
       ${prompt(q).replace(' id="prompt"', "")}
       ${right || !value.trim() ? "" : "<p>Your answer<br>" + displayAnswer(q, a, value) + "</p>"}
-      <p>Correct answer<br><b>${displayAnswer(q, a, q.answer)}</b></p></article>`;
+      <p>Correct answer<br><b>${displayAnswer(q, a, q.answer)}</b></p>
+      ${q.solution ? `<p class="solution">${escapeText(q.solution)}</p>` : ""}</article>`;
     })
     .join("")}<a href="#${subject}/results">Back to results</a></main>`;
 }
@@ -387,18 +406,18 @@ function render() {
   const [key, page, source] = location.hash.slice(1).split("/");
   document.documentElement.classList.toggle("light", light);
   if (key === "reviewer") {
-    const origin = page === "elective" || page === "web" || page === "finals" ? page : "";
+    const origin = isQuiz(page) ? page : "";
     const back = origin && ["quiz", "results", "review"].includes(source)
       ? origin + "/" + source : origin;
     document.body.dataset.screen = "reviewer";
     root.innerHTML = header(back, true) + '<main class="reader"></main>';
-    openReviewer(root.querySelector(".reader")!, origin === "finals" ? "web" : origin || "elective");
-  } else if (key !== "elective" && key !== "web" && key !== "finals") {
+    openReviewer(root.querySelector(".reader")!, parentSubject(origin || "elective"));
+  } else if (!isQuiz(key)) {
     document.body.dataset.screen = "home";
     root.innerHTML = header(null) + menu(true);
   } else {
     subject = key;
-    const parent = subject === "finals" ? "web" : subject;
+    const parent = parentSubject(subject);
     const state = progress[subject];
     if (page === "quiz") {
       if (!state.active && state.last) {

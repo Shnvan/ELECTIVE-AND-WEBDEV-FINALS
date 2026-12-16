@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "ml-1",
+    "term": "Natural Language Processing (NLP)",
+    "pages": [
+      2
+    ],
+    "prompt": "Which field of AI studies how computers understand and generate human language?",
+    "choices": [
+      "Natural Language Processing (NLP)",
+      "Human pose estimation",
+      "Reinforcement learning",
+      "Acoustic modeling"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-2",
+    "term": "Natural language",
+    "pages": [
+      2
+    ],
+    "prompt": "Why can the word “bank” mean either a financial institution or the side of a river?",
+    "choices": [
+      "Machine instructions have multiple meanings.",
+      "Speech input always loses word meanings.",
+      "The speaker must be using a wake word.",
+      "Natural language depends on context."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-3",
+    "term": "Machine language",
+    "pages": [
+      2
+    ],
+    "prompt": "Which description fits machine language?",
+    "choices": [
+      "Spoken instructions interpreted from context",
+      "A probability distribution over words",
+      "Precisely defined instructions encoded in binary",
+      "A transcript of a voice command"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-4",
+    "term": "Sentiment analysis",
+    "pages": [
+      2
+    ],
+    "prompt": "Which task labels “The service was excellent” as a positive opinion?",
+    "choices": [
+      "Speech recognition",
+      "Sentiment analysis",
+      "Language decoding",
+      "Feature extraction"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-5",
+    "term": "Automatic Speech Recognition (ASR / STT)",
+    "pages": [
+      2
+    ],
+    "prompt": "Which technology converts spoken audio into machine-readable text?",
+    "choices": [
+      "Text-to-Speech (TTS)",
+      "Automatic Speech Recognition (ASR)",
+      "Natural Language Understanding (NLU)",
+      "Retrieval-Augmented Generation (RAG)"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-6",
+    "term": "Natural Language Understanding (NLU)",
+    "pages": [
+      2
+    ],
+    "prompt": "A booking assistant already has a transcript. What interprets its meaning, intent and context?",
+    "choices": [
+      "Natural Language Understanding (NLU)",
+      "Audio preprocessing",
+      "Acoustic modeling",
+      "Text-to-Speech (TTS)"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-7",
+    "term": "Text-to-Speech (TTS)",
+    "pages": [
+      2
+    ],
+    "prompt": "Which technology converts a written response into spoken audio?",
+    "choices": [
+      "Speech-to-Text (STT)",
+      "Sentiment analysis",
+      "Natural Language Understanding (NLU)",
+      "Text-to-Speech (TTS)"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-8",
+    "term": "Transformers",
+    "pages": [
+      2
+    ],
+    "prompt": "What deep learning architecture underlies BERT and GPT and models relationships in language?",
+    "choices": [
+      "PoseNet",
+      "A confusion matrix",
+      "Transformers",
+      "A spectrogram"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-9",
+    "term": "Respeaking",
+    "pages": [
+      2
+    ],
+    "prompt": "Which audiovisual translation technique combines interpreting with live subtitling using ASR?",
+    "choices": [
+      "Sentiment analysis",
+      "Intent recognition",
+      "Respeaking",
+      "Fulfillment"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-10",
+    "term": "Utterance",
+    "pages": [
+      2
+    ],
+    "prompt": "A user says “Book a room in New York City.” What is the complete spoken phrase called?",
+    "choices": [
+      "Intent",
+      "Utterance",
+      "Slot value",
+      "Fulfillment"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-11",
+    "term": "Intent",
+    "pages": [
+      2
+    ],
+    "prompt": "In “Book a room in New York City,” what is the user’s intent?",
+    "choices": [
+      "Booking a room",
+      "New York City",
+      "The city field",
+      "The complete spoken sentence"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-12",
+    "term": "Slot / slot value",
+    "pages": [
+      2
+    ],
+    "prompt": "In a booking request, how are city and New York City related?",
+    "choices": [
+      "City is the value and New York City is the slot.",
+      "City is the intent and New York City is fulfillment.",
+      "Both are separate intents.",
+      "City is the slot and New York City is its value."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-13",
+    "term": "Fulfillment",
+    "pages": [
+      2
+    ],
+    "prompt": "Which step actually completes the reservation after the assistant understands the request?",
+    "choices": [
+      "Slot identification",
+      "Speech recognition",
+      "Audio capture",
+      "Fulfillment"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-14",
+    "term": "Voice User Interface (VUI)",
+    "pages": [
+      3
+    ],
+    "prompt": "Which interface lets someone control a device with spoken commands instead of physical controls?",
+    "choices": [
+      "Gesture controller",
+      "Machine language",
+      "Voice User Interface (VUI)",
+      "Application logic"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-15",
+    "term": "Speech input",
+    "pages": [
+      3
+    ],
+    "prompt": "A user dictates a message instead of typing it. Which input method is this?",
+    "choices": [
+      "Speech synthesis",
+      "Speech input",
+      "Gesture input",
+      "Text entry"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-16",
+    "term": "Voice command",
+    "pages": [
+      3
+    ],
+    "prompt": "What is a spoken instruction such as “Turn on the lights” that triggers a device function?",
+    "choices": [
+      "Voice command",
+      "Wake word",
+      "Slot value",
+      "Spoken response"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-17",
+    "term": "Wake word",
+    "pages": [
+      3
+    ],
+    "prompt": "What activates a voice assistant so it begins listening for a command?",
+    "choices": [
+      "Wake word",
+      "Response generation",
+      "Acoustic model",
+      "Fulfillment"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-18",
+    "term": "Command processing",
+    "pages": [
+      3
+    ],
+    "prompt": "Which step interprets a recognized command and routes it for execution?",
+    "choices": [
+      "Speech capture",
+      "Feature extraction",
+      "Speech synthesis",
+      "Command processing"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-19",
+    "term": "Application logic",
+    "pages": [
+      3
+    ],
+    "prompt": "After a command reaches an application, what determines how the requested operation is carried out?",
+    "choices": [
+      "Wake word",
+      "Speech input",
+      "Application logic",
+      "Acoustic modeling"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-20",
+    "term": "Application development",
+    "pages": [
+      3
+    ],
+    "prompt": "What is the process of designing and creating software applications or systems?",
+    "choices": [
+      "Command processing",
+      "Application development",
+      "Language decoding",
+      "Feature extraction"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-21",
+    "term": "Voice-based interaction",
+    "pages": [
+      3
+    ],
+    "prompt": "Which example shows a complete voice-based interaction?",
+    "choices": [
+      "A microphone stores a recording.",
+      "A user asks Siri a question and hears a spoken reply.",
+      "A user types a query and reads the answer.",
+      "A presenter waves to change slides."
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-22",
+    "term": "1. Audio capture and preprocessing",
+    "pages": [
+      3
+    ],
+    "prompt": "Background noise interferes with speech before recognition. Which stage should reduce that interference?",
+    "choices": [
+      "Audio capture and preprocessing",
+      "Language decoding",
+      "Response generation",
+      "Text-to-Speech"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-23",
+    "term": "2. Feature extraction",
+    "pages": [
+      3
+    ],
+    "prompt": "Which speech pipeline stage represents audio using informative features such as spectrograms?",
+    "choices": [
+      "Acoustic modeling",
+      "Command execution",
+      "Response generation",
+      "Feature extraction"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-24",
+    "term": "3. Acoustic modeling",
+    "pages": [
+      3
+    ],
+    "prompt": "Which stage associates acoustic patterns with speech sounds or phonemes?",
+    "choices": [
+      "Language decoding",
+      "Intent recognition",
+      "Acoustic modeling",
+      "Audio capture"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-25",
+    "term": "4. Language modeling and decoding",
+    "pages": [
+      3
+    ],
+    "prompt": "A system recognizes the phonemes correctly but produces an implausible word sequence. Which stage uses context and probability to fix this?",
+    "choices": [
+      "Acoustic modeling",
+      "Audio preprocessing",
+      "Language modeling and decoding",
+      "Speech synthesis"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-26",
+    "term": "5. NLU and response generation",
+    "pages": [
+      3
+    ],
+    "prompt": "After decoding a plausible word sequence, which pipeline stage interprets the request and prepares a reply?",
+    "choices": [
+      "Feature extraction",
+      "NLU and response generation",
+      "Audio capture",
+      "Acoustic modeling"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-27",
+    "term": "6. TTS",
+    "pages": [
+      3
+    ],
+    "prompt": "An assistant generates the correct written reply, but the user hears nothing. What should you check first?",
+    "choices": [
+      "TTS and audio output",
+      "Microphone noise reduction",
+      "Language decoding",
+      "Intent and slot extraction"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-28",
+    "term": "Retrieval-Augmented Generation (RAG)",
+    "pages": [
+      4
+    ],
+    "prompt": "Which approach retrieves relevant information as context for generation without retraining a model for each question?",
+    "choices": [
+      "Acoustic modeling",
+      "Reinforcement learning",
+      "Unsupervised learning",
+      "Retrieval-Augmented Generation (RAG)"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-29",
+    "term": "With Me Work (Prosci framework)",
+    "pages": [
+      4
+    ],
+    "prompt": "A student and an AI brainstorm together and jointly refine an explanation. Which Prosci concept describes this?",
+    "choices": [
+      "Supervised learning",
+      "Retrieval-Augmented Generation",
+      "Artificial General Intelligence",
+      "With Me Work"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-30",
+    "term": "Artificial General Intelligence (AGI)",
+    "pages": [
+      4
+    ],
+    "prompt": "What term describes the theoretical idea of AI with human-level capability across diverse intellectual tasks?",
+    "choices": [
+      "Natural Language Processing",
+      "Supervised learning",
+      "Artificial General Intelligence (AGI)",
+      "Retrieval-Augmented Generation"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-31",
+    "term": "Supervised learning",
+    "pages": [
+      4
+    ],
+    "prompt": "A model learns from emails labeled spam or not spam. Which approach is this?",
+    "choices": [
+      "Unsupervised learning",
+      "Supervised learning",
+      "Reinforcement learning",
+      "Retrieval-Augmented Generation"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-32",
+    "term": "Unsupervised learning",
+    "pages": [
+      4
+    ],
+    "prompt": "Which approach finds groups or patterns in unlabeled data?",
+    "choices": [
+      "Unsupervised learning",
+      "Supervised learning",
+      "Reinforcement learning",
+      "With Me Work"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-33",
+    "term": "Reinforcement learning",
+    "pages": [
+      4
+    ],
+    "prompt": "A system learns by taking actions and receiving rewards from its environment. Which learning approach is this?",
+    "choices": [
+      "Reinforcement learning",
+      "Supervised learning",
+      "Unsupervised learning",
+      "Retrieval-Augmented Generation"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-34",
+    "term": "Training set",
+    "pages": [
+      4
+    ],
+    "prompt": "Which dataset partition is used to learn model parameters?",
+    "choices": [
+      "Validation set",
+      "Test set",
+      "All three partitions",
+      "Training set"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-35",
+    "term": "Validation set",
+    "pages": [
+      4
+    ],
+    "prompt": "Which partition should you use to compare candidate models and choose hyperparameters?",
+    "choices": [
+      "Training set",
+      "Final test set",
+      "Validation set",
+      "All three partitions"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-36",
+    "term": "Test set",
+    "pages": [
+      4
+    ],
+    "prompt": "Which partition should remain reserved for the final performance assessment after tuning?",
+    "choices": [
+      "Validation set",
+      "Test set",
+      "Training set",
+      "Training and validation sets"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-37",
+    "term": "True positive (TP)",
+    "pages": [
+      5
+    ],
+    "prompt": "A student actually failed and was predicted to fail. With fail as positive, how is this classified?",
+    "choices": [
+      "False positive (FP)",
+      "True positive (TP)",
+      "True negative (TN)",
+      "False negative (FN)"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-38",
+    "term": "True negative (TN)",
+    "pages": [
+      5
+    ],
+    "prompt": "A student actually passed and was predicted to pass. With fail as positive, how is this classified?",
+    "choices": [
+      "True negative (TN)",
+      "True positive (TP)",
+      "False negative (FN)",
+      "False positive (FP)"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-39",
+    "term": "False positive (FP)",
+    "pages": [
+      5
+    ],
+    "prompt": "A student actually passed but was predicted to fail. With fail as positive, how is this classified?",
+    "choices": [
+      "False negative (FN)",
+      "True positive (TP)",
+      "True negative (TN)",
+      "False positive (FP)"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-40",
+    "term": "False negative (FN)",
+    "pages": [
+      5
+    ],
+    "prompt": "A student actually failed but was predicted to pass. With fail as positive, how is this classified?",
+    "choices": [
+      "True negative (TN)",
+      "True positive (TP)",
+      "False negative (FN)",
+      "False positive (FP)"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-41",
+    "term": "Precision = TP / (TP + FP)",
+    "pages": [
+      5
+    ],
+    "prompt": "Which formula gives precision, the share of predicted failures that actually failed?",
+    "choices": [
+      "TP / (TP + FN)",
+      "(TP + TN) / (TP + TN + FP + FN)",
+      "TP / (TP + FP)",
+      "TN / (TN + FP)"
+    ],
+    "answer": "C",
+    "solution": "Precision = TP / (TP + FP)"
+  },
+  {
+    "id": "ml-42",
+    "term": "Recall = TP / (TP + FN)",
+    "pages": [
+      5
+    ],
+    "prompt": "Which formula gives recall, the share of actual failures that were detected?",
+    "choices": [
+      "TP / (TP + FP)",
+      "TP / (TP + FN)",
+      "(TP + TN) / (TP + TN + FP + FN)",
+      "TN / (TN + FP)"
+    ],
+    "answer": "B",
+    "solution": "Recall = TP / (TP + FN)"
+  },
+  {
+    "id": "ml-43",
+    "term": "Accuracy = (TP + TN) / (TP + TN + FP + FN)",
+    "pages": [
+      5
+    ],
+    "prompt": "Which formula gives accuracy, the share of all predictions that were correct?",
+    "choices": [
+      "(TP + TN) / (TP + TN + FP + FN)",
+      "TP / (TP + FP)",
+      "TP / (TP + FN)",
+      "TN / (TN + FP)"
+    ],
+    "answer": "A",
+    "solution": "Accuracy = (TP + TN) / (TP + TN + FP + FN)"
+  },
+  {
+    "id": "ml-44",
+    "term": "Precision calculation",
+    "pages": [
+      5
+    ],
+    "prompt": "What is the precision of this classifier?",
+    "choices": [
+      "60%",
+      "88%",
+      "80%",
+      "75%"
+    ],
+    "answer": "D",
+    "matrix": {
+      "tp": 12,
+      "tn": 76,
+      "fp": 4,
+      "fn": 8
+    },
+    "solution": "Precision = TP / (TP + FP)\n= 12 / (12 + 4)\n= 12 / 16\n= 75%"
+  },
+  {
+    "id": "ml-45",
+    "term": "Recall calculation",
+    "pages": [
+      5
+    ],
+    "prompt": "What is the recall of this classifier?",
+    "choices": [
+      "75%",
+      "88%",
+      "80%",
+      "60%"
+    ],
+    "answer": "D",
+    "matrix": {
+      "tp": 12,
+      "tn": 76,
+      "fp": 4,
+      "fn": 8
+    },
+    "solution": "Recall = TP / (TP + FN)\n= 12 / (12 + 8)\n= 12 / 20\n= 60%"
+  },
+  {
+    "id": "ml-46",
+    "term": "Accuracy calculation",
+    "pages": [
+      5
+    ],
+    "prompt": "What is the accuracy of this classifier?",
+    "choices": [
+      "75%",
+      "60%",
+      "88%",
+      "80%"
+    ],
+    "answer": "C",
+    "matrix": {
+      "tp": 12,
+      "tn": 76,
+      "fp": 4,
+      "fn": 8
+    },
+    "solution": "Accuracy = (TP + TN) / (TP + TN + FP + FN)\n= (12 + 76) / (12 + 76 + 4 + 8)\n= 88 / 100\n= 88%"
+  },
+  {
+    "id": "ml-47",
+    "term": "Precision calculation",
+    "pages": [
+      5
+    ],
+    "prompt": "What is the precision of this classifier?",
+    "choices": [
+      "70%",
+      "75%",
+      "84%",
+      "80%"
+    ],
+    "answer": "B",
+    "matrix": {
+      "tp": 21,
+      "tn": 63,
+      "fp": 7,
+      "fn": 9
+    },
+    "solution": "Precision = TP / (TP + FP)\n= 21 / (21 + 7)\n= 21 / 28\n= 75%"
+  },
+  {
+    "id": "ml-48",
+    "term": "Recall calculation",
+    "pages": [
+      5
+    ],
+    "prompt": "What is the recall of this classifier?",
+    "choices": [
+      "70%",
+      "75%",
+      "84%",
+      "80%"
+    ],
+    "answer": "A",
+    "matrix": {
+      "tp": 21,
+      "tn": 63,
+      "fp": 7,
+      "fn": 9
+    },
+    "solution": "Recall = TP / (TP + FN)\n= 21 / (21 + 9)\n= 21 / 30\n= 70%"
+  },
+  {
+    "id": "ml-49",
+    "term": "Accuracy calculation",
+    "pages": [
+      5
+    ],
+    "prompt": "What is the accuracy of this classifier?",
+    "choices": [
+      "84%",
+      "75%",
+      "70%",
+      "80%"
+    ],
+    "answer": "A",
+    "matrix": {
+      "tp": 21,
+      "tn": 63,
+      "fp": 7,
+      "fn": 9
+    },
+    "solution": "Accuracy = (TP + TN) / (TP + TN + FP + FN)\n= (21 + 63) / (21 + 63 + 7 + 9)\n= 84 / 100\n= 84%"
+  },
+  {
+    "id": "ml-50",
+    "term": "Human pose estimation",
+    "pages": [
+      6
+    ],
+    "prompt": "Which computer vision task estimates body-part positions from images?",
+    "choices": [
+      "Acoustic modeling",
+      "Gesture-to-command mapping",
+      "Sentiment analysis",
+      "Human pose estimation"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-51",
+    "term": "PoseNet",
+    "pages": [
+      6
+    ],
+    "prompt": "Which model detects body keypoints such as wrists and shoulders?",
+    "choices": [
+      "BERT",
+      "GPT",
+      "PoseNet",
+      "RAG"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-52",
+    "term": "Keypoint",
+    "pages": [
+      6
+    ],
+    "prompt": "What is the estimated location of a body landmark such as the wrist called?",
+    "choices": [
+      "Confidence score",
+      "Keypoint",
+      "Gesture vocabulary",
+      "Action space"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-53",
+    "term": "Confidence score",
+    "pages": [
+      6
+    ],
+    "prompt": "What does a keypoint confidence score indicate?",
+    "choices": [
+      "A guarantee that the location is correct",
+      "How strongly the model supports the estimated location",
+      "The angle between two joints",
+      "The number of frames in a gesture"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-54",
+    "term": "Heatmap",
+    "pages": [
+      6
+    ],
+    "prompt": "Which spatial representation shows likely locations of a particular body keypoint?",
+    "choices": [
+      "Heatmap",
+      "Spectrogram",
+      "Confusion matrix",
+      "Gesture vocabulary"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-55",
+    "term": "Static gesture",
+    "pages": [
+      6
+    ],
+    "prompt": "A presentation controller requires a steady hand above the shoulder for one second to avoid accidental commands. What type of gesture is this?",
+    "choices": [
+      "Dynamic gesture",
+      "Voice command",
+      "Wake word",
+      "Static gesture"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-56",
+    "term": "Dynamic gesture",
+    "pages": [
+      6
+    ],
+    "prompt": "Which evidence distinguishes a dynamic wave from a still raised hand?",
+    "choices": [
+      "A high confidence score in one frame",
+      "A single wrist position above the shoulder",
+      "A pattern of keypoint movement across successive frames",
+      "The number of supported commands"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-57",
+    "term": "Gesture vocabulary",
+    "pages": [
+      6
+    ],
+    "prompt": "What is the set of gestures an application supports called?",
+    "choices": [
+      "Confidence score",
+      "Keypoint",
+      "Gesture vocabulary",
+      "Pose heatmap"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-58",
+    "term": "Feature extraction",
+    "pages": [
+      6
+    ],
+    "prompt": "Which step derives an elbow angle or relative wrist and shoulder positions from detected keypoints?",
+    "choices": [
+      "Gesture-to-command mapping",
+      "Feature extraction",
+      "Audio preprocessing",
+      "Command execution"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-59",
+    "term": "Gesture-to-command mapping",
+    "pages": [
+      6
+    ],
+    "prompt": "Which step links a recognized hand raise to advancing a slide?",
+    "choices": [
+      "Gesture-to-command mapping",
+      "Keypoint detection",
+      "Confidence estimation",
+      "Heatmap generation"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-60",
+    "term": "Reinforcement Learning (RL)",
+    "pages": [
+      7
+    ],
+    "prompt": "In reinforcement learning, what happens after the agent observes a state and selects an action?",
+    "choices": [
+      "The agent receives a labeled training example every time.",
+      "The environment resets to the same state every time.",
+      "The agent chooses a reward before the environment responds.",
+      "The environment responds with a reward and next state."
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-61",
+    "term": "Agent",
+    "pages": [
+      7
+    ],
+    "prompt": "In a maze, which component learns and decides which direction to take?",
+    "choices": [
+      "Environment",
+      "State",
+      "Reward",
+      "Agent"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-62",
+    "term": "Environment",
+    "pages": [
+      7
+    ],
+    "prompt": "Which component includes the maze rules, walls and obstacles outside the agent?",
+    "choices": [
+      "Agent",
+      "Action",
+      "Environment",
+      "Reward"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-63",
+    "term": "State",
+    "pages": [
+      7
+    ],
+    "prompt": "What represents the agent’s current situation, such as position and remaining health?",
+    "choices": [
+      "Action space",
+      "State",
+      "Reward",
+      "Agent"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-64",
+    "term": "Action",
+    "pages": [
+      7
+    ],
+    "prompt": "A maze agent chooses to move left. What is this individual choice called?",
+    "choices": [
+      "Action",
+      "State",
+      "Reward",
+      "Environment"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-65",
+    "term": "Action space",
+    "pages": [
+      7
+    ],
+    "prompt": "What term means the complete set of actions available to an agent?",
+    "choices": [
+      "Action space",
+      "Current state",
+      "Cumulative reward",
+      "Environment response"
+    ],
+    "answer": "A"
+  },
+  {
+    "id": "ml-66",
+    "term": "Discrete action space",
+    "pages": [
+      7
+    ],
+    "prompt": "An agent can move only up, down, left or right. What type of action space does it have?",
+    "choices": [
+      "Continuous action space",
+      "Gesture vocabulary",
+      "State representation",
+      "Discrete action space"
+    ],
+    "answer": "D"
+  },
+  {
+    "id": "ml-67",
+    "term": "Continuous action space",
+    "pages": [
+      7
+    ],
+    "prompt": "A robot can select any modeled motor speed within a range. What type of action space is this?",
+    "choices": [
+      "Discrete action space",
+      "Static gesture",
+      "Continuous action space",
+      "State representation"
+    ],
+    "answer": "C"
+  },
+  {
+    "id": "ml-68",
+    "term": "Reward",
+    "pages": [
+      7
+    ],
+    "prompt": "An agent receives a penalty for hitting a wall. How is this feedback represented?",
+    "choices": [
+      "A positive reward",
+      "A negative reward",
+      "A new action space",
+      "A training label"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "ml-69",
+    "term": "Cumulative reward",
+    "pages": [
+      7
+    ],
+    "prompt": "Why might an agent accept a small immediate cost to obtain a larger future reward?",
+    "choices": [
+      "To maximize only the current reward",
+      "To maximize cumulative reward",
+      "To minimize the number of available actions",
+      "To avoid observing the next state"
+    ],
+    "answer": "B"
+  }
+]

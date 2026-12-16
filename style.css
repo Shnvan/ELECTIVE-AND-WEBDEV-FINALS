@@ -541,6 +541,19 @@ h2 {
 }
 .feedback strong { display: block; color: var(--result); }
 .feedback span { white-space: pre-wrap; }
+.matrix {
+  white-space: normal;
+  margin-bottom: 18px;
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 14px;
+}
+.matrix td { white-space: nowrap; }
+.solution {
+  white-space: pre-line;
+  font: 14px/1.6 Consolas, monospace;
+  --result: var(--muted);
+}
 .choice {
   display: flex;
   gap: 18px;
@@ -901,11 +914,11 @@ article p {
   .option:first-child .title { font-size: 10vw; }
   header, footer { height: 54px; }
 }
-[data-screen="web"] .modes .option .title {
+.modes .option .title {
   font-size: min(5vw, 13svh);
 }
 @media (orientation: portrait) {
-  [data-screen="web"] .modes .option .title {
+  .modes .option .title {
     font-size: 8.1vw;
   }
 }

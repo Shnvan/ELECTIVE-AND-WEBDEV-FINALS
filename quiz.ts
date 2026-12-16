@@ -1,9 +1,10 @@
 import banks from "./questions.json";
 import finals from "./finals.json";
+import machine from "./elective-finals.json";
 import retiredWeb from "./legacy-web.json";
 
 export type Subject = keyof typeof banks;
-export type QuizKey = Subject | "finals";
+export type QuizKey = Subject | "finals" | "machine";
 export type Question = {
   id: string;
   prompt: string;
@@ -11,6 +12,8 @@ export type Question = {
   answer: string;
   context?: string;
   code?: string;
+  matrix?: { tp: number; tn: number; fp: number; fn: number };
+  solution?: string;
 };
 export type Attempt = {
   order: string[];
@@ -25,11 +28,12 @@ export type Progress = {
   scores: { points: number; total: number }[];
 };
 
-export const questions: Record<QuizKey, Question[]> = { ...banks, finals };
+export const questions: Record<QuizKey, Question[]> = { ...banks, finals, machine };
 
 // Historical attempts need their original choices and answer letters, even
 // when an equivalent question is still available under another ID.
 const lookup = {
+  machine: new Map(questions.machine.map(q => [q.id, q])),
   finals: new Map(questions.finals.map(q => [q.id, q])),
   elective: new Map(questions.elective.map((q) => [q.id, q])),
   web: new Map([...questions.web, ...retiredWeb].map((q) => [q.id, q])),
@@ -114,7 +118,7 @@ export function restore(subject: QuizKey): Progress {
       if (!a) return true;
       // Resume earlier compilations at their original lengths until reset or retry.
       let expected = questions[subject].map(q => q.id);
-      if (subject !== "finals" && a.order.length === legacyTotal) {
+      if ((subject === "elective" || subject === "web") && a.order.length === legacyTotal) {
         expected = [...lookup[subject].keys()].filter(id => !/^(quiz-|[wg]\d)/.test(id));
       } else if (subject === "web" && a.order.length === 151) {
         expected = expected.filter(id => !/^[wg]\d/.test(id));
