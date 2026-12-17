@@ -243,14 +243,14 @@ const students = `<div class="table"><table><caption>Table Name: students</capti
   <tr><td>3</td><td>Lily</td><td>Cruz</td><td>21</td><td>lily@example.com</td></tr></tbody>
   </table></div>`;
 
-function prompt(q: Question) {
+function prompt(q: Question, reviewAnswer?: string) {
   const m = q.matrix;
   return (
     (q.context ? "<pre>" + escapeText(q.context) + "</pre>" : "") +
     (q.id.startsWith("QUERYING") ? students : "") +
-    '<h2 id="prompt">' +
-    escapeText(q.prompt) +
-    "</h2>" +
+    (reviewAnswer === undefined
+      ? '<h2 id="prompt">' + escapeText(q.prompt) + "</h2>"
+      : "<p>" + escapeText(q.prompt) + " — <strong>" + escapeText(reviewAnswer) + "</strong></p>") +
     (m ? `<table class="matrix">
       <caption>Positive class: fail</caption>
       <thead><tr><th scope="col">Actual</th><th scope="col">Predicted fail</th><th scope="col">Predicted pass</th></tr></thead>
@@ -416,23 +416,23 @@ function results(a: Attempt) {
     <h1>${points} / ${total}</h1>
     <p>${Math.round((points / total) * 100)}% &nbsp; · &nbsp; Best ${best} / ${total}</p>
     <div class="stats"><span>${points} correct</span><span>${answered(a) - points} incorrect</span><span>${total - answered(a)} unanswered</span></div>
-    <div class="actions"><a href="#">Home</a><a href="#${subject}/review">Review answers</a>
+    <div class="actions"><a href="#">Home</a><a href="#${subject}/review">Review incorrect answers</a>
     <button class="primary" id="retry">Try again ${arrow}</button></div></main>`;
 }
 
 function review(a: Attempt) {
-  return `<main class="sheet">${label(subjects[subject] + " / Review")}${a.order
-    .map((id, i) => {
-      const q = questionById(subject, id);
-      const value = a.answers[id] ?? "";
-      const right = correct(q, value);
-      return `<article>${label(i + 1 + " · " + (right ? "Correct" : value.trim() ? "Incorrect" : "Unanswered"))}
-      ${prompt(q).replace(' id="prompt"', "")}
-      ${right || !value.trim() ? "" : "<p>Your answer<br>" + displayAnswer(q, a, value) + "</p>"}
-      <p>Correct answer<br><b>${displayAnswer(q, a, q.answer)}</b></p>
-      ${q.solution ? `<p class="solution">${escapeText(q.solution)}</p>` : ""}</article>`;
-    })
-    .join("")}<a href="#${subject}/results">Back to results</a></main>`;
+  const items: string[] = [];
+  for (const id of a.order) {
+    const value = a.answers[id];
+    if (!value?.trim()) continue;
+    const q = questionById(subject, id);
+    if (correct(q, value)) continue;
+    const answer = q.choices.length ? q.choices[letters.indexOf(q.answer)] : q.answer;
+    items.push(`<li>${prompt(q, answer)}</li>`);
+  }
+  return `<main class="sheet">${label(subjects[subject] + " / Incorrect answers")}
+    ${items.length ? `<ol class="incorrect-review">${items.join("")}</ol>` : '<p class="incorrect-review">No incorrect answers.</p>'}
+    <a href="#${subject}/results">Back to results</a></main>`;
 }
 
 function render() {

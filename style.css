@@ -569,8 +569,7 @@ textarea {
   color: var(--paper);
   background: var(--ink);
 }
-section,
-article {
+section {
   margin: 32px 0;
 }
 h2 {
@@ -770,19 +769,24 @@ h1 {
   font-size: clamp(80px, 12vw, 168px);
   margin: 30px 0;
 }
-.stats,
-article {
+.stats {
   border-block: 1px solid var(--rule);
   padding: 24px 0;
   margin: 36px 0;
-}
-.stats {
   font-size: clamp(12px, 2vw, 16px);
 }
-article p {
-  white-space: pre-wrap;
+.incorrect-review {
+  margin-block: 28px;
   line-height: 1.6;
-  margin-top: 14px;
+}
+ol.incorrect-review {
+  padding-inline-start: 1.5em;
+}
+.incorrect-review li + li {
+  margin-top: 16px;
+}
+.incorrect-review li p {
+  white-space: pre-wrap;
 }
 .warning {
   text-align: center;
