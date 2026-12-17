@@ -22,6 +22,26 @@ input{font:16px monospace;width:100%;padding:19px 15px}
 progress{width:100%;height:5px;accent-color:var(--ink);margin-top:14px}
 p{min-height:26px;line-height:1.45;overflow-wrap:anywhere}#error,.wrong{color:var(--red)}.right{color:var(--green)}
 nav{margin-top:24px;flex-wrap:wrap}ol{line-height:1.6;padding-left:20px}li{margin-bottom:16px}
+main:has(#login[hidden]){padding-top:16px}
+#topics h1{margin:12px 0 24px}
+#tabs{display:flex;gap:8px;margin-bottom:16px}
+#tabs button{flex:1}
+#tabs [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#list button,#choices button{
+  display:block;width:100%;text-align:left;text-transform:none;letter-spacing:normal;
+  font:16px/1.45 Arial,sans-serif;overflow-wrap:anywhere
+}
+#list button{border-width:0 0 1px;padding:14px 0}
+#list small{display:block;color:var(--ink);opacity:.7;margin-top:4px}
+#list button:hover,button:focus-visible{color:var(--red)}
+#choices button{margin-bottom:10px;border-radius:5px}
+#choices button:disabled{opacity:1}
+#choices .right,#choices .wrong{border-color:currentColor;background:color-mix(in srgb,currentColor 8%,transparent)}
+#quiz h1{overflow-wrap:anywhere;font-size:clamp(21px,4vw,30px)}
+#details{white-space:pre-wrap;line-height:1.6;font-size:15px}
+#count{line-height:1.6}
+#choices span{font:13px monospace;margin-right:14px}
+#saveError{color:var(--red)}
 [hidden]{display:none}
 </style>
 <header><section><b>✴</b> BSIT / Finals</section><section><button id="lock" hidden>Lock</button><button id="theme">Light</button></section></header>
@@ -32,10 +52,19 @@ nav{margin-top:24px;flex-wrap:wrap}ol{line-height:1.6;padding-left:20px}li{margi
 <p role="alert" id="error"></p>
 <button class="primary">Unlock →</button>
 </form>
+<div id="topics" hidden>
+<h1>Choose a topic</h1>
+<div id="tabs"><button>WebDev</button><button>Elective</button></div>
+<div id="list"></div>
+</div>
+<div id="saveError" role="alert"></div>
 <form id="quiz" hidden>
+<section><button type="button" id="back">← Topics</button><span id="position"></span></section>
 <section><span id="count"></span><button type="button" id="reset">Reset</button></section>
-<progress max="17" value="0"></progress>
+<progress max="1" value="0"></progress>
 <h1 id="prompt"></h1>
+<div id="details"></div>
+<div id="choices"></div>
 <input id="answer" aria-label="Your answer" placeholder="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false">
 <p role="status" id="feedback"></p>
 <nav><button type="button" id="prev">Previous</button><button class="primary" id="next">Check answer</button></nav>
@@ -45,38 +74,81 @@ nav{margin-top:24px;flex-wrap:wrap}ol{line-height:1.6;padding-left:20px}li{margi
 <script type="module">
 const el=id=>document.getElementById(id)
 const login=el('login'),quiz=el('quiz'),answer=el('answer'),feedback=el('feedback')
-const storage='private-review-v1'
-let bank,state,key
+let topics,topic,bank,state,key
+let subject='WebDev'
+let pendingSave=Promise.resolve()
+const storageName=id=>id==='webterms'?'private-review-v1':'private-review-v1-'+id
 function theme(light){
   document.documentElement.classList.toggle('light',light)
   el('theme').textContent=light?'Dark':'Light'
 }
 theme(localStorage.getItem('finals-theme')==='light')
 el('theme').onclick=()=>{theme(!document.documentElement.classList.contains('light'));localStorage.setItem('finals-theme',document.documentElement.className||'dark')}
-el('lock').onclick=()=>location.reload()
+el('lock').onclick=()=>{
+  document.querySelector('main').hidden=true
+  pendingSave.finally(()=>location.reload())
+}
 window.addEventListener('pagehide',()=>{quiz.hidden=true})
 window.addEventListener('pageshow',event=>{if(event.persisted) location.reload()})
 const bytes=new TextEncoder()
-async function save(){
+async function save(storage,snapshot){
   const iv=crypto.getRandomValues(new Uint8Array(12))
-  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes.encode(JSON.stringify(state)))
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes.encode(snapshot))
   localStorage.setItem(storage,JSON.stringify([...iv,...new Uint8Array(data)]))
 }
-async function restore(){
+async function restore(storage){
   const data=new Uint8Array(JSON.parse(localStorage.getItem(storage)))
   if(!data.length)return null
   const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
   return JSON.parse(new TextDecoder().decode(plain))
 }
-function fresh(){
-  const order=bank.map((_,i)=>i)
+function shuffle(order,previous){
   for(let i=order.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1))
     ;[order[i],order[j]]=[order[j],order[i]]
   }
-  state={order,index:0,answers:[]}
+  if(order.length>1 && order[0]===previous?.[0]) order.push(order.shift())
+  return order
+}
+function fresh(){
+  const order=shuffle(bank.map((_,i)=>i),state?.order)
+  const choices=bank.map((q,i)=>shuffle(q.choices.map((_,j)=>j),state?.choices?.[i]))
+  state={order,choices,index:0,answers:[]}
   render()
 }
+function showTopics(){
+  quiz.hidden=true
+  el('topics').hidden=false
+  el('list').replaceChildren()
+  for(const tab of el('tabs').children){
+    tab.setAttribute('aria-pressed',String(tab.textContent===subject))
+    tab.onclick=()=>{subject=tab.textContent;showTopics()}
+  }
+  for(const entry of topics.filter(t=>t.subject===subject)){
+    const button=document.createElement('button')
+    button.dataset.topic=entry.id
+    button.textContent=entry.title
+    const info=document.createElement('small')
+    const mode=entry.items[0].choices.length?'Multiple choice':'Identification'
+    const n=entry.items.length
+    const progress=entry.progress
+    const status=progress?.index===n?'Review results':progress?.answers.length?'Resume · '+progress.answers.length+' / '+n:n+' questions'
+    info.textContent=mode+' · '+status
+    button.append(info)
+    button.onclick=()=>{
+      topic=entry
+      bank=entry.items
+      state=entry.progress
+      el('topics').hidden=true
+      quiz.hidden=false
+      if(state)render()
+      else fresh()
+    }
+    el('list').append(button)
+  }
+  window.scrollTo(0,0)
+}
+el('back').onclick=showTopics
 login.onsubmit=async event=>{
   event.preventDefault()
   const password=el('password').value
@@ -86,52 +158,108 @@ login.onsubmit=async event=>{
     const response=await fetch('/api/reviewer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password}),cache:'no-store'})
     if(response.status===401){el('error').textContent='Incorrect password.';el('password').select();return}
     if(!response.ok)throw Error()
-    bank=await response.json()
+    topics=await response.json()
     key=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',bytes.encode('progress:'+password)),'AES-GCM',false,['encrypt','decrypt'])
-    state=await restore().catch(()=>null)
+    await Promise.all(topics.map(async entry=>{
+      const saved=await restore(storageName(entry.id)).catch(()=>null)
+      if(saved?.order.length===entry.items.length)entry.progress=saved
+    }))
     el('password').value=''
     login.hidden=true
-    quiz.hidden=el('lock').hidden=false
-    if(state)render();else fresh()
+    el('lock').hidden=false
+    showTopics()
   }catch{el('error').textContent='Unable to open the reviewer. Please retry.'}
   finally{login.querySelector('button').disabled=false}
 }
 function correct(i){
   const q=bank[state.order[i]]
-  const normalize=s=>s.trim().toLowerCase().replace(/\s+/g,' ').replace(/\(\)$/,'').replace(/[.;]$/,'')
-  return [q.answer,...q.aliases].some(a=>normalize(a)===normalize(state.answers[i]||''))
+  const value=state.answers[i]||''
+  if(q.choices.length)return value===q.answer
+  if(/^\d+%$/.test(q.answer) && /^\d+(?:\.\d+)?\s*%?$/.test(value)){
+    const percent=parseFloat(q.answer)
+    return parseFloat(value)===percent || (!value.includes('%') && Number(value)===percent/100)
+  }
+  const normalize=s=>s.trim().toLowerCase().replace(/[‘’]/g,"'").replace(/[.;]$/,'')
+    .replace(/\s+/g,' ').replace(/\s*([,():=+\/|])\s*/g,'$1').replace(/\(\)$/,'')
+  return [q.answer,...(q.aliases||[])].some(a=>normalize(a)===normalize(value))
+}
+function solution(q){
+  return q.choices.length?q.choices['ABCDE'.indexOf(q.answer)]:q.answer
+}
+function details(q){
+  const m=q.matrix
+  const matrix=m?'Positive class: fail\nTP = '+m.tp+' · TN = '+m.tn+' · FP = '+m.fp+' · FN = '+m.fn:''
+  return [q.context,q.code,matrix].filter(Boolean).join('\n')
+}
+function drawChoices(q,checked){
+  const id=state.order[state.index]
+  state.choices[id].forEach((index,pos)=>{
+    const button=document.createElement('button')
+    button.type='button'
+    const letter=document.createElement('span')
+    letter.textContent='ABCDE'[pos]
+    button.append(letter,q.choices[index])
+    button.disabled=checked
+    const value='ABCDE'[index]
+    if(checked){
+      if(value===q.answer)button.className='right'
+      else if(value===state.answers[state.index])button.className='wrong'
+    }
+    button.onclick=()=>{
+      state.answers[state.index]=value
+      render()
+    }
+    el('choices').append(button)
+  })
 }
 function render(){
   const i=state.index,n=bank.length,done=i===n,checked=!!state.answers[i]
+  const q=bank[state.order[i]]
   el('review').replaceChildren()
-  el('count').textContent='WebDev / '+(done?'Results':(i+1)+' of '+n)
-  document.querySelector('progress').value=state.answers.length
-  answer.hidden=feedback.hidden=el('prev').hidden=el('reset').hidden=done
+  el('choices').replaceChildren()
+  el('details').textContent=done?'':details(q)
+  el('count').textContent=topic.title
+  el('position').textContent=done?'Results':(i+1)+' of '+n
+  const progress=document.querySelector('progress')
+  progress.max=n
+  progress.value=state.answers.length
+  answer.hidden=done||!!q.choices.length
+  feedback.hidden=el('prev').hidden=el('reset').hidden=done
   el('prev').disabled=!i
+  el('next').disabled=!done&&!!q.choices.length&&!checked
   if(done){
     el('prompt').textContent=state.order.filter((_,j)=>correct(j)).length+' / '+n+' correct'
     el('next').textContent='Try again'
     state.order.forEach((id,j)=>{
       if(correct(j))return
       const li=document.createElement('li')
-      li.textContent=bank[id].prompt+' — '+bank[id].answer
+      li.textContent=[details(bank[id]),bank[id].prompt].filter(Boolean).join(' · ')+' — '+solution(bank[id])
       el('review').append(li)
     })
   }else{
-    el('prompt').textContent=bank[state.order[i]].prompt
-    answer.value=state.answers[i]||''
+    el('prompt').textContent=q.prompt
+    if(q.choices.length)drawChoices(q,checked)
+    answer.value=answer.hidden?'':state.answers[i]||''
     answer.readOnly=checked
     feedback.className=correct(i)?'right':'wrong'
-    feedback.textContent=checked?(correct(i)?'Correct · ':'Incorrect · ')+bank[state.order[i]].answer:''
-    el('next').textContent=checked?(i===n-1?'Finish':'Next →'):'Check answer'
+    feedback.textContent=checked?(correct(i)?'Correct':'Incorrect'):''
+    if(checked&&!q.choices.length)feedback.textContent+=' · '+solution(q)
+    if(checked&&q.solution)feedback.textContent+=' · '+q.solution
+    el('next').textContent=checked||q.choices.length?(i===n-1?'Finish':'Next →'):'Check answer'
   }
-  if(checked||done)el('next').focus()
-  save().catch(()=>{feedback.textContent+=' Progress could not be saved.'})
+  if(!checked)window.scrollTo(0,0)
+  topic.progress=state
+  const storage=storageName(topic.id)
+  const snapshot=JSON.stringify(state)
+  pendingSave=pendingSave.then(()=>save(storage,snapshot)).catch(()=>{
+    el('saveError').textContent='Progress could not be saved on this device.'
+  })
 }
 quiz.onsubmit=event=>{
   event.preventDefault()
   if(state.index===bank.length)return fresh()
   if(state.answers[state.index])state.index++
+  else if(answer.hidden)return
   else if(answer.value.trim())state.answers[state.index]=answer.value.trim()
   else return answer.focus()
   render()
